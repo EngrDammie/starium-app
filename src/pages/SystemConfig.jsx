@@ -25,6 +25,7 @@ import ItemMasterTab from './SystemConfig/ItemMasterTab';
 import WarehouseMasterTab from './SystemConfig/WarehouseMasterTab';
 import VendorMasterTab from './SystemConfig/VendorMasterTab';
 import ApprovalChainsTab from './SystemConfig/ApprovalChainsTab';
+import PackagingCostsTab from './SystemConfig/PackagingCostsTab';
 import { MachineModal, LineModal, GramModal } from './SystemConfig/ConfigModals';
 
 export default function SystemConfig() {
@@ -102,6 +103,9 @@ export default function SystemConfig() {
   const [palletTransferSettings, setPalletTransferSettings] = useState({
     palletSizes: { "22": 100, "45": 100, "85": 80, "125": 60, "850": 20 }
   });
+
+  // Packaging Costs Settings State
+  const [packagingCostsSettings, setPackagingCostsSettings] = useState({});
 
   // Leave Policy State (task 2.2). Seeded from config so the tab opens on the
   // live values, not on a blank form that would clobber them on save.
@@ -191,6 +195,9 @@ export default function SystemConfig() {
       setPalletTransferSettings({
         palletSizes: reconciled
       });
+    }
+    if (config?.packagingCosts) {
+      setPackagingCostsSettings(config.packagingCosts);
     }
   }, [config]);
 
@@ -444,6 +451,7 @@ export default function SystemConfig() {
       qcCheckIntervals: config.qcCheckIntervals,
       cartonWaste: config.cartonWaste,
       laminateWaste: config.laminateWaste,
+      packagingCosts: config.packagingCosts,
       leavePolicy: config.leavePolicy,
       hrDepartments: config.hrDepartments,
       hrShifts: config.hrShifts,
@@ -478,6 +486,7 @@ export default function SystemConfig() {
       if (data.qcCheckIntervals) updates.qcCheckIntervals = data.qcCheckIntervals;
       if (data.cartonWaste) updates.cartonWaste = data.cartonWaste;
       if (data.laminateWaste) updates.laminateWaste = data.laminateWaste;
+      if (data.packagingCosts) updates.packagingCosts = data.packagingCosts;
       if (data.leavePolicy) updates.leavePolicy = data.leavePolicy;
       if (data.hrDepartments) updates.hrDepartments = data.hrDepartments;
       if (data.hrShifts) updates.hrShifts = data.hrShifts;
@@ -620,6 +629,15 @@ export default function SystemConfig() {
           setLeavePolicy={setLeavePolicy}
           saveLeavePolicy={saveLeavePolicy}
           users={roleUsers}
+        />
+      )}
+
+      {activeTab === 'packagingcosts' && (
+        <PackagingCostsTab
+          config={config}
+          packagingCostsSettings={packagingCostsSettings}
+          setPackagingCostsSettings={setPackagingCostsSettings}
+          updateDatabase={updateDatabase}
         />
       )}
 

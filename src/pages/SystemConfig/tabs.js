@@ -14,6 +14,8 @@ export const SYSTEM_TABS = [
   { id: 'laminatewaste', label: '🗑️ Laminate Waste' },
   { id: 'palletransfer', label: '📦 Pallet Transfer' },
   { id: 'leave', label: '📅 Leave Policy' },
+  // ERP Phase 1 — Packaging Costs
+  { id: 'packagingcosts', label: '💰 Packaging Costs' },
   // ERP Phase 0 — Master Data
   { id: 'itemmaster', label: '🏭 Item Master' },
   { id: 'warehousemaster', label: '🏠 Warehouse Master' },

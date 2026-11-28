@@ -15,6 +15,54 @@ const PACKING_ACTUALS_COLLECTION = collection(db, 'packing_actuals');
 
 // ─── CREATE PRODUCTION ORDER ─────────────────────────────────────────
 
+const SKU_IDS = ['22', '40', '45', '85', '125', '170', '850'];
+
+async function calculateCostSummary(orderData, bom) {
+  // Fetch item standard costs from Firestore for accuracy
+  const { subscribeToItems } = await import('./inventoryOperations');
+  // We'll use the BOM's standardCost if available, otherwise fetch
+
+  const totalInputKg = bom.ingredients.reduce((sum, ing) => sum + Number(ing.kgPerBatch || 0), 0) * orderData.plannedBatches;
+  const totalOutputKg = totalInputKg * (bom.yieldPercent || 100) / 100;
+
+  // Ingredient cost: use standardCost from BOM ingredients
+  const ingredientCost = bom.ingredients.reduce((sum, ing) => sum + Number(ing.kgPerBatch || 0) * Number(ing.standardCost || 0), 0) * orderData.plannedBatches;
+
+  // Carton cost: use packagingCosts from config (passed in orderData or fetch from config)
+  // For now, calculate from orderData.packagingCostsSnapshot if provided
+  let cartonCost = 0;
+  const packagingCosts = orderData.packagingCostsSnapshot || {};
+  if (Object.keys(packagingCosts).length > 0) {
+    cartonCost = SKU_IDS.reduce((sum, gram) => {
+      const planPct = orderData.packingPlan[gram] || 0;
+      if (planPct === 0) return sum;
+      const pkg = packagingCosts[gram];
+      if (!pkg || !pkg.cartonCost || !pkg.piecesPerCarton) return sum;
+      const sachets = (totalOutputKg * 1000 / gram) * (planPct / 100);
+      const cartons = sachets / pkg.piecesPerCarton;
+      return sum + (cartons * pkg.cartonCost);
+    }, 0);
+  }
+
+  const totalProductionCost = ingredientCost + cartonCost;
+  const costPerKgOutput = totalOutputKg > 0 ? totalProductionCost / totalOutputKg : 0;
+
+  return {
+    ingredientCost: Number(ingredientCost.toFixed(2)),
+    cartonCost: Number(cartonCost.toFixed(2)),
+    totalCost: Number(totalProductionCost.toFixed(2)),
+    costPerKgOutput: Number(costPerKgOutput.toFixed(2)),
+    calculatedAt: serverTimestamp(),
+    ratesSnapshot: {
+      items: bom.ingredients.reduce((acc, ing) => {
+        acc[ing.itemId] = ing.standardCost || 0;
+        return acc;
+      }, {}),
+      packaging: packagingCosts
+    }
+  };
+}
+
 export async function createProductionOrder(orderData, createdByUid, createdByName) {
   // Generate order number: PO-YYYY-MM-DD-####
   const today = new Date();
@@ -34,6 +82,7 @@ export async function createProductionOrder(orderData, createdByUid, createdByNa
     plannedConsumption = bom.ingredients.map(ing => ({
       itemId: ing.itemId,
       itemName: ing.itemName,
+      itemCode: ing.itemCode,
       plannedQty: ing.kgPerBatch * orderData.plannedBatches,
       unitOfMeasure: ing.unitOfMeasure
     }));
@@ -41,6 +90,12 @@ export async function createProductionOrder(orderData, createdByUid, createdByNa
   }
 
   const approvalState = initializeApprovalState('productionOrder', createdByUid);
+
+  // Calculate cost summary
+  const costSummary = bom ? await calculateCostSummary(orderData, bom) : {
+    ingredientCost: 0, cartonCost: 0, totalCost: 0, costPerKgOutput: 0,
+    calculatedAt: serverTimestamp(), ratesSnapshot: { items: {}, packaging: {} }
+  };
 
   const order = {
     orderNumber,
@@ -78,6 +133,7 @@ export async function createProductionOrder(orderData, createdByUid, createdByNa
     destinationWarehouseId: orderData.destinationWarehouseId || '', // warehouse for finished goods
     binAssignments: orderData.binAssignments || {}, // itemId -> { fromBinId: '', toBinId: '' }
     destinationBinId: orderData.destinationBinId || '', // Finished Goods bin for output
+    costSummary,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp()
   };

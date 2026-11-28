@@ -76,6 +76,27 @@ export default function ProductionOrders() {
   const totalInputKg = selectedBom ? selectedBom.ingredients.reduce((sum, ing) => sum + Number(ing.kgPerBatch || 0), 0) * form.plannedBatches : 0;
   const totalOutputKg = totalInputKg * (selectedBom?.yieldPercent || 100) / 100;
 
+  // Cost calculations
+  const packagingCosts = config?.packagingCosts || {};
+  const ingredientCost = selectedBom
+    ? selectedBom.ingredients.reduce((sum, ing) => sum + Number(ing.kgPerBatch || 0) * Number(ing.standardCost || 0), 0) * form.plannedBatches
+    : 0;
+
+  const cartonCost = selectedBom
+    ? SKU_IDS.reduce((sum, gram) => {
+        const planPct = form.packingPlan[gram] || 0;
+        if (planPct === 0) return sum;
+        const pkg = packagingCosts[gram];
+        if (!pkg || !pkg.cartonCost || !pkg.piecesPerCarton) return sum;
+        const sachets = (totalOutputKg * 1000 / gram) * (planPct / 100);
+        const cartons = sachets / pkg.piecesPerCarton;
+        return sum + (cartons * pkg.cartonCost);
+      }, 0)
+    : 0;
+
+  const totalProductionCost = ingredientCost + cartonCost;
+  const costPerKgOutput = totalOutputKg > 0 ? totalProductionCost / totalOutputKg : 0;
+
   const userActionRoles = config?.actionRoles?.map(r => r.id) || [];
   const userDeptRoles = config?.departmentRoles?.map(r => r.id) || [];
 
@@ -166,7 +187,8 @@ export default function ProductionOrders() {
       const finalForm = {
         ...form,
         outputLotId: form.outputLotId.trim() || generateLotNumber(),
-        packingPlan: normalizePackingPlan(form.packingPlan)
+        packingPlan: normalizePackingPlan(form.packingPlan),
+        packagingCostsSnapshot: config?.packagingCosts || {}
       };
       const orderNumber = await createProductionOrder(finalForm, currentUser?.email, currentUser?.email);
       showToast(`Production order ${orderNumber} created!`, false);
@@ -370,11 +392,11 @@ export default function ProductionOrders() {
                 </select>
               </div>
 
-              {/* Live Batch Calculation */}
+              {/* Live Batch Calculation + Cost Summary */}
               {selectedBom && (
                 <div className="bg-[#0a0a0a] border border-primary/30 rounded-lg p-4 mb-4">
                   <h5 className="text-xs font-bold text-gray-400 uppercase mb-3 flex items-center gap-2">📊 Expected Production (per batch × {form.plannedBatches})</h5>
-                  <div className="grid grid-cols-2 gap-4 mb-3">
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-3">
                     <div className="bg-[#121212] p-4 rounded border border-[#333]">
                       <div className="text-xs text-gray-400 mb-1">Total Input (kg)</div>
                       <div className="text-2xl font-bold text-status-warning font-mono">{formatQty(totalInputKg)}</div>
@@ -385,7 +407,37 @@ export default function ProductionOrders() {
                       <div className="text-2xl font-bold text-status-success font-mono">{formatQty(totalOutputKg)}</div>
                       <div className="text-xs text-gray-500 mt-1">Input × Yield% = {formatQty(totalInputKg)} × {selectedBom.yieldPercent}%</div>
                     </div>
+                    <div className="bg-[#121212] p-4 rounded border border-primary/50">
+                      <div className="text-xs text-gray-400 mb-1">Total Cost (₦)</div>
+                      <div className="text-2xl font-bold text-primary font-mono">{totalProductionCost.toLocaleString()}</div>
+                      <div className="text-xs text-gray-500 mt-1">Cost/kg Output: {costPerKgOutput.toFixed(2)}</div>
+                    </div>
                   </div>
+
+                  {/* Cost Breakdown */}
+                  <div className="bg-[#121212] p-3 rounded border border-[#333] mb-3">
+                    <div className="text-xs font-bold text-gray-400 uppercase mb-2">💰 Cost Breakdown</div>
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Ingredient Cost</span>
+                        <span className="text-white font-bold font-mono">{ingredientCost.toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Carton Cost</span>
+                        <span className="text-white font-bold font-mono">{cartonCost.toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between border-t border-[#333] pt-2">
+                        <span className="text-gray-400"><strong>TOTAL</strong></span>
+                        <span className="text-primary font-bold font-mono">{totalProductionCost.toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between text-xs text-gray-500">
+                        <span>Cost/kg Output</span>
+                        <span className="font-mono">{costPerKgOutput.toFixed(2)}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Batch Details */}
                   <div className="bg-[#121212] p-3 rounded border border-[#333]">
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       <div><span className="text-gray-400">Per-batch Input:</span> <span className="text-white font-mono">{formatQty(selectedBom.batchInputKg)} kg</span></div>

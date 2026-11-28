@@ -86,5 +86,14 @@ export const DEFAULT_FACTORY_CONFIG = {
       { id: 'large', label: 'Large Sac', weight: 0.160 }
     ],
     defaultSacType: 'small'
+  },
+  packagingCosts: {
+    "22":  { cartonCost: 150, piecesPerCarton: 150 },
+    "40":  { cartonCost: 180, piecesPerCarton: 120 },
+    "45":  { cartonCost: 190, piecesPerCarton: 100 },
+    "85":  { cartonCost: 220, piecesPerCarton: 60 },
+    "125": { cartonCost: 250, piecesPerCarton: 40 },
+    "170": { cartonCost: 280, piecesPerCarton: 30 },
+    "850": { cartonCost: 350, piecesPerCarton: 6 }
   }
 };
