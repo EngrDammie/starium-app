@@ -555,6 +555,37 @@ service cloud.firestore {
       allow delete: if false;  // never delete — audit trail
     }
 
+    // ─── Production Orders ─────────────────────────────────────
+    match /production_orders/{orderId} {
+      allow read: if !isAuthEnabled() || isAuthenticated();
+      // Production Supervisor can create orders
+      allow create: if !isAuthEnabled()
+        || (isAuthenticated() && (
+            'production_supervisor' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.departmentRoles
+            || 'production_manager' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.departmentRoles
+            || isAdmin()
+          ));
+      // Production Supervisor can submit drafts, start approved orders, record actuals, complete
+      // Approvers (recipe_manager, plant_manager) can approve/reject
+      allow update: if !isAuthEnabled()
+        || (isAuthenticated() && (
+            isAdmin()
+            // Owner can submit draft, cancel
+            || request.auth.token.email == resource.data.producedBy
+            // Approvers
+            || 'recipe_manager' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.actionRoles
+            || 'plant_manager' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.actionRoles
+            // Production team can start, record actuals, complete
+            || ('production_supervisor' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.departmentRoles
+                || 'production_manager' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.departmentRoles
+                || 'production_operator' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.departmentRoles
+                || 'production_supervisor' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.actionRoles
+                || 'production_operator' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.actionRoles
+              )
+          ));
+      allow delete: if !isAuthEnabled() || isAdmin();
+    }
+
     match /erp_notifications/{notificationId} {
       // ERP notifications queue - authenticated users can create/update their own notifications
       allow read: if !isAuthEnabled() || isAuthenticated();
