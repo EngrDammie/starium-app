@@ -509,15 +509,24 @@ export async function getPendingApprovalsForRole(userRole) {
 // ─── VARIANCE CALCULATIONS ──────────────────────────────────────────
 
 export function calculateProductionVariance(productionOrder) {
-  const { plannedConsumption, actualConsumption, plannedPowderKg, actualPowderKg } = productionOrder;
+  const { plannedConsumption, actualConsumption, plannedPowderKg, actualPowderKg, costSummary, packingPlan } = productionOrder;
 
-  // Raw material variance
+  // Get rates from costSummary snapshot
+  const itemRates = costSummary?.ratesSnapshot?.items || {};
+  const packagingRates = costSummary?.ratesSnapshot?.packaging || {};
+
+  // Raw material variance (qty + cost)
   const rawMaterialVariance = actualConsumption.map(act => {
     const planned = plannedConsumption.find(p => p.itemId === act.itemId) || {};
     const plannedQty = planned.plannedQty || 0;
     const actualQty = act.actualQty || 0;
     const variance = actualQty - plannedQty;
     const variancePercent = plannedQty > 0 ? (variance / plannedQty * 100) : 0;
+    const stdCost = itemRates[act.itemId] || act.standardCost || 0;
+    const plannedCost = plannedQty * stdCost;
+    const actualCost = actualQty * stdCost;
+    const costVariance = actualCost - plannedCost;
+    const costVariancePercent = plannedCost > 0 ? (costVariance / plannedCost * 100) : 0;
     return {
       itemId: act.itemId,
       itemName: act.itemName,
@@ -526,6 +535,10 @@ export function calculateProductionVariance(productionOrder) {
       unitOfMeasure: act.unitOfMeasure,
       variance,
       variancePercent: Number(variancePercent.toFixed(2)),
+      plannedCost: Number(plannedCost.toFixed(2)),
+      actualCost: Number(actualCost.toFixed(2)),
+      costVariance: Number(costVariance.toFixed(2)),
+      costVariancePercent: Number(costVariancePercent.toFixed(2)),
       status: Math.abs(variancePercent) > 5 ? 'CRITICAL' : Math.abs(variancePercent) > 2 ? 'WARNING' : 'OK'
     };
   });
@@ -535,22 +548,58 @@ export function calculateProductionVariance(productionOrder) {
   const powderVariancePercent = plannedPowderKg > 0 ? (powderVariance / plannedPowderKg * 100) : 0;
   const actualYieldPercent = plannedPowderKg > 0 ? (actualPowderKg / plannedPowderKg * 100) : 0;
 
-  // Packing variance
+  // Packing variance (qty + cost)
   const packingVariance = {};
-  const skus = ['22', '40', '45', '85', '125', '170', '850'];
-  for (const sku of skus) {
+  let totalPlannedCartonCost = 0;
+  let totalActualCartonCost = 0;
+  for (const sku of SKU_IDS) {
     const planned = productionOrder.plannedCartons[sku] || 0;
     const actual = productionOrder.actualCartons[sku] || 0;
     const variance = actual - planned;
     const variancePercent = planned > 0 ? (variance / planned * 100) : 0;
+    
+    // Carton cost variance
+    const pkg = packagingRates[sku];
+    const plannedCartonCost = planned * (pkg?.cartonCost || 0);
+    const actualCartonCost = actual * (pkg?.cartonCost || 0);
+    const cartonCostVariance = actualCartonCost - plannedCartonCost;
+    const cartonCostVariancePercent = plannedCartonCost > 0 ? (cartonCostVariance / plannedCartonCost * 100) : 0;
+    
+    totalPlannedCartonCost += plannedCartonCost;
+    totalActualCartonCost += actualCartonCost;
+    
     packingVariance[sku] = {
       plannedCartons: planned,
       actualCartons: actual,
       variance,
       variancePercent: Number(variancePercent.toFixed(2)),
+      plannedCost: Number(plannedCartonCost.toFixed(2)),
+      actualCost: Number(actualCartonCost.toFixed(2)),
+      costVariance: Number(cartonCostVariance.toFixed(2)),
+      costVariancePercent: Number(cartonCostVariancePercent.toFixed(2)),
       status: Math.abs(variancePercent) > 5 ? 'CRITICAL' : Math.abs(variancePercent) > 2 ? 'WARNING' : 'OK'
     };
   }
+
+  // Total cost variance
+  const plannedIngredientCost = rawMaterialVariance.reduce((s, v) => s + v.plannedCost, 0);
+  const actualIngredientCost = rawMaterialVariance.reduce((s, v) => s + v.actualCost, 0);
+  const ingredientCostVariance = actualIngredientCost - plannedIngredientCost;
+  const ingredientCostVariancePercent = plannedIngredientCost > 0 ? (ingredientCostVariance / plannedIngredientCost * 100) : 0;
+
+  const cartonCostVariance = totalActualCartonCost - totalPlannedCartonCost;
+  const cartonCostVariancePercent = totalPlannedCartonCost > 0 ? (cartonCostVariance / totalPlannedCartonCost * 100) : 0;
+
+  const plannedTotalCost = plannedIngredientCost + totalPlannedCartonCost;
+  const actualTotalCost = actualIngredientCost + totalActualCartonCost;
+  const totalCostVariance = actualTotalCost - plannedTotalCost;
+  const totalCostVariancePercent = plannedTotalCost > 0 ? (totalCostVariance / plannedTotalCost * 100) : 0;
+
+  // Cost per kg output variance
+  const plannedCostPerKg = costSummary?.costPerKgOutput || 0;
+  const actualCostPerKg = actualPowderKg > 0 ? actualTotalCost / actualPowderKg : 0;
+  const costPerKgVariance = actualCostPerKg - plannedCostPerKg;
+  const costPerKgVariancePercent = plannedCostPerKg > 0 ? (costPerKgVariance / plannedCostPerKg * 100) : 0;
 
   return {
     rawMaterialVariance,
@@ -561,6 +610,32 @@ export function calculateProductionVariance(productionOrder) {
       variancePercent: Number(powderVariancePercent.toFixed(2)),
       actualYieldPercent: Number(actualYieldPercent.toFixed(2))
     },
-    packing: packingVariance
+    packing: packingVariance,
+    cost: {
+      ingredient: {
+        planned: Number(plannedIngredientCost.toFixed(2)),
+        actual: Number(actualIngredientCost.toFixed(2)),
+        variance: Number(ingredientCostVariance.toFixed(2)),
+        variancePercent: Number(ingredientCostVariancePercent.toFixed(2))
+      },
+      carton: {
+        planned: Number(totalPlannedCartonCost.toFixed(2)),
+        actual: Number(totalActualCartonCost.toFixed(2)),
+        variance: Number(cartonCostVariance.toFixed(2)),
+        variancePercent: Number(cartonCostVariancePercent.toFixed(2))
+      },
+      total: {
+        planned: Number(plannedTotalCost.toFixed(2)),
+        actual: Number(actualTotalCost.toFixed(2)),
+        variance: Number(totalCostVariance.toFixed(2)),
+        variancePercent: Number(totalCostVariancePercent.toFixed(2))
+      },
+      costPerKg: {
+        planned: Number(plannedCostPerKg.toFixed(2)),
+        actual: Number(actualCostPerKg.toFixed(2)),
+        variance: Number(costPerKgVariance.toFixed(2)),
+        variancePercent: Number(costPerKgVariancePercent.toFixed(2))
+      }
+    }
   };
 }
