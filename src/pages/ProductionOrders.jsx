@@ -2,7 +2,7 @@
 //
 // Production Orders — plan batches from BOMs, track actuals vs calculated variance.
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useConfig } from '../context/ConfigContext';
 import {
@@ -11,7 +11,7 @@ import {
   subscribeToProductionOrders
 } from '../services/productionOperations';
 import { subscribeToBoms, getActiveBoms } from '../services/bomOperations';
-import { subscribeToWarehouses, subscribeToBins, getStockForBin } from '../services/inventoryOperations';
+import { subscribeToWarehouses, subscribeToBins, getStockForBin, subscribeToItems } from '../services/inventoryOperations';
 import Layout from '../components/Layout';
 
 const SKU_IDS = ['22', '40', '45', '85', '125', '170', '850'];
@@ -43,6 +43,9 @@ export default function ProductionOrders() {
   const [actualsForm, setActualsForm] = useState({ actualConsumption: [], actualPowderKg: 0, outputLotId: '' });
   const [viewOpen, setViewOpen] = useState(false);
   const [viewingBom, setViewingBom] = useState(null);
+
+  // Items for standardCost lookup
+  const [items, setItems] = useState([]);
 
   // Bin selection state — source warehouse bins (for ingredients) and destination warehouse bins (for output)
   const [sourceBins, setSourceBins] = useState([]);
@@ -76,22 +79,49 @@ export default function ProductionOrders() {
   const totalInputKg = selectedBom ? selectedBom.ingredients.reduce((sum, ing) => sum + Number(ing.kgPerBatch || 0), 0) * form.plannedBatches : 0;
   const totalOutputKg = totalInputKg * (selectedBom?.yieldPercent || 100) / 100;
 
-  // Cost calculations
-  const packagingCosts = config?.packagingCosts || {};
-  const ingredientCost = selectedBom
-    ? selectedBom.ingredients.reduce((sum, ing) => sum + Number(ing.kgPerBatch || 0) * Number(ing.standardCost || 0), 0) * form.plannedBatches
-    : 0;
+  // Build item map for standardCost lookup
+  const itemMap = useMemo(() => new Map(items.map(i => [i.id, i])), [items]);
 
-  const cartonCost = selectedBom
-    ? SKU_IDS.reduce((sum, gram) => {
-        const planPct = form.packingPlan[gram] || 0;
-        if (planPct === 0) return sum;
-        const pkg = packagingCosts[gram];
-        if (!pkg || !pkg.cartonCost || !pkg.piecesPerCarton) return sum;
-        const sachets = (totalOutputKg * 1000 / gram) * (planPct / 100);
-        const cartons = sachets / pkg.piecesPerCarton;
-        return sum + (cartons * pkg.cartonCost);
-      }, 0)
+  // Cost calculations with carton counts
+  const packagingCosts = config?.packagingCosts || {};
+
+  const ingredientCost = useMemo(() => {
+    if (!selectedBom) return 0;
+    return selectedBom.ingredients.reduce((sum, ing) => {
+      const stdCost = ing.standardCost || itemMap.get(ing.itemId)?.standardCost || 0;
+      return sum + Number(ing.kgPerBatch || 0) * Number(stdCost || 0);
+    }, 0) * form.plannedBatches;
+  }, [selectedBom, form.plannedBatches, itemMap]);
+
+  // Carton calculations per SKU
+  const cartonCalcs = useMemo(() => {
+    if (!selectedBom || totalOutputKg === 0) return {};
+    const calcs = {};
+    let totalCartons = 0;
+    let totalSachets = 0;
+    for (const gram of SKU_IDS) {
+      const planPct = form.packingPlan[gram] || 0;
+      if (planPct === 0) {
+        calcs[gram] = { sachets: 0, cartons: 0, cost: 0 };
+        continue;
+      }
+      const pkg = packagingCosts[gram];
+      if (!pkg || !pkg.cartonCost || !pkg.piecesPerCarton) {
+        calcs[gram] = { sachets: 0, cartons: 0, cost: 0 };
+        continue;
+      }
+      const sachets = (totalOutputKg * 1000 / gram) * (planPct / 100);
+      const cartons = sachets / pkg.piecesPerCarton;
+      const cost = cartons * pkg.cartonCost;
+      calcs[gram] = { sachets: Math.round(sachets), cartons: Math.round(cartons * 100) / 100, cost };
+      totalCartons += cartons;
+      totalSachets += sachets;
+    }
+    return { details: calcs, totalCartons: Math.round(totalCartons * 100) / 100, totalSachets: Math.round(totalSachets) };
+  }, [selectedBom, totalOutputKg, form.packingPlan, packagingCosts]);
+
+  const cartonCost = cartonCalcs.details
+    ? Object.values(cartonCalcs.details).reduce((sum, c) => sum + c.cost, 0)
     : 0;
 
   const totalProductionCost = ingredientCost + cartonCost;
@@ -104,6 +134,11 @@ export default function ProductionOrders() {
     const u1 = subscribeToProductionOrders((o) => { setOrders(o); setLoading(false); });
     const u2 = getActiveBoms().then(setActiveBoms);
     return () => { u1(); };
+  }, []);
+
+  // Subscribe to items for standardCost lookup
+  useEffect(() => {
+    subscribeToItems((i) => setItems(i));
   }, []);
 
   // Subscribe to all warehouses so user can pick one
@@ -414,10 +449,15 @@ export default function ProductionOrders() {
                     </div>
                   </div>
 
-                  {/* Cost Breakdown */}
+                  {/* Cost Breakdown + Carton Counts */}
                   <div className="bg-[#121212] p-3 rounded border border-[#333] mb-3">
-                    <div className="text-xs font-bold text-gray-400 uppercase mb-2">💰 Cost Breakdown</div>
-                    <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div className="text-xs font-bold text-gray-400 uppercase mb-2 flex items-center justify-between">
+                      <span>💰 Cost Breakdown</span>
+                      {cartonCalcs.totalCartons > 0 && (
+                        <span className="text-status-success font-mono text-sm">📦 Total Cartons: {cartonCalcs.totalCartons.toLocaleString()}</span>
+                      )}
+                    </div>
+                    <div className="grid grid-cols-2 gap-4 text-sm mb-3">
                       <div className="flex justify-between">
                         <span className="text-gray-400">Ingredient Cost</span>
                         <span className="text-white font-bold font-mono">{ingredientCost.toLocaleString()}</span>
@@ -435,6 +475,45 @@ export default function ProductionOrders() {
                         <span className="font-mono">{costPerKgOutput.toFixed(2)}</span>
                       </div>
                     </div>
+
+                    {/* Carton Counts per SKU */}
+                    {cartonCalcs.totalCartons > 0 && (
+                      <div className="border-t border-[#333] pt-3">
+                        <div className="text-xs font-bold text-gray-400 uppercase mb-2">📦 Cartons per SKU</div>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-left text-xs border-collapse">
+                            <thead>
+                              <tr className="border-b border-[#333] text-gray-400">
+                                <th className="p-1">SKU</th>
+                                <th className="p-1 text-right">Sachets</th>
+                                <th className="p-1 text-right">Cartons</th>
+                                <th className="p-1 text-right">Cost (₦)</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[#333]">
+                              {SKU_IDS.map(gram => {
+                                const c = cartonCalcs.details?.[gram];
+                                if (!c || c.cartons === 0) return null;
+                                return (
+                                  <tr key={gram} className="hover:bg-white/5">
+                                    <td className="p-1 text-white font-bold">{gram}g</td>
+                                    <td className="p-1 text-right text-gray-300">{c.sachets.toLocaleString()}</td>
+                                    <td className="p-1 text-right text-status-success font-bold">{c.cartons.toLocaleString()}</td>
+                                    <td className="p-1 text-right text-primary">{c.cost.toLocaleString()}</td>
+                                  </tr>
+                                );
+                              })}
+                              <tr className="bg-[#0a0a0a] font-bold">
+                                <td className="p-1 text-white">TOTAL</td>
+                                <td className="p-1 text-right text-gray-300">{cartonCalcs.totalSachets.toLocaleString()}</td>
+                                <td className="p-1 text-right text-status-success">{cartonCalcs.totalCartons.toLocaleString()}</td>
+                                <td className="p-1 text-right text-primary">{cartonCost.toLocaleString()}</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   {/* Batch Details */}

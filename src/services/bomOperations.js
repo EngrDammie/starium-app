@@ -8,8 +8,23 @@ import {
 } from 'firebase/firestore';
 import { db } from '../config/firebase';
 import { initializeApprovalState, processApproval } from './approvalEngine';
+import { getAllItems } from './inventoryOperations';
 
 const BOMS_COLLECTION = collection(db, 'boms');
+
+async function enrichIngredientsWithCost(ingredients) {
+  // Fetch all items to get standardCost
+  const items = await getAllItems();
+  const itemMap = new Map(items.map(i => [i.id, i]));
+  
+  return ingredients.map(ing => {
+    const item = itemMap.get(ing.itemId);
+    return {
+      ...ing,
+      standardCost: item?.standardCost || 0
+    };
+  });
+}
 
 // ─── CREATE BOM ──────────────────────────────────────────────────────
 
@@ -19,8 +34,11 @@ export async function createBom(bomData, createdByUid, createdByName) {
   const version = bomData.version || 1;
   const bomId = `${baseId}_v${version}`;
 
+  // Enrich ingredients with standardCost from items
+  const enrichedIngredients = await enrichIngredientsWithCost(bomData.ingredients);
+
   // Calculate batch input/output
-  const batchInputKg = bomData.ingredients.reduce((sum, ing) => sum + Number(ing.kgPerBatch || 0), 0);
+  const batchInputKg = enrichedIngredients.reduce((sum, ing) => sum + Number(ing.kgPerBatch || 0), 0);
   const batchOutputKg = batchInputKg * (Number(bomData.yieldPercent || 0) / 100);
 
   const approvalState = initializeApprovalState('bom', createdByUid);
@@ -34,13 +52,14 @@ export async function createBom(bomData, createdByUid, createdByName) {
     yieldPercent: Number(bomData.yieldPercent),
     batchInputKg,
     batchOutputKg,
-    ingredients: bomData.ingredients.map((ing, i) => ({
+    ingredients: enrichedIngredients.map((ing, i) => ({
       lineNumber: i + 1,
       itemId: ing.itemId,
       itemName: ing.itemName,
       itemCode: ing.itemCode,
       kgPerBatch: Number(ing.kgPerBatch),
       unitOfMeasure: ing.unitOfMeasure || 'kg',
+      standardCost: ing.standardCost,
       isCritical: ing.isCritical !== false,
       notes: ing.notes || ''
     })),
@@ -84,6 +103,7 @@ export async function cloneBom(bomId, newVersion, createdByUid, createdByName) {
     rejectedAt: null
   };
 
+  // Preserve standardCost from original ingredients
   const newBom = {
     bomId: newBomId,
     name: original.name,
@@ -100,6 +120,7 @@ export async function cloneBom(bomId, newVersion, createdByUid, createdByName) {
       itemCode: ing.itemCode,
       kgPerBatch: Number(ing.kgPerBatch),
       unitOfMeasure: ing.unitOfMeasure || 'kg',
+      standardCost: ing.standardCost || 0,
       isCritical: ing.isCritical !== false,
       notes: ing.notes || ''
     })),

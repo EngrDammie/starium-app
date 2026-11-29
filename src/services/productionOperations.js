@@ -9,6 +9,7 @@ import {
 import { db } from '../config/firebase';
 import { initializeApprovalState, processApproval } from './approvalEngine';
 import { createStockLedgerEntry } from './stockLedgerOperations';
+import { getAllItems } from './inventoryOperations';
 
 const PROD_ORDERS_COLLECTION = collection(db, 'production_orders');
 const PACKING_ACTUALS_COLLECTION = collection(db, 'packing_actuals');
@@ -17,19 +18,34 @@ const PACKING_ACTUALS_COLLECTION = collection(db, 'packing_actuals');
 
 const SKU_IDS = ['22', '40', '45', '85', '125', '170', '850'];
 
-async function calculateCostSummary(orderData, bom) {
-  // Fetch item standard costs from Firestore for accuracy
-  const { subscribeToItems } = await import('./inventoryOperations');
-  // We'll use the BOM's standardCost if available, otherwise fetch
+async function ensureIngredientCosts(bom) {
+  // Check if any ingredient is missing standardCost
+  const missingCost = bom.ingredients.some(ing => !ing.standardCost || ing.standardCost === 0);
+  if (!missingCost) return bom;
 
-  const totalInputKg = bom.ingredients.reduce((sum, ing) => sum + Number(ing.kgPerBatch || 0), 0) * orderData.plannedBatches;
-  const totalOutputKg = totalInputKg * (bom.yieldPercent || 100) / 100;
+  // Fetch items to get standardCost
+  const items = await getAllItems();
+  const itemMap = new Map(items.map(i => [i.id, i]));
+
+  return {
+    ...bom,
+    ingredients: bom.ingredients.map(ing => ({
+      ...ing,
+      standardCost: ing.standardCost || itemMap.get(ing.itemId)?.standardCost || 0
+    }))
+  };
+}
+
+async function calculateCostSummary(orderData, bom) {
+  const enrichedBom = await ensureIngredientCosts(bom);
+
+  const totalInputKg = enrichedBom.ingredients.reduce((sum, ing) => sum + Number(ing.kgPerBatch || 0), 0) * orderData.plannedBatches;
+  const totalOutputKg = totalInputKg * (enrichedBom.yieldPercent || 100) / 100;
 
   // Ingredient cost: use standardCost from BOM ingredients
-  const ingredientCost = bom.ingredients.reduce((sum, ing) => sum + Number(ing.kgPerBatch || 0) * Number(ing.standardCost || 0), 0) * orderData.plannedBatches;
+  const ingredientCost = enrichedBom.ingredients.reduce((sum, ing) => sum + Number(ing.kgPerBatch || 0) * Number(ing.standardCost || 0), 0) * orderData.plannedBatches;
 
   // Carton cost: use packagingCosts from config (passed in orderData or fetch from config)
-  // For now, calculate from orderData.packagingCostsSnapshot if provided
   let cartonCost = 0;
   const packagingCosts = orderData.packagingCostsSnapshot || {};
   if (Object.keys(packagingCosts).length > 0) {
@@ -54,7 +70,7 @@ async function calculateCostSummary(orderData, bom) {
     costPerKgOutput: Number(costPerKgOutput.toFixed(2)),
     calculatedAt: serverTimestamp(),
     ratesSnapshot: {
-      items: bom.ingredients.reduce((acc, ing) => {
+      items: enrichedBom.ingredients.reduce((acc, ing) => {
         acc[ing.itemId] = ing.standardCost || 0;
         return acc;
       }, {}),
