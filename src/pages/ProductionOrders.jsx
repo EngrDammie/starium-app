@@ -313,6 +313,7 @@ export default function ProductionOrders() {
   });
 
   const formatQty = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
+const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
 
   return (
     <Layout title="🏭 Production Orders" subtitle="Plan and track production runs">
@@ -444,7 +445,7 @@ export default function ProductionOrders() {
                     </div>
                     <div className="bg-[#121212] p-4 rounded border border-primary/50">
                       <div className="text-xs text-gray-400 mb-1">Total Cost (₦)</div>
-                      <div className="text-xl font-bold text-primary font-mono break-all">{totalProductionCost.toLocaleString()}</div>
+                      <div className="text-xl font-bold text-primary font-mono break-all">{formatCurrency(totalProductionCost)}</div>
                       <div className="text-xs text-gray-500 mt-1">Cost/kg Output: {costPerKgOutput.toFixed(2)}</div>
                     </div>
                   </div>
@@ -454,21 +455,21 @@ export default function ProductionOrders() {
                     <div className="text-xs font-bold text-gray-400 uppercase mb-2 flex items-center justify-between flex-wrap gap-2">
                       <span className="whitespace-nowrap">💰 Cost Breakdown</span>
                       {cartonCalcs.totalCartons > 0 && (
-                        <span className="text-status-success font-mono text-sm whitespace-nowrap">📦 Total Cartons: {cartonCalcs.totalCartons.toLocaleString()}</span>
+                        <span className="text-status-success font-mono text-sm whitespace-nowrap">📦 Total Cartons: {formatQty(cartonCalcs.totalCartons)}</span>
                       )}
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm mb-3">
                       <div className="bg-[#0a0a0a] p-3 rounded border border-[#333]">
                         <div className="text-xs text-gray-400 mb-1">Ingredient Cost</div>
-                        <div className="text-base font-bold text-white font-mono break-all">{ingredientCost.toLocaleString()}</div>
+                        <div className="text-base font-bold text-white font-mono break-all">{formatCurrency(ingredientCost)}</div>
                       </div>
                       <div className="bg-[#0a0a0a] p-3 rounded border border-[#333]">
                         <div className="text-xs text-gray-400 mb-1">Carton Cost</div>
-                        <div className="text-base font-bold text-white font-mono break-all">{cartonCost.toLocaleString()}</div>
+                        <div className="text-base font-bold text-white font-mono break-all">{formatCurrency(cartonCost)}</div>
                       </div>
                       <div className="bg-[#0a0a0a] p-3 rounded border border-primary/50">
                         <div className="text-xs text-gray-400 mb-1"><strong>TOTAL</strong></div>
-                        <div className="text-base font-bold text-primary font-mono break-all">{totalProductionCost.toLocaleString()}</div>
+                        <div className="text-base font-bold text-primary font-mono break-all">{formatCurrency(totalProductionCost)}</div>
                       </div>
                       <div className="bg-[#0a0a0a] p-3 rounded border border-[#333]">
                         <div className="text-xs text-gray-400 mb-1">Cost/kg Output</div>
@@ -497,17 +498,17 @@ export default function ProductionOrders() {
                                 return (
                                   <tr key={gram} className="hover:bg-white/5">
                                     <td className="p-2 text-white font-bold whitespace-nowrap">{gram}g</td>
-                                    <td className="p-2 text-right text-gray-300 font-mono whitespace-nowrap">{c.sachets.toLocaleString()}</td>
-                                    <td className="p-2 text-right text-status-success font-bold font-mono whitespace-nowrap">{c.cartons.toLocaleString()}</td>
-                                    <td className="p-2 text-right text-primary font-mono whitespace-nowrap">{c.cost.toLocaleString()}</td>
+                                    <td className="p-2 text-right text-gray-300 font-mono whitespace-nowrap">{formatQty(c.sachets)}</td>
+                                    <td className="p-2 text-right text-status-success font-bold font-mono whitespace-nowrap">{formatQty(c.cartons)}</td>
+                                    <td className="p-2 text-right text-primary font-mono whitespace-nowrap">{formatCurrency(c.cost)}</td>
                                   </tr>
                                 );
                               })}
                               <tr className="bg-[#0a0a0a] font-bold">
                                 <td className="p-2 text-white whitespace-nowrap">TOTAL</td>
-                                <td className="p-2 text-right text-gray-300 font-mono whitespace-nowrap">{cartonCalcs.totalSachets.toLocaleString()}</td>
-                                <td className="p-2 text-right text-status-success font-mono whitespace-nowrap">{cartonCalcs.totalCartons.toLocaleString()}</td>
-                                <td className="p-2 text-right text-primary font-mono whitespace-nowrap">{cartonCost.toLocaleString()}</td>
+                                <td className="p-2 text-right text-gray-300 font-mono whitespace-nowrap">{formatQty(cartonCalcs.totalSachets)}</td>
+                                <td className="p-2 text-right text-status-success font-mono whitespace-nowrap">{formatQty(cartonCalcs.totalCartons)}</td>
+                                <td className="p-2 text-right text-primary font-mono whitespace-nowrap">{formatCurrency(cartonCost)}</td>
                               </tr>
                             </tbody>
                           </table>
