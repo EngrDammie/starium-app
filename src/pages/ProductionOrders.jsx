@@ -308,6 +308,40 @@ export default function ProductionOrders() {
     return 'bg-[#333] text-gray-400';
   };
 
+  // Live yield calculation for Record Actuals modal
+  const calculateLiveYield = (order, actuals) => {
+    if (!order || !actuals) return null;
+    const sumActualIngredients = actuals.actualConsumption?.reduce((s, c) => s + Number(c.actualQty || 0), 0) || 0;
+    const actualOutput = Number(actuals.actualPowderKg || 0);
+    const yieldPct = sumActualIngredients > 0 ? (actualOutput / sumActualIngredients * 100) : 0;
+    const losses = sumActualIngredients - actualOutput;
+    const referenceYield = (order.plannedPowderKg && order.plannedConsumption?.length)
+      ? (order.plannedPowderKg / order.plannedConsumption.reduce((s, c) => s + c.plannedQty, 0) * 100)
+      : 0;
+    const yieldDiff = referenceYield > 0 ? yieldPct - referenceYield : 0;
+    const yieldStatus = referenceYield > 0
+      ? (Math.abs(yieldDiff) <= 2 ? 'success' : Math.abs(yieldDiff) <= 5 ? 'warning' : 'danger')
+      : 'neutral';
+    return {
+      sumActualIngredients,
+      actualOutput,
+      yieldPct,
+      losses,
+      referenceYield,
+      yieldDiff,
+      yieldStatus
+    };
+  };
+
+  // Live yield data for Record Actuals modal (computed once per render)
+  const yieldData = calculateLiveYield(selectedOrder, actualsForm);
+  const statusColors = {
+    success: 'bg-status-success/20 text-status-success border-status-success/30',
+    warning: 'bg-status-warning/20 text-status-warning border-status-warning/30',
+    danger: 'bg-status-danger/20 text-status-danger border-status-danger/30',
+    neutral: 'bg-[#333] text-gray-400 border-[#444]'
+  };
+
   const pendingApprovals = orders.filter(o => {
     if (!o.approvalState || !o.approvalState.approvalEnabled) return false;
     if (o.approvalState.status !== 'PENDING_APPROVAL') return false;
@@ -730,6 +764,49 @@ const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
                 <label className="block text-xs text-gray-400 mb-1">Actual Output (kg)</label>
                 <input type="number" step="0.01" min="0" value={actualsForm.actualPowderKg} onChange={e => setActualsForm({ ...actualsForm, actualPowderKg: Number(e.target.value) || 0 })} className="w-full p-2 bg-[#121212] border border-[#444] rounded text-white outline-none focus:border-primary" required />
               </div>
+
+              {/* Live Yield Display */}
+              {yieldData && (
+                <div key="live-yield" className={`mb-4 p-3 rounded-lg border ${statusColors[yieldData.yieldStatus]}`}>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-bold text-gray-400 uppercase">📊 Live Yield</span>
+                    <span className={`text-lg font-bold font-mono ${yieldData.yieldStatus === 'success' ? 'text-status-success' : yieldData.yieldStatus === 'warning' ? 'text-status-warning' : yieldData.yieldStatus === 'danger' ? 'text-status-danger' : 'text-white'}`}>
+                      {yieldData.yieldPct.toFixed(2)}%
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-4 gap-3 text-xs">
+                    <div className="bg-[#0a0a0a] p-2 rounded border border-[#333]">
+                      <div className="text-gray-400">Σ Ingredients (kg)</div>
+                      <div className="text-white font-bold font-mono">{yieldData.sumActualIngredients.toFixed(2)}</div>
+                    </div>
+                    <div className="bg-[#0a0a0a] p-2 rounded border border-[#333]">
+                      <div className="text-gray-400">Output (kg)</div>
+                      <div className="text-white font-bold font-mono">{yieldData.actualOutput.toFixed(2)}</div>
+                    </div>
+                    <div className="bg-[#0a0a0a] p-2 rounded border border-[#333]">
+                      <div className="text-gray-400">Losses (kg)</div>
+                      <div className="text-status-warning font-bold font-mono">{yieldData.losses.toFixed(2)}</div>
+                    </div>
+                    <div className="bg-[#0a0a0a] p-2 rounded border border-[#333]">
+                      <div className="text-gray-400">vs BOM Yield</div>
+                      <div className={`font-bold font-mono ${yieldData.yieldStatus === 'success' ? 'text-status-success' : yieldData.yieldStatus === 'warning' ? 'text-status-warning' : yieldData.yieldStatus === 'danger' ? 'text-status-danger' : 'text-white'}`}>
+                        {yieldData.referenceYield > 0 ? (yieldData.yieldDiff > 0 ? '+' : '') + yieldData.yieldDiff.toFixed(2) + '%' : '—'}
+                      </div>
+                    </div>
+                  </div>
+                  {yieldData.referenceYield > 0 && Math.abs(yieldData.yieldDiff) > 5 && (
+                    <div className="mt-2 text-xs text-status-danger bg-status-danger/10 p-2 rounded border border-status-danger/30">
+                      ⚠️ Yield deviation &gt; 5% from BOM ({yieldData.referenceYield.toFixed(2)}%). Verify weights.
+                    </div>
+                  )}
+                  {yieldData.referenceYield > 0 && Math.abs(yieldData.yieldDiff) <= 2 && (
+                    <div className="mt-2 text-xs text-status-success bg-status-success/10 p-2 rounded border border-status-success/30">
+                      ✅ Yield on target (BOM: {yieldData.referenceYield.toFixed(2)}%).
+                    </div>
+                  )}
+                </div>
+              )}
+
               <div className="mb-4">
                 <h5 className="text-xs font-bold text-gray-400 uppercase mb-2">Actual Consumption</h5>
                 <div className="space-y-2 overflow-x-auto">
