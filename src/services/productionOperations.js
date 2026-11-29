@@ -141,7 +141,7 @@ export async function createProductionOrder(orderData, createdByUid, createdByNa
     approvalState,
     currentApprovalStep: approvalState.currentStep,
     producedBy: createdByUid,
-    producedByName,
+    producedByName: createdByName,
     recordedBy: null,
     recordedAt: null,
     notes: orderData.notes || '',
