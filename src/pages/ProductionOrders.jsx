@@ -252,13 +252,16 @@ export default function ProductionOrders() {
   };
 
   const handleOpenActuals = (order) => {
-    const actualConsumption = order.plannedConsumption.map(p => ({
+    // Auto-generate lot numbers for raw materials: L-RM-YYYYMMDD-XXXX
+    const today = new Date();
+    const dateStr = today.toISOString().slice(0, 10).replace(/-/g, '');
+    const actualConsumption = order.plannedConsumption.map((p, i) => ({
       itemId: p.itemId,
       itemName: p.itemName,
       plannedQty: p.plannedQty,
       actualQty: p.plannedQty,
       unitOfMeasure: p.unitOfMeasure,
-      lotId: ''
+      lotId: `L-RM-${dateStr}-${String(i + 1).padStart(4, '0')}` // pre-filled, editable
     }));
     setActualsForm({ actualConsumption, actualPowderKg: order.plannedPowderKg, outputLotId: generateLotNumber() });
     setSelectedOrder(order);
