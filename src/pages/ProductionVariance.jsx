@@ -67,7 +67,7 @@ export default function ProductionVariance() {
   };
 
   return (
-    <Layout title="📊 Production Variance" subtitle="Planned vs Actual — raw materials, packing, and costs">
+    <Layout title="📊 Production Variance" subtitle="Planned vs Actual — raw materials, packing, and costs" maxWidth="max-w-7xl">
       <div className="mb-6">
         <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
           <div>

@@ -4,15 +4,16 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useConfig } from '../context/ConfigContext';
 import { subscribeToProductionOrders } from '../services/productionOperations';
 import { recordPackingActuals, getPackingActuals } from '../services/productionOperations';
-import { subscribeToBoms } from '../services/bomOperations';
 import Layout from '../components/Layout';
 
 const SKU_IDS = ['22', '40', '45', '85', '125', '170', '850'];
 
 export default function PackingActuals() {
   const { currentUser } = useAuth();
+  const { config } = useConfig();
   const [orders, setOrders] = useState([]);
   const [selectedOrderNumber, setSelectedOrderNumber] = useState('');
   const [loading, setLoading] = useState(true);
@@ -45,6 +46,9 @@ export default function PackingActuals() {
 
   const selectedOrder = orders.find(o => o.orderNumber === selectedOrderNumber);
 
+  // Get piecesPerCarton from gramSpecs in config
+  const gramSpecs = config?.gramSpecs || {};
+
   // Calculate planned sachets/cartons from order's packingPlan + actual powder kg
   const plannedPacking = useMemo(() => {
     if (!selectedOrder) return {};
@@ -55,13 +59,12 @@ export default function PackingActuals() {
       const pct = plan[gram] || 0;
       if (pct === 0) continue;
       const sachets = Math.round((actualPowder * 1000 / gram) * (pct / 100));
-      const spec = selectedOrder.bomSpecs?.[gram] || {};
-      const piecesPerCarton = spec.piecesPerCarton || 1;
+      const piecesPerCarton = gramSpecs[gram]?.piecesPerCarton || 1;
       const cartons = Math.round(sachets / piecesPerCarton);
       result[gram] = { sachets, cartons };
     }
     return result;
-  }, [selectedOrder]);
+  }, [selectedOrder, gramSpecs]);
 
   const handleSave = async (e) => {
     e.preventDefault();
@@ -124,7 +127,7 @@ export default function PackingActuals() {
   };
 
   return (
-    <Layout title="📦 Packing Actuals" subtitle="Record actual sachets and cartons per shift">
+    <Layout title="📦 Packing Actuals" subtitle="Record actual sachets and cartons per shift" maxWidth="max-w-7xl">
       <div className="mb-6">
         <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
           <div>
