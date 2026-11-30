@@ -73,7 +73,8 @@ export const MENU_CONFIG = [
       { path: '/empty-silos-report', label: 'Empty Silos Report', icon: '📋', allowedRoles: ['qc_manager', 'prod_manager', 'packaging_manager'] },
       { path: '/stopped-machines-report', label: 'Stopped Machines Report', icon: '📊', allowedRoles: ['qc_manager', 'prod_manager', 'packaging_manager'] },
       { path: '/qc-sachet-report', label: 'QC Sachet Report', icon: '⚖️', allowedRoles: ['qc_manager'] },
-      { path: '/string-weight-averages-report', label: 'String Weight Averages', icon: '⚖️', allowedRoles: ['qc_manager'] }
+      { path: '/string-weight-averages-report', label: 'String Weight Averages', icon: '⚖️', allowedRoles: ['qc_manager'] },
+      { path: '/cost-trend-dashboard', label: 'Cost Trend Dashboard', icon: '📈', allowedRoles: ['prod_manager', 'qc_manager', 'finance_manager', 'packaging_manager'] }
     ]
   },
   {

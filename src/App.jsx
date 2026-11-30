@@ -53,6 +53,7 @@ import BomApprovals from './pages/BomApprovals';
 import ProductionOrders from './pages/ProductionOrders';
 import PackingActuals from './pages/PackingActuals';
 import ProductionVariance from './pages/ProductionVariance';
+import CostTrendDashboard from './pages/CostTrendDashboard';
 
 function App() {
   return (
@@ -121,6 +122,7 @@ function App() {
       <Route path="/production-orders" element={<ProtectedRoute><ProductionOrders /></ProtectedRoute>} />
       <Route path="/packing-actuals" element={<ProtectedRoute><PackingActuals /></ProtectedRoute>} />
       <Route path="/production-variance" element={<ProtectedRoute><ProductionVariance /></ProtectedRoute>} />
+      <Route path="/cost-trend-dashboard" element={<ProtectedRoute><CostTrendDashboard /></ProtectedRoute>} />
     </Routes>
   );
 }
