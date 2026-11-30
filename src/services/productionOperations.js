@@ -540,12 +540,34 @@ export async function getPendingApprovalsForRole(userRole) {
 
 // ─── VARIANCE CALCULATIONS ──────────────────────────────────────────
 
-export function calculateProductionVariance(productionOrder, packingActuals = []) {
+export async function calculateProductionVariance(productionOrder, packingActuals = []) {
   const { plannedConsumption, actualConsumption, plannedPowderKg, actualPowderKg, costSummary, packingPlan } = productionOrder;
 
   // Get rates from costSummary snapshot
   const itemRates = costSummary?.ratesSnapshot?.items || {};
-  const packagingRates = costSummary?.ratesSnapshot?.packaging || {};
+  const packagingRatesSnapshot = costSummary?.ratesSnapshot?.packaging || {};
+
+  // Fetch current packaging config for selling prices (may have been updated after order creation)
+  let currentPackaging = {};
+  try {
+    const { doc, getDoc } = await import('firebase/firestore');
+    const { db } = await import('../config/firebase');
+    const snap = await getDoc(doc(db, 'config', 'packaging_costs'));
+    if (snap.exists()) currentPackaging = snap.data() || {};
+  } catch (e) {
+    console.warn('Could not fetch current packaging config:', e);
+  }
+
+  // Merge snapshot with current config (current takes precedence for selling prices)
+  const packagingRates = {};
+  for (const sku of SKU_IDS) {
+    packagingRates[sku] = {
+      ...packagingRatesSnapshot[sku],
+      ...currentPackaging[sku],
+      // Ensure sellingPricePerCarton comes from current config if available
+      sellingPricePerCarton: currentPackaging[sku]?.sellingPricePerCarton || packagingRatesSnapshot[sku]?.sellingPricePerCarton || 0
+    };
+  }
 
   // Aggregate actual cartons from packingActuals collection
   const actualCartonsFromPacking = {};

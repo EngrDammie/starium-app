@@ -206,7 +206,7 @@ export default function ProductionOrders() {
     if (!varianceOpen || !varianceOrder) return;
     const loadVariance = async () => {
       const packingActuals = await getPackingActuals(varianceOrder.orderNumber);
-      const variance = calculateProductionVariance(varianceOrder, packingActuals);
+      const variance = await calculateProductionVariance(varianceOrder, packingActuals);
       setVarianceData(variance);
     };
     loadVariance();
@@ -1063,11 +1063,17 @@ const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
                       <th className="p-3">💰 Actual Cost</th>
                       <th className="p-3">💰 Cost Var</th>
                       <th className="p-3">📈 Cost Var %</th>
+                      <th className="p-3">💰 Planned Rev</th>
+                      <th className="p-3">💰 Actual Rev</th>
+                      <th className="p-3">💰 Rev Var</th>
+                      <th className="p-3">📈 Rev Var %</th>
+                      <th className="p-3">💰 Profit Var</th>
+                      <th className="p-3">Margin Var</th>
                       <th className="p-3">Status</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#333]">
-                    {Object.entries(varianceData.packingVariance).map(([sku, r]) => (
+                    {varianceData.packingVariance ? Object.entries(varianceData.packingVariance).map(([sku, r]) => (
                       <tr key={sku} className="hover:bg-white/5">
                         <td className="p-3 text-white font-bold">{sku}g</td>
                         <td className="p-3 text-gray-400 mono">{Number(r.plannedCartons).toLocaleString()}</td>
@@ -1078,9 +1084,17 @@ const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
                         <td className="p-3 text-white mono">{Number(r.actualCost).toLocaleString()}</td>
                         <td className="p-3 text-white mono">{r.costVariance > 0 ? '+' : ''}{Number(r.costVariance).toLocaleString()}</td>
                         <td className="p-3 text-white mono">{r.costVariancePercent > 0 ? '+' : ''}{r.costVariancePercent}%</td>
+                        <td className="p-3 text-gray-400 mono">{Number(r.plannedRevenue || 0).toLocaleString()}</td>
+                        <td className="p-3 text-white mono">{Number(r.actualRevenue || 0).toLocaleString()}</td>
+                        <td className="p-3 text-white mono">{r.revenueVariance > 0 ? '+' : ''}{Number(r.revenueVariance || 0).toLocaleString()}</td>
+                        <td className="p-3 text-white mono">{r.revenueVariancePercent > 0 ? '+' : ''}{r.revenueVariancePercent}%</td>
+                        <td className="p-3 text-white mono">{r.profitVariance > 0 ? '+' : ''}{Number(r.profitVariance || 0).toLocaleString()}</td>
+                        <td className="p-3 text-white mono">{r.marginVariance > 0 ? '+' : ''}{r.marginVariance}%</td>
                         <td className="p-3"><span className={`px-2 py-0.5 rounded text-xs ${r.status === 'OK' ? 'bg-status-success/20 text-status-success' : r.status === 'WARNING' ? 'bg-status-warning/20 text-status-warning' : 'bg-status-danger/20 text-status-danger'}`}>{r.status}</span></td>
                       </tr>
-                    ))}
+                    )) : (
+                      <tr><td colSpan="16" className="p-6 text-center text-gray-500">No packing variance data</td></tr>
+                    )}
                   </tbody>
                 </table>
               </div>
@@ -1113,6 +1127,36 @@ const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
                 </div>
               </div>
             </div>
+
+            {/* Revenue / Profit / Margin Breakdown */}
+            {varianceData.revenue && varianceData.profit && varianceData.margin && (
+              <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="bg-[#1a1a1a] p-4 rounded-xl border border-[#333]">
+                  <div className="text-xs text-gray-400 uppercase mb-3">Revenue</div>
+                  <div className="grid grid-cols-3 gap-2 text-sm">
+                    <div><span className="text-gray-400">Planned</span> <div className="text-white font-bold">{Number(varianceData.revenue.planned).toLocaleString()}</div></div>
+                    <div><span className="text-gray-400">Actual</span> <div className="text-white font-bold">{Number(varianceData.revenue.actual).toLocaleString()}</div></div>
+                    <div><span className="text-gray-400">Variance</span> <div className="text-white font-bold {varianceColor(varianceData.revenue.variance)}">{varianceData.revenue.variance > 0 ? '+' : ''}{Number(varianceData.revenue.variance).toLocaleString()} ({varianceData.revenue.variancePercent > 0 ? '+' : ''}{varianceData.revenue.variancePercent}%)</div></div>
+                  </div>
+                </div>
+                <div className="bg-[#1a1a1a] p-4 rounded-xl border border-[#333]">
+                  <div className="text-xs text-gray-400 uppercase mb-3">Profit</div>
+                  <div className="grid grid-cols-3 gap-2 text-sm">
+                    <div><span className="text-gray-400">Planned</span> <div className="text-white font-bold">{Number(varianceData.profit.planned).toLocaleString()}</div></div>
+                    <div><span className="text-gray-400">Actual</span> <div className="text-white font-bold">{Number(varianceData.profit.actual).toLocaleString()}</div></div>
+                    <div><span className="text-gray-400">Variance</span> <div className="text-white font-bold {varianceColor(varianceData.profit.variance)}">{varianceData.profit.variance > 0 ? '+' : ''}{Number(varianceData.profit.variance).toLocaleString()} ({varianceData.profit.variancePercent > 0 ? '+' : ''}{varianceData.profit.variancePercent}%)</div></div>
+                  </div>
+                </div>
+                <div className="bg-[#1a1a1a] p-4 rounded-xl border border-[#333]">
+                  <div className="text-xs text-gray-400 uppercase mb-3">Margin %</div>
+                  <div className="grid grid-cols-3 gap-2 text-sm">
+                    <div><span className="text-gray-400">Planned</span> <div className="text-white font-bold">{varianceData.margin.plannedPercent}%</div></div>
+                    <div><span className="text-gray-400">Actual</span> <div className="text-white font-bold">{varianceData.margin.actualPercent}%</div></div>
+                    <div><span className="text-gray-400">Variance</span> <div className="text-white font-bold {varianceColor(varianceData.margin.variance)}">{varianceData.margin.variance > 0 ? '+' : ''}{varianceData.margin.variance}%</div></div>
+                  </div>
+                </div>
+              </div>
+            )}
 
             <div className="flex justify-end gap-2 pt-4 border-t border-[#333]">
               <button onClick={() => { setVarianceOpen(false); setVarianceOrder(null); setVarianceData(null); }} className="px-4 py-2 rounded bg-[#333] text-white hover:bg-[#555]">Close</button>

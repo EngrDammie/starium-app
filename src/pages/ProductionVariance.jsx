@@ -37,7 +37,7 @@ export default function ProductionVariance() {
       const packingActuals = await getPackingActuals(selectedOrderNumber);
       setOrder(ord);
       if (ord) {
-        const v = calculateProductionVariance(ord, packingActuals);
+        const v = await calculateProductionVariance(ord, packingActuals);
         setVariance(v);
       }
     };
