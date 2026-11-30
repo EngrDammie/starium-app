@@ -436,15 +436,13 @@ export async function updatePackingPlan(orderNumber, packingPlan) {
 // ─── PACKING ACTUALS ────────────────────────────────────────────────
 
 export async function recordPackingActuals(orderNumber, actuals) {
-  // actuals: [{ sku, shift, team, date, plannedSachets, actualSachets, plannedCartons, actualCartons }]
+  // actuals: [{ sku, date, plannedSachets, actualSachets, plannedCartons, actualCartons }]
   const batch = writeBatch(db);
   for (const a of actuals) {
     const ref = doc(PACKING_ACTUALS_COLLECTION);
     batch.set(ref, {
       productionOrderId: orderNumber,
       sku: a.sku,
-      shift: a.shift,
-      team: a.team,
       date: a.date,
       plannedSachets: a.plannedSachets,
       actualSachets: a.actualSachets,
