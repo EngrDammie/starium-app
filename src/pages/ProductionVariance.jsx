@@ -269,6 +269,30 @@ export default function ProductionVariance() {
                   <div><span className="text-gray-400">Variance</span> <div className="text-white font-bold {varianceColor(variance.cost.carton.variance)}">{variance.cost.carton.variance > 0 ? '+' : ''}{formatCurrency(variance.cost.carton.variance)} ({variance.cost.carton.variancePercent > 0 ? '+' : ''}{variance.cost.carton.variancePercent}%)</div></div>
                 </div>
               </div>
+              <div className="bg-[#1a1a1a] p-4 rounded-xl border border-[#333]">
+                <div className="text-xs text-gray-400 uppercase mb-3">Revenue</div>
+                <div className="grid grid-cols-3 gap-2 text-sm">
+                  <div><span className="text-gray-400">Planned</span> <div className="text-white font-bold">{formatCurrency(variance.revenue?.planned || 0)}</div></div>
+                  <div><span className="text-gray-400">Actual</span> <div className="text-white font-bold">{formatCurrency(variance.revenue?.actual || 0)}</div></div>
+                  <div><span className="text-gray-400">Variance</span> <div className="text-white font-bold {varianceColor(variance.revenue?.variance || 0)}">{variance.revenue?.variance > 0 ? '+' : ''}{formatCurrency(variance.revenue?.variance || 0)} ({variance.revenue?.variancePercent > 0 ? '+' : ''}{variance.revenue?.variancePercent}%)</div></div>
+                </div>
+              </div>
+              <div className="bg-[#1a1a1a] p-4 rounded-xl border border-[#333]">
+                <div className="text-xs text-gray-400 uppercase mb-3">Profit</div>
+                <div className="grid grid-cols-3 gap-2 text-sm">
+                  <div><span className="text-gray-400">Planned</span> <div className="text-white font-bold">{formatCurrency(variance.profit?.planned || 0)}</div></div>
+                  <div><span className="text-gray-400">Actual</span> <div className="text-white font-bold">{formatCurrency(variance.profit?.actual || 0)}</div></div>
+                  <div><span className="text-gray-400">Variance</span> <div className="text-white font-bold {varianceColor(variance.profit?.variance || 0)}">{variance.profit?.variance > 0 ? '+' : ''}{formatCurrency(variance.profit?.variance || 0)} ({variance.profit?.variancePercent > 0 ? '+' : ''}{variance.profit?.variancePercent}%)</div></div>
+                </div>
+              </div>
+              <div className="bg-[#1a1a1a] p-4 rounded-xl border border-[#333] md:col-span-2">
+                <div className="text-xs text-gray-400 uppercase mb-3">Margin %</div>
+                <div className="grid grid-cols-3 gap-2 text-sm">
+                  <div><span className="text-gray-400">Planned</span> <div className="text-white font-bold">{variance.margin?.plannedPercent || 0}%</div></div>
+                  <div><span className="text-gray-400">Actual</span> <div className="text-white font-bold">{variance.margin?.actualPercent || 0}%</div></div>
+                  <div><span className="text-gray-400">Variance</span> <div className="text-white font-bold {varianceColor(variance.margin?.variance || 0)}">{variance.margin?.variance > 0 ? '+' : ''}{variance.margin?.variance}%</div></div>
+                </div>
+              </div>
               <div className="bg-[#1a1a1a] p-4 rounded-xl border border-[#333] md:col-span-2">
                 <div className="text-xs text-gray-400 uppercase mb-3">Cost per kg Output</div>
                 <div className="grid grid-cols-3 gap-2 text-sm">
