@@ -75,8 +75,6 @@ export default function PackingActuals() {
     try {
       const actuals = records.map(r => ({
         sku: r.sku,
-        shift: r.shift,
-        team: r.team,
         date: r.date,
         plannedSachets: plannedPacking[r.sku]?.sachets || 0,
         actualSachets: r.actualSachets,
