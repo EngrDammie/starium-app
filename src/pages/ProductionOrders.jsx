@@ -8,7 +8,8 @@ import { useConfig } from '../context/ConfigContext';
 import {
   createProductionOrder, submitProductionOrder, processProductionOrderApproval,
   startProductionOrder, completeProductionOrder,
-  subscribeToProductionOrders
+  subscribeToProductionOrders,
+  calculateProductionVariance, getPackingActuals
 } from '../services/productionOperations';
 import { subscribeToBoms, getActiveBoms } from '../services/bomOperations';
 import { subscribeToWarehouses, subscribeToBins, getStockForBin, subscribeToItems } from '../services/inventoryOperations';
@@ -43,6 +44,9 @@ export default function ProductionOrders() {
   const [actualsForm, setActualsForm] = useState({ actualConsumption: [], actualPowderKg: 0, outputLotId: '' });
   const [viewOpen, setViewOpen] = useState(false);
   const [viewingBom, setViewingBom] = useState(null);
+  const [varianceOpen, setVarianceOpen] = useState(false);
+  const [varianceOrder, setVarianceOrder] = useState(null);
+  const [varianceData, setVarianceData] = useState(null);
 
   // Items for standardCost lookup
   const [items, setItems] = useState([]);
@@ -196,6 +200,17 @@ export default function ProductionOrders() {
     });
     setForm(prev => ({ ...prev, binAssignments: assignments }));
   }, [selectedBom]);
+
+  // Load variance data when modal opens
+  useEffect(() => {
+    if (!varianceOpen || !varianceOrder) return;
+    const loadVariance = async () => {
+      const packingActuals = await getPackingActuals(varianceOrder.orderNumber);
+      const variance = calculateProductionVariance(varianceOrder, packingActuals);
+      setVarianceData(variance);
+    };
+    loadVariance();
+  }, [varianceOpen, varianceOrder]);
 
   const userCanCreate = userDeptRoles.includes('production_supervisor');
   const userCanApprove = userActionRoles.includes('production_supervisor') || userActionRoles.includes('plant_manager');
@@ -438,6 +453,9 @@ const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
                     )}
                     {(o.status === 'DRAFT' || o.status === 'PLANNED') && userCanCreate && (
                       <button onClick={() => handleCancel(o.orderNumber)} className="bg-status-danger/20 text-status-danger px-3 py-1 rounded text-xs hover:bg-status-danger hover:text-white">🗑️ Cancel</button>
+                    )}
+                    {o.status === 'COMPLETED' && (
+                      <button onClick={() => { setVarianceOrder(o); setVarianceOpen(true); }} className="bg-primary/20 text-primary px-3 py-1 rounded text-xs hover:bg-primary hover:text-white">📊 Variance</button>
                     )}
                   </td>
                 </tr>
@@ -948,6 +966,156 @@ const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
 
             <div className="flex justify-end gap-2 pt-4 border-t border-[#333]">
               <button onClick={() => { setViewOpen(false); setViewingBom(null); }} className="px-4 py-2 rounded bg-[#333] text-white hover:bg-[#555]">Close</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Variance Modal */}
+      {varianceOpen && varianceOrder && varianceData && (
+        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 animate-[fadeIn_0.2s_ease]" onClick={() => { setVarianceOpen(false); setVarianceOrder(null); setVarianceData(null); }}>
+          <div className="bg-[#1a1a1a] border border-[#444] rounded-xl p-6 w-full max-w-5xl max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+            <div className="flex justify-between items-center mb-6 border-b border-[#333] pb-4">
+              <div>
+                <h3 className="text-xl font-bold text-white">📊 Variance Report: {varianceOrder.orderNumber}</h3>
+                <div className="flex items-center gap-4 text-sm text-gray-400 mt-1">
+                  <span>{varianceOrder.bomName} v{varianceOrder.bomVersion}</span>
+                  <span className="px-2 py-0.5 rounded bg-status-success/20 text-status-success">{varianceOrder.plannedBatches} batch(es)</span>
+                </div>
+              </div>
+              <button onClick={() => { setVarianceOpen(false); setVarianceOrder(null); setVarianceData(null); }} className="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+            </div>
+
+            {/* Order Header */}
+            <div className="grid grid-cols-4 gap-4 mb-6">
+              <div className="bg-[#121212] p-4 rounded border border-[#333]">
+                <div className="text-gray-400 text-xs">Planned Powder</div>
+                <div className="text-white font-bold text-lg">{varianceData.powder.planned.toLocaleString()} kg</div>
+              </div>
+              <div className="bg-[#121212] p-4 rounded border border-[#333]">
+                <div className="text-gray-400 text-xs">Actual Powder</div>
+                <div className="text-white font-bold text-lg">{varianceData.powder.actual.toLocaleString()} kg</div>
+              </div>
+              <div className="bg-[#121212] p-4 rounded border border-[#333]">
+                <div className="text-gray-400 text-xs">Variance</div>
+                <div className="text-white font-bold text-lg">
+                  {varianceData.powder.variance > 0 ? '+' : ''}{varianceData.powder.variance.toLocaleString()} kg ({varianceData.powder.variancePercent > 0 ? '+' : ''}{varianceData.powder.variancePercent}%)
+                </div>
+              </div>
+              <div className="bg-[#121212] p-4 rounded border border-[#333]">
+                <div className="text-gray-400 text-xs">Actual Yield</div>
+                <div className="text-white font-bold text-lg">{varianceData.powder.actualYieldPercent?.toFixed(2) || '—'}%</div>
+              </div>
+            </div>
+
+            {/* Raw Material Variance Table */}
+            <div className="mb-6">
+              <h4 className="text-xs font-bold text-gray-400 uppercase mb-3">🧪 Raw Material Variance (Qty + Cost)</h4>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b-2 border-primary text-primary text-xs uppercase tracking-wider">
+                      <th className="p-3">🧪 Ingredient</th>
+                      <th className="p-3">📋 Planned (kg)</th>
+                      <th className="p-3">✅ Actual (kg)</th>
+                      <th className="p-3">📊 Var (kg)</th>
+                      <th className="p-3">📈 Var %</th>
+                      <th className="p-3">💰 Planned Cost</th>
+                      <th className="p-3">💰 Actual Cost</th>
+                      <th className="p-3">💰 Cost Var</th>
+                      <th className="p-3">📈 Cost Var %</th>
+                      <th className="p-3">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#333]">
+                    {varianceData.rawMaterialVariance.map((r, i) => (
+                      <tr key={i} className="hover:bg-white/5">
+                        <td className="p-3 text-white">{r.itemName}</td>
+                        <td className="p-3 text-gray-400 mono">{Number(r.plannedQty).toLocaleString()}</td>
+                        <td className="p-3 text-white mono">{Number(r.actualQty).toLocaleString()}</td>
+                        <td className="p-3 text-white mono">{r.variance > 0 ? '+' : ''}{Number(r.variance).toLocaleString()}</td>
+                        <td className="p-3 text-white mono">{r.variancePercent > 0 ? '+' : ''}{r.variancePercent}%</td>
+                        <td className="p-3 text-gray-400 mono">{Number(r.plannedCost).toLocaleString()}</td>
+                        <td className="p-3 text-white mono">{Number(r.actualCost).toLocaleString()}</td>
+                        <td className="p-3 text-white mono">{r.costVariance > 0 ? '+' : ''}{Number(r.costVariance).toLocaleString()}</td>
+                        <td className="p-3 text-white mono">{r.costVariancePercent > 0 ? '+' : ''}{r.costVariancePercent}%</td>
+                        <td className="p-3"><span className={`px-2 py-0.5 rounded text-xs ${r.status === 'OK' ? 'bg-status-success/20 text-status-success' : r.status === 'WARNING' ? 'bg-status-warning/20 text-status-warning' : 'bg-status-danger/20 text-status-danger'}`}>{r.status}</span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Packing Variance Table */}
+            <div className="mb-6">
+              <h4 className="text-xs font-bold text-gray-400 uppercase mb-3">📦 Packing Variance (Qty + Cost)</h4>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b-2 border-primary text-primary text-xs uppercase tracking-wider">
+                      <th className="p-3">📦 SKU</th>
+                      <th className="p-3">📋 Planned Cartons</th>
+                      <th className="p-3">✅ Actual Cartons</th>
+                      <th className="p-3">📊 Var</th>
+                      <th className="p-3">📈 Var %</th>
+                      <th className="p-3">💰 Planned Cost</th>
+                      <th className="p-3">💰 Actual Cost</th>
+                      <th className="p-3">💰 Cost Var</th>
+                      <th className="p-3">📈 Cost Var %</th>
+                      <th className="p-3">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#333]">
+                    {Object.entries(varianceData.packingVariance).map(([sku, r]) => (
+                      <tr key={sku} className="hover:bg-white/5">
+                        <td className="p-3 text-white font-bold">{sku}g</td>
+                        <td className="p-3 text-gray-400 mono">{Number(r.plannedCartons).toLocaleString()}</td>
+                        <td className="p-3 text-white mono">{Number(r.actualCartons).toLocaleString()}</td>
+                        <td className="p-3 text-white mono">{r.variance > 0 ? '+' : ''}{Number(r.variance).toLocaleString()}</td>
+                        <td className="p-3 text-white mono">{r.variancePercent > 0 ? '+' : ''}{r.variancePercent}%</td>
+                        <td className="p-3 text-gray-400 mono">{Number(r.plannedCost).toLocaleString()}</td>
+                        <td className="p-3 text-white mono">{Number(r.actualCost).toLocaleString()}</td>
+                        <td className="p-3 text-white mono">{r.costVariance > 0 ? '+' : ''}{Number(r.costVariance).toLocaleString()}</td>
+                        <td className="p-3 text-white mono">{r.costVariancePercent > 0 ? '+' : ''}{r.costVariancePercent}%</td>
+                        <td className="p-3"><span className={`px-2 py-0.5 rounded text-xs ${r.status === 'OK' ? 'bg-status-success/20 text-status-success' : r.status === 'WARNING' ? 'bg-status-warning/20 text-status-warning' : 'bg-status-danger/20 text-status-danger'}`}>{r.status}</span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Cost Summary Cards */}
+            <div className="grid grid-cols-3 gap-4 mb-6">
+              <div className="bg-[#121212] p-4 rounded border border-[#333]">
+                <h5 className="text-xs font-bold text-gray-400 uppercase mb-2">🧪 Raw Material Cost</h5>
+                <div className="space-y-1 text-sm">
+                  <div className="flex justify-between"><span className="text-gray-400">Planned</span><span className="text-white font-bold">{Number(varianceData.cost.ingredient.planned).toLocaleString()}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-400">Actual</span><span className="text-white font-bold">{Number(varianceData.cost.ingredient.actual).toLocaleString()}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-400">Variance</span><span className={`text-white font-bold ${varianceData.cost.ingredient.variance > 0 ? 'text-status-danger' : 'text-status-success'}`}>{varianceData.cost.ingredient.variance > 0 ? '+' : ''}{Number(varianceData.cost.ingredient.variance).toLocaleString()} ({varianceData.cost.ingredient.variancePercent > 0 ? '+' : ''}{varianceData.cost.ingredient.variancePercent}%)</span></div>
+                </div>
+              </div>
+              <div className="bg-[#121212] p-4 rounded border border-[#333]">
+                <h5 className="text-xs font-bold text-gray-400 uppercase mb-2">📦 Packing Cost</h5>
+                <div className="space-y-1 text-sm">
+                  <div className="flex justify-between"><span className="text-gray-400">Planned</span><span className="text-white font-bold">{Number(varianceData.cost.carton.planned).toLocaleString()}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-400">Actual</span><span className="text-white font-bold">{Number(varianceData.cost.carton.actual).toLocaleString()}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-400">Variance</span><span className={`text-white font-bold ${varianceData.cost.carton.variance > 0 ? 'text-status-danger' : 'text-status-success'}`}>{varianceData.cost.carton.variance > 0 ? '+' : ''}{Number(varianceData.cost.carton.variance).toLocaleString()} ({varianceData.cost.carton.variancePercent > 0 ? '+' : ''}{varianceData.cost.carton.variancePercent}%)</span></div>
+                </div>
+              </div>
+              <div className="bg-[#121212] p-4 rounded border border-[#333]">
+                <h5 className="text-xs font-bold text-gray-400 uppercase mb-2">⚖️ Cost per kg Output</h5>
+                <div className="space-y-1 text-sm">
+                  <div className="flex justify-between"><span className="text-gray-400">Planned</span><span className="text-white font-bold">{Number(varianceData.cost.costPerKg.planned).toLocaleString()}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-400">Actual</span><span className="text-white font-bold">{Number(varianceData.cost.costPerKg.actual).toLocaleString()}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-400">Variance</span><span className={`text-white font-bold ${varianceData.cost.costPerKg.variance > 0 ? 'text-status-danger' : 'text-status-success'}`}>{varianceData.cost.costPerKg.variance > 0 ? '+' : ''}{Number(varianceData.cost.costPerKg.variance).toLocaleString()} ({varianceData.cost.costPerKg.variancePercent > 0 ? '+' : ''}{varianceData.cost.costPerKg.variancePercent}%)</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2 pt-4 border-t border-[#333]">
+              <button onClick={() => { setVarianceOpen(false); setVarianceOrder(null); setVarianceData(null); }} className="px-4 py-2 rounded bg-[#333] text-white hover:bg-[#555]">Close</button>
             </div>
           </div>
         </div>
