@@ -49,8 +49,8 @@ export default function ProductionVariance() {
     setTimeout(() => setToast({ show: false, message: '', isError: false }), 3000);
   };
 
-  const formatQty = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
-  const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
+  const formatQty = (val) => Number(val).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  const formatCurrency = (val) => Number(val).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
   const statusBadge = (status) => {
     const colors = {
