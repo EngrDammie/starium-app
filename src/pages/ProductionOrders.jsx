@@ -309,15 +309,19 @@ export default function ProductionOrders() {
   };
 
   // Live yield calculation for Record Actuals modal
-  const calculateLiveYield = (order, actuals) => {
+  const calculateLiveYield = (order, actuals, activeBoms) => {
     if (!order || !actuals) return null;
     const sumActualIngredients = actuals.actualConsumption?.reduce((s, c) => s + Number(c.actualQty || 0), 0) || 0;
     const actualOutput = Number(actuals.actualPowderKg || 0);
     const yieldPct = sumActualIngredients > 0 ? (actualOutput / sumActualIngredients * 100) : 0;
     const losses = sumActualIngredients - actualOutput;
-    const referenceYield = (order.plannedPowderKg && order.plannedConsumption?.length)
-      ? (order.plannedPowderKg / order.plannedConsumption.reduce((s, c) => s + c.plannedQty, 0) * 100)
-      : 0;
+    // Use BOM's yieldPercent from activeBoms (more reliable than order's planned values)
+    const bom = activeBoms?.find(b => b.id === order.bomId && b.version === order.bomVersion);
+    const referenceYield = bom?.yieldPercent
+      ? bom.yieldPercent
+      : (order.plannedPowderKg && order.plannedConsumption?.length)
+        ? (order.plannedPowderKg / order.plannedConsumption.reduce((s, c) => s + c.plannedQty, 0) * 100)
+        : 0;
     const yieldDiff = referenceYield > 0 ? yieldPct - referenceYield : 0;
     const yieldStatus = referenceYield > 0
       ? (Math.abs(yieldDiff) <= 2 ? 'success' : Math.abs(yieldDiff) <= 5 ? 'warning' : 'danger')
@@ -334,7 +338,7 @@ export default function ProductionOrders() {
   };
 
   // Live yield data for Record Actuals modal (computed once per render)
-  const yieldData = calculateLiveYield(selectedOrder, actualsForm);
+  const yieldData = calculateLiveYield(selectedOrder, actualsForm, activeBoms);
   const statusColors = {
     success: 'bg-status-success/20 text-status-success border-status-success/30',
     warning: 'bg-status-warning/20 text-status-warning border-status-warning/30',
