@@ -592,6 +592,8 @@ export function calculateProductionVariance(productionOrder, packingActuals = []
   const packingVariance = {};
   let totalPlannedCartonCost = 0;
   let totalActualCartonCost = 0;
+  let totalPlannedRevenue = 0;
+  let totalActualRevenue = 0;
   for (const sku of SKU_IDS) {
     let planned = productionOrder.plannedCartons?.[sku] || 0;
     // Fallback for legacy orders: calculate from packingPlan percentages
@@ -617,9 +619,26 @@ export function calculateProductionVariance(productionOrder, packingActuals = []
     const actualCartonCost = actual * (pkg?.cartonCost || 0);
     const cartonCostVariance = actualCartonCost - plannedCartonCost;
     const cartonCostVariancePercent = plannedCartonCost > 0 ? (cartonCostVariance / plannedCartonCost * 100) : 0;
+
+    // Revenue & margin (using selling price from packaging config)
+    const plannedRevenue = planned * (pkg?.sellingPricePerCarton || 0);
+    const actualRevenue = actual * (pkg?.sellingPricePerCarton || 0);
+    const revenueVariance = actualRevenue - plannedRevenue;
+    const revenueVariancePercent = plannedRevenue > 0 ? (revenueVariance / plannedRevenue * 100) : 0;
+    
+    const plannedProfit = plannedRevenue - plannedCartonCost;
+    const actualProfit = actualRevenue - actualCartonCost;
+    const profitVariance = actualProfit - plannedProfit;
+    const profitVariancePercent = plannedProfit > 0 ? (profitVariance / plannedProfit * 100) : 0;
+    
+    const plannedMarginPercent = plannedRevenue > 0 ? ((plannedProfit / plannedRevenue) * 100) : 0;
+    const actualMarginPercent = actualRevenue > 0 ? ((actualProfit / actualRevenue) * 100) : 0;
+    const marginVariance = actualMarginPercent - plannedMarginPercent;
     
     totalPlannedCartonCost += plannedCartonCost;
     totalActualCartonCost += actualCartonCost;
+    totalPlannedRevenue += plannedRevenue;
+    totalActualRevenue += actualRevenue;
     
     packingVariance[sku] = {
       plannedCartons: planned,
@@ -630,6 +649,17 @@ export function calculateProductionVariance(productionOrder, packingActuals = []
       actualCost: Number(actualCartonCost.toFixed(2)),
       costVariance: Number(cartonCostVariance.toFixed(2)),
       costVariancePercent: Number(cartonCostVariancePercent.toFixed(2)),
+      plannedRevenue: Number(plannedRevenue.toFixed(2)),
+      actualRevenue: Number(actualRevenue.toFixed(2)),
+      revenueVariance: Number(revenueVariance.toFixed(2)),
+      revenueVariancePercent: Number(revenueVariancePercent.toFixed(2)),
+      plannedProfit: Number(plannedProfit.toFixed(2)),
+      actualProfit: Number(actualProfit.toFixed(2)),
+      profitVariance: Number(profitVariance.toFixed(2)),
+      profitVariancePercent: Number(profitVariancePercent.toFixed(2)),
+      plannedMarginPercent: Number(plannedMarginPercent.toFixed(1)),
+      actualMarginPercent: Number(actualMarginPercent.toFixed(1)),
+      marginVariance: Number(marginVariance.toFixed(1)),
       status: Math.abs(variancePercent) > 5 ? 'CRITICAL' : Math.abs(variancePercent) > 2 ? 'WARNING' : 'OK'
     };
   }
@@ -642,6 +672,15 @@ export function calculateProductionVariance(productionOrder, packingActuals = []
 
   const cartonCostVariance = totalActualCartonCost - totalPlannedCartonCost;
   const cartonCostVariancePercent = totalPlannedCartonCost > 0 ? (cartonCostVariance / totalPlannedCartonCost * 100) : 0;
+
+  // Revenue & margin totals
+  const totalPlannedProfit = totalPlannedRevenue - totalPlannedCartonCost;
+  const totalActualProfit = totalActualRevenue - totalActualCartonCost;
+  const totalProfitVariance = totalActualProfit - totalPlannedProfit;
+  const totalProfitVariancePercent = totalPlannedProfit > 0 ? (totalProfitVariance / totalPlannedProfit * 100) : 0;
+  const plannedMarginPercent = totalPlannedRevenue > 0 ? ((totalPlannedProfit / totalPlannedRevenue) * 100) : 0;
+  const actualMarginPercent = totalActualRevenue > 0 ? ((totalActualProfit / totalActualRevenue) * 100) : 0;
+  const marginVariance = actualMarginPercent - plannedMarginPercent;
 
   const plannedTotalCost = plannedIngredientCost + totalPlannedCartonCost;
   const actualTotalCost = actualIngredientCost + totalActualCartonCost;
@@ -689,6 +728,23 @@ export function calculateProductionVariance(productionOrder, packingActuals = []
         variance: Number(costPerKgVariance.toFixed(2)),
         variancePercent: Number(costPerKgVariancePercent.toFixed(2))
       }
+    },
+    revenue: {
+      planned: Number(totalPlannedRevenue.toFixed(2)),
+      actual: Number(totalActualRevenue.toFixed(2)),
+      variance: Number((totalActualRevenue - totalPlannedRevenue).toFixed(2)),
+      variancePercent: totalPlannedRevenue > 0 ? Number(((totalActualRevenue - totalPlannedRevenue) / totalPlannedRevenue * 100).toFixed(2)) : 0
+    },
+    profit: {
+      planned: Number(totalPlannedProfit.toFixed(2)),
+      actual: Number(totalActualProfit.toFixed(2)),
+      variance: Number(totalProfitVariance.toFixed(2)),
+      variancePercent: totalPlannedProfit > 0 ? Number((totalProfitVariance / totalPlannedProfit * 100).toFixed(2)) : 0
+    },
+    margin: {
+      plannedPercent: Number(plannedMarginPercent.toFixed(1)),
+      actualPercent: Number(actualMarginPercent.toFixed(1)),
+      variance: Number(marginVariance.toFixed(1))
     }
   };
 }
