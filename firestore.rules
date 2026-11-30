@@ -586,6 +586,30 @@ service cloud.firestore {
       allow delete: if !isAuthEnabled() || isAdmin();
     }
 
+    // ─── Packing Actuals ───────────────────────────────────────
+    match /packing_actuals/{actualId} {
+      allow read: if !isAuthEnabled() || isAuthenticated();
+      allow create: if !isAuthEnabled()
+        || (isAuthenticated() && (
+            'production_supervisor' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.departmentRoles
+            || 'production_manager' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.departmentRoles
+            || 'production_operator' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.departmentRoles
+            || 'production_supervisor' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.actionRoles
+            || 'production_operator' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.actionRoles
+            || isAdmin()
+          ));
+      allow update: if !isAuthEnabled()
+        || (isAuthenticated() && (
+            'production_supervisor' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.departmentRoles
+            || 'production_manager' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.departmentRoles
+            || 'production_operator' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.departmentRoles
+            || 'production_supervisor' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.actionRoles
+            || 'production_operator' in get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.actionRoles
+            || isAdmin()
+          ));
+      allow delete: if !isAuthEnabled() || isAdmin();
+    }
+
     match /erp_notifications/{notificationId} {
       // ERP notifications queue - authenticated users can create/update their own notifications
       allow read: if !isAuthEnabled() || isAuthenticated();
