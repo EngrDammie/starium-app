@@ -97,8 +97,6 @@ export default function PackingActuals() {
     const today = new Date().toISOString().split('T')[0];
     setRecords(prev => [...prev, {
       sku: '22',
-      shift: 'DAY',
-      team: 'A',
       date: today,
       actualSachets: 0,
       actualCartons: 0
@@ -220,8 +218,6 @@ export default function PackingActuals() {
                   <thead>
                     <tr className="border-b-2 border-primary text-primary text-xs uppercase tracking-wider">
                       <th className="p-3">📅 Date</th>
-                      <th className="p-3">☀️ Shift</th>
-                      <th className="p-3">👥 Team</th>
                       <th className="p-3">📦 SKU</th>
                       <th className="p-3">📋 Planned Sachets</th>
                       <th className="p-3">✅ Actual Sachets</th>
@@ -239,19 +235,6 @@ export default function PackingActuals() {
                       return (
                         <tr key={i} className="hover:bg-white/5">
                           <td className="p-3"><input type="date" value={r.date} onChange={e => updateRecord(i, 'date', e.target.value)} className="w-full p-2 bg-[#1a1a1a] border border-[#444] rounded text-white outline-none focus:border-primary text-sm" /></td>
-                          <td className="p-3">
-                            <select value={r.shift} onChange={e => updateRecord(i, 'shift', e.target.value)} className="w-full p-2 bg-[#1a1a1a] border border-[#444] rounded text-white outline-none focus:border-primary text-sm">
-                              <option value="DAY">DAY</option>
-                              <option value="NIGHT">NIGHT</option>
-                            </select>
-                          </td>
-                          <td className="p-3">
-                            <select value={r.team} onChange={e => updateRecord(i, 'team', e.target.value)} className="w-full p-2 bg-[#1a1a1a] border border-[#444] rounded text-white outline-none focus:border-primary text-sm">
-                              <option value="A">A</option>
-                              <option value="B">B</option>
-                              <option value="C">C</option>
-                            </select>
-                          </td>
                           <td className="p-3">
                             <select value={r.sku} onChange={e => updateRecord(i, 'sku', e.target.value)} className="w-full p-2 bg-[#1a1a1a] border border-[#444] rounded text-white outline-none focus:border-primary text-sm">
                               {SKU_IDS.map(g => <option key={g} value={g}>{g}g</option>)}
