@@ -10,13 +10,32 @@ import { db } from '../config/firebase';
 import { initializeApprovalState, processApproval } from './approvalEngine';
 import { createStockLedgerEntry } from './stockLedgerOperations';
 import { getAllItems } from './inventoryOperations';
+import { calculateSachetsAndCartons } from './resourcePlanning';
 
 const PROD_ORDERS_COLLECTION = collection(db, 'production_orders');
 const PACKING_ACTUALS_COLLECTION = collection(db, 'packing_actuals');
-
-// ─── CREATE PRODUCTION ORDER ─────────────────────────────────────────
+const CONFIG_COLLECTION = collection(db, 'config');
 
 const SKU_IDS = ['22', '40', '45', '85', '125', '170', '850'];
+
+// Fetch gramSpecs (packaging specs) from config
+async function fetchGramSpecs() {
+  const snap = await getDoc(doc(CONFIG_COLLECTION, 'packaging_costs'));
+  if (!snap.exists()) return {};
+  const data = snap.data();
+  const specs = {};
+  for (const [sku, pkg] of Object.entries(data || {})) {
+    specs[sku] = {
+      piecesPerCarton: pkg.piecesPerCarton || 0,
+      packerBreakdown: pkg.packerBreakdown || '',
+      bagCount: pkg.bagCount || 0,
+      freebieCount: pkg.freebieCount || 0,
+      minDensity: pkg.minDensity || 0.3,
+      maxDensity: pkg.maxDensity || 0.6
+    };
+  }
+  return specs;
+}
 
 async function ensureIngredientCosts(bom) {
   // Check if any ingredient is missing standardCost
@@ -113,6 +132,21 @@ export async function createProductionOrder(orderData, createdByUid, createdByNa
     calculatedAt: serverTimestamp(), ratesSnapshot: { items: {}, packaging: {} }
   };
 
+  // Calculate planned sachets and cartons per SKU using resourcePlanning engine
+  const gramSpecs = await fetchGramSpecs();
+  const { skus: skuResults } = calculateSachetsAndCartons(
+    plannedPowderKg,
+    orderData.packingPlan || { '22': 0, '40': 0, '45': 0, '85': 0, '125': 0, '170': 0, '850': 0 },
+    gramSpecs,
+    0.45 // default density, could be made configurable
+  );
+  const plannedSachets = {};
+  const plannedCartons = {};
+  for (const sku of SKU_IDS) {
+    plannedSachets[sku] = skuResults[sku]?.sachets || 0;
+    plannedCartons[sku] = Math.round(skuResults[sku]?.cartons || 0);
+  }
+
   const order = {
     orderNumber,
     bomId: orderData.bomId,
@@ -134,8 +168,8 @@ export async function createProductionOrder(orderData, createdByUid, createdByNa
     inputLots: [],
     outputLotId: null,
     packingPlan: orderData.packingPlan || { '22': 0, '40': 0, '45': 0, '85': 0, '125': 0, '170': 0, '850': 0 },
-    plannedSachets: {},
-    plannedCartons: {},
+    plannedSachets,
+    plannedCartons,
     actualSachets: {},
     actualCartons: {},
     approvalState,
@@ -553,12 +587,26 @@ export function calculateProductionVariance(productionOrder, packingActuals = []
   const powderVariancePercent = plannedPowderKg > 0 ? (powderVariance / plannedPowderKg * 100) : 0;
   const actualYieldPercent = plannedPowderKg > 0 ? (actualPowderKg / plannedPowderKg * 100) : 0;
 
-  // Packing variance (qty + cost) - using packingPlan for planned, packingActuals for actual
+  // Packing variance (qty + cost) - using plannedCartons from order, packingActuals for actual
+  // Fallback: if plannedCartons not populated (legacy orders), calculate from BOM/packingPlan
   const packingVariance = {};
   let totalPlannedCartonCost = 0;
   let totalActualCartonCost = 0;
   for (const sku of SKU_IDS) {
-    const planned = productionOrder.plannedCartons?.[sku] || productionOrder.packingPlan?.[sku] || 0;
+    let planned = productionOrder.plannedCartons?.[sku] || 0;
+    // Fallback for legacy orders: calculate from packingPlan percentages
+    if (planned === 0 && productionOrder.plannedPowderKg && productionOrder.packingPlan) {
+      const pct = productionOrder.packingPlan[sku] || 0;
+      if (pct > 0) {
+        const spec = packagingRates[sku];
+        const piecesPerCarton = spec?.piecesPerCarton || 0;
+        if (piecesPerCarton > 0) {
+          const powderForSku = productionOrder.plannedPowderKg * (pct / 100);
+          const sachets = Math.floor((powderForSku * 1000) / Number(sku));
+          planned = Math.round(sachets / piecesPerCarton);
+        }
+      }
+    }
     const actual = actualCartonsFromPacking[sku] || 0;
     const variance = actual - planned;
     const variancePercent = planned > 0 ? (variance / planned * 100) : 0;
