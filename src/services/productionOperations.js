@@ -506,12 +506,19 @@ export async function getPendingApprovalsForRole(userRole) {
 
 // ─── VARIANCE CALCULATIONS ──────────────────────────────────────────
 
-export function calculateProductionVariance(productionOrder) {
+export function calculateProductionVariance(productionOrder, packingActuals = []) {
   const { plannedConsumption, actualConsumption, plannedPowderKg, actualPowderKg, costSummary, packingPlan } = productionOrder;
 
   // Get rates from costSummary snapshot
   const itemRates = costSummary?.ratesSnapshot?.items || {};
   const packagingRates = costSummary?.ratesSnapshot?.packaging || {};
+
+  // Aggregate actual cartons from packingActuals collection
+  const actualCartonsFromPacking = {};
+  for (const pa of packingActuals) {
+    const sku = pa.sku?.toString() || '';
+    actualCartonsFromPacking[sku] = (actualCartonsFromPacking[sku] || 0) + (pa.actualCartons || 0);
+  }
 
   // Raw material variance (qty + cost)
   const rawMaterialVariance = actualConsumption.map(act => {
@@ -546,13 +553,13 @@ export function calculateProductionVariance(productionOrder) {
   const powderVariancePercent = plannedPowderKg > 0 ? (powderVariance / plannedPowderKg * 100) : 0;
   const actualYieldPercent = plannedPowderKg > 0 ? (actualPowderKg / plannedPowderKg * 100) : 0;
 
-  // Packing variance (qty + cost)
+  // Packing variance (qty + cost) - using packingPlan for planned, packingActuals for actual
   const packingVariance = {};
   let totalPlannedCartonCost = 0;
   let totalActualCartonCost = 0;
   for (const sku of SKU_IDS) {
-    const planned = productionOrder.plannedCartons[sku] || 0;
-    const actual = productionOrder.actualCartons[sku] || 0;
+    const planned = productionOrder.plannedCartons?.[sku] || productionOrder.packingPlan?.[sku] || 0;
+    const actual = actualCartonsFromPacking[sku] || 0;
     const variance = actual - planned;
     const variancePercent = planned > 0 ? (variance / planned * 100) : 0;
     

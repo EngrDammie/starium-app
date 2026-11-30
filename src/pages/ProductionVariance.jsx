@@ -5,7 +5,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useConfig } from '../context/ConfigContext';
-import { subscribeToProductionOrders, getProductionOrder, calculateProductionVariance } from '../services/productionOperations';
+import { subscribeToProductionOrders, getProductionOrder, calculateProductionVariance, getPackingActuals } from '../services/productionOperations';
 import Layout from '../components/Layout';
 
 export default function ProductionVariance() {
@@ -34,9 +34,10 @@ export default function ProductionVariance() {
     }
     const loadData = async () => {
       const ord = await getProductionOrder(selectedOrderNumber);
+      const packingActuals = await getPackingActuals(selectedOrderNumber);
       setOrder(ord);
       if (ord) {
-        const v = calculateProductionVariance(ord);
+        const v = calculateProductionVariance(ord, packingActuals);
         setVariance(v);
       }
     };
