@@ -18,20 +18,23 @@ const CONFIG_COLLECTION = collection(db, 'config');
 
 const SKU_IDS = ['22', '40', '45', '85', '125', '170', '850'];
 
-// Fetch gramSpecs (packaging specs) from config
+// Fetch gramSpecs (packaging specs) from config/settings document
 async function fetchGramSpecs() {
-  const snap = await getDoc(doc(CONFIG_COLLECTION, 'packaging_costs'));
+  const snap = await getDoc(doc(CONFIG_COLLECTION, 'settings'));
   if (!snap.exists()) return {};
   const data = snap.data();
+  const pkgData = data.packagingCosts || {};
   const specs = {};
-  for (const [sku, pkg] of Object.entries(data || {})) {
+  for (const [sku, pkg] of Object.entries(pkgData || {})) {
     specs[sku] = {
       piecesPerCarton: pkg.piecesPerCarton || 0,
       packerBreakdown: pkg.packerBreakdown || '',
       bagCount: pkg.bagCount || 0,
       freebieCount: pkg.freebieCount || 0,
       minDensity: pkg.minDensity || 0.3,
-      maxDensity: pkg.maxDensity || 0.6
+      maxDensity: pkg.maxDensity || 0.6,
+      cartonCost: pkg.cartonCost || 0,
+      sellingPricePerCarton: pkg.sellingPricePerCarton || 0
     };
   }
   return specs;
@@ -552,8 +555,11 @@ export async function calculateProductionVariance(productionOrder, packingActual
   try {
     const { doc, getDoc } = await import('firebase/firestore');
     const { db } = await import('../config/firebase');
-    const snap = await getDoc(doc(db, 'config', 'packaging_costs'));
-    if (snap.exists()) currentPackaging = snap.data() || {};
+    const snap = await getDoc(doc(db, 'config', 'settings'));
+    if (snap.exists()) {
+      const data = snap.data();
+      currentPackaging = data.packagingCosts || {};
+    }
   } catch (e) {
     console.warn('Could not fetch current packaging config:', e);
   }
