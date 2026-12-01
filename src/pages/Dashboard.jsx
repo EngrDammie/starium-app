@@ -10,6 +10,7 @@ import { subscribeToActiveStoppedMachines } from '../services/stoppedMachineOper
 import { subscribeToShiftCartonRecords } from '../services/cartonOperations';
 import { subscribeToShiftLaminateRecords } from '../services/laminateOperations';
 import { subscribeToShiftPalletTransfers } from '../services/palletTransferOperations';
+import { subscribeToProductionOrders } from '../services/productionOperations';
 import { Link } from 'react-router-dom';
 import { subscribeToAllStringWeights, getShiftDateInfo } from '../services/qcStringWeightOperations';
 import { subscribeToAllBagInspections } from '../services/qcBagInspectionOperations';
@@ -39,6 +40,14 @@ export default function Dashboard() {
   // Leave, for the card below. One subscription serves both facts the card
   // shows; filtering per-purpose would subscribe twice to the same list.
   const [leaveRequests, setLeaveRequests] = useState([]);
+  const [varianceMetrics, setVarianceMetrics] = useState({
+    totalOrders: 0,
+    avgCostVariance: 0,
+    avgYieldVariance: 0,
+    avgMarginPercent: 0,
+    criticalCount: 0,
+    warningCount: 0
+  });
 
   const sachetTotal = swCount + biCount + ciCount;
 
@@ -181,6 +190,47 @@ const [stringWeightAverages, setStringWeightAverages] = useState({
 
     return () => { unsubSW(); clearInterval(queueInterval); };
   }, [config, loadingConfig]);
+
+  // Variance metrics subscription
+  useEffect(() => {
+    const unsub = subscribeToProductionOrders((orders) => {
+      const completed = orders.filter(o => o.status === 'COMPLETED');
+      const withVariance = completed.filter(o => o.variance);
+      
+      if (withVariance.length === 0) {
+        setVarianceMetrics({ totalOrders: 0, avgCostVariance: 0, avgYieldVariance: 0, avgMarginPercent: 0, criticalCount: 0, warningCount: 0 });
+        return;
+      }
+
+      const avgCostVariance = withVariance.reduce((sum, o) => sum + (o.variance?.cost?.total?.variancePercent || 0), 0) / withVariance.length;
+      const avgYieldVariance = withVariance.reduce((sum, o) => sum + (o.variance?.powder?.variancePercent || 0), 0) / withVariance.length;
+      const avgMarginPercent = withVariance.reduce((sum, o) => sum + (o.variance?.margin?.variance || 0), 0) / withVariance.length;
+      const criticalCount = withVariance.reduce((sum, o) => {
+        let count = 0;
+        if (Math.abs(o.variance?.cost?.total?.variancePercent || 0) > 5) count++;
+        if (Math.abs(o.variance?.powder?.variancePercent || 0) > 5) count++;
+        return sum + count;
+      }, 0);
+      const warningCount = withVariance.reduce((sum, o) => {
+        let count = 0;
+        const costVar = Math.abs(o.variance?.cost?.total?.variancePercent || 0);
+        const yieldVar = Math.abs(o.variance?.powder?.variancePercent || 0);
+        if (costVar > 2 && costVar <= 5) count++;
+        if (yieldVar > 2 && yieldVar <= 5) count++;
+        return sum + count;
+      }, 0);
+
+      setVarianceMetrics({
+        totalOrders: completed.length,
+        avgCostVariance: Number(avgCostVariance.toFixed(2)),
+        avgYieldVariance: Number(avgYieldVariance.toFixed(2)),
+        avgMarginPercent: Number(avgMarginPercent.toFixed(2)),
+        criticalCount,
+        warningCount
+      });
+    });
+    return () => unsub();
+  }, []);
 
   const isAdminOrQcManager = systemRole === 'super_admin' || (departmentRoles || []).includes('qc_manager');
 
@@ -465,7 +515,137 @@ const [stringWeightAverages, setStringWeightAverages] = useState({
           </div>
         )}
 
-        {/* Metric 9: QC Sachet Checks */}
+        {/* Metric 9: Production Variance — Cost */}
+        {systemRole === 'super_admin' || departmentRoles.some(r => ['prod_manager', 'qc_manager', 'finance_manager', 'packaging_manager'].includes(r)) ? (
+          <Link to="/production-variance" className="bg-gradient-to-br from-[#1E1E1E] to-[#252525] border border-[#333] p-6 rounded-2xl shadow-lg relative overflow-hidden group hover:border-primary/50 transition-colors animate-[fadeIn_1s_ease-out] block cursor-pointer">
+            <div className="absolute top-0 right-0 p-4 opacity-10 text-5xl">📊</div>
+            <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(0,230,118,0.8)]"></span>
+              📊 Prod Variance — Cost
+            </h3>
+            <div className="text-5xl font-black text-white mb-1">
+              {varianceMetrics.avgCostVariance > 0 ? '+' : ''}{varianceMetrics.avgCostVariance.toFixed(2)}%
+            </div>
+            <div className="text-xs font-bold uppercase tracking-wider" style={{ color: Math.abs(varianceMetrics.avgCostVariance) > 5 ? '#F44336' : Math.abs(varianceMetrics.avgCostVariance) > 2 ? '#FF9800' : '#00E676' }}>
+              Avg Cost Variance
+            </div>
+            <div className="text-primary text-xs font-bold uppercase tracking-wider mt-1">Last {varianceMetrics.totalOrders} completed</div>
+          </Link>
+        ) : (
+          <div className="bg-gradient-to-br from-[#1E1E1E] to-[#252525] border border-[#333] p-6 rounded-2xl shadow-lg relative overflow-hidden group hover:border-primary/50 transition-colors animate-[fadeIn_1s_ease-out]">
+            <div className="absolute top-0 right-0 p-4 opacity-10 text-5xl">📊</div>
+            <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(0,230,118,0.8)]"></span>
+              📊 Prod Variance — Cost
+            </h3>
+            <div className="text-5xl font-black text-white mb-1">
+              {varianceMetrics.avgCostVariance > 0 ? '+' : ''}{varianceMetrics.avgCostVariance.toFixed(2)}%
+            </div>
+            <div className="text-xs font-bold uppercase tracking-wider" style={{ color: Math.abs(varianceMetrics.avgCostVariance) > 5 ? '#F44336' : Math.abs(varianceMetrics.avgCostVariance) > 2 ? '#FF9800' : '#00E676' }}>
+              Avg Cost Variance
+            </div>
+            <div className="text-primary text-xs font-bold uppercase tracking-wider mt-1">Last {varianceMetrics.totalOrders} completed</div>
+          </div>
+        )}
+
+        {/* Metric 10: Production Variance — Yield */}
+        {systemRole === 'super_admin' || departmentRoles.some(r => ['prod_manager', 'qc_manager', 'finance_manager', 'packaging_manager'].includes(r)) ? (
+          <Link to="/production-variance" className="bg-gradient-to-br from-[#1E1E1E] to-[#252525] border border-[#333] p-6 rounded-2xl shadow-lg relative overflow-hidden group hover:border-primary/50 transition-colors animate-[fadeIn_1s_ease-out] block cursor-pointer">
+            <div className="absolute top-0 right-0 p-4 opacity-10 text-5xl">📈</div>
+            <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-status-warning animate-pulse shadow-[0_0_8px_rgba(255,152,0,0.8)]"></span>
+              📈 Prod Variance — Yield
+            </h3>
+            <div className="text-5xl font-black text-white mb-1">
+              {varianceMetrics.avgYieldVariance > 0 ? '+' : ''}{varianceMetrics.avgYieldVariance.toFixed(2)}%
+            </div>
+            <div className="text-xs font-bold uppercase tracking-wider" style={{ color: Math.abs(varianceMetrics.avgYieldVariance) > 5 ? '#F44336' : Math.abs(varianceMetrics.avgYieldVariance) > 2 ? '#FF9800' : '#00E676' }}>
+              Avg Yield Variance
+            </div>
+            <div className="text-primary text-xs font-bold uppercase tracking-wider mt-1">Last {varianceMetrics.totalOrders} completed</div>
+          </Link>
+        ) : (
+          <div className="bg-gradient-to-br from-[#1E1E1E] to-[#252525] border border-[#333] p-6 rounded-2xl shadow-lg relative overflow-hidden group hover:border-primary/50 transition-colors animate-[fadeIn_1s_ease-out]">
+            <div className="absolute top-0 right-0 p-4 opacity-10 text-5xl">📈</div>
+            <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-status-warning animate-pulse shadow-[0_0_8px_rgba(255,152,0,0.8)]"></span>
+              📈 Prod Variance — Yield
+            </h3>
+            <div className="text-5xl font-black text-white mb-1">
+              {varianceMetrics.avgYieldVariance > 0 ? '+' : ''}{varianceMetrics.avgYieldVariance.toFixed(2)}%
+            </div>
+            <div className="text-xs font-bold uppercase tracking-wider" style={{ color: Math.abs(varianceMetrics.avgYieldVariance) > 5 ? '#F44336' : Math.abs(varianceMetrics.avgYieldVariance) > 2 ? '#FF9800' : '#00E676' }}>
+              Avg Yield Variance
+            </div>
+            <div className="text-primary text-xs font-bold uppercase tracking-wider mt-1">Last {varianceMetrics.totalOrders} completed</div>
+          </div>
+        )}
+
+        {/* Metric 11: Production Variance — Margin */}
+        {systemRole === 'super_admin' || departmentRoles.some(r => ['prod_manager', 'qc_manager', 'finance_manager', 'packaging_manager'].includes(r)) ? (
+          <Link to="/production-variance" className="bg-gradient-to-br from-[#1E1E1E] to-[#252525] border border-[#333] p-6 rounded-2xl shadow-lg relative overflow-hidden group hover:border-warning/50 transition-colors animate-[fadeIn_1s_ease-out] block cursor-pointer">
+            <div className="absolute top-0 right-0 p-4 opacity-10 text-5xl">💰</div>
+            <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-warning animate-pulse shadow-[0_0_8px_rgba(255,193,7,0.8)]"></span>
+              💰 Prod Variance — Margin
+            </h3>
+            <div className="text-5xl font-black text-white mb-1">
+              {varianceMetrics.avgMarginPercent > 0 ? '+' : ''}{varianceMetrics.avgMarginPercent.toFixed(2)}%
+            </div>
+            <div className="text-xs font-bold uppercase tracking-wider" style={{ color: Math.abs(varianceMetrics.avgMarginPercent) > 5 ? '#F44336' : Math.abs(varianceMetrics.avgMarginPercent) > 2 ? '#FF9800' : '#00E676' }}>
+              Avg Margin Variance
+            </div>
+            <div className="text-primary text-xs font-bold uppercase tracking-wider mt-1">Last {varianceMetrics.totalOrders} completed</div>
+          </Link>
+        ) : (
+          <div className="bg-gradient-to-br from-[#1E1E1E] to-[#252525] border border-[#333] p-6 rounded-2xl shadow-lg relative overflow-hidden group hover:border-warning/50 transition-colors animate-[fadeIn_1s_ease-out]">
+            <div className="absolute top-0 right-0 p-4 opacity-10 text-5xl">💰</div>
+            <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-warning animate-pulse shadow-[0_0_8px_rgba(255,193,7,0.8)]"></span>
+              💰 Prod Variance — Margin
+            </h3>
+            <div className="text-5xl font-black text-white mb-1">
+              {varianceMetrics.avgMarginPercent > 0 ? '+' : ''}{varianceMetrics.avgMarginPercent.toFixed(2)}%
+            </div>
+            <div className="text-xs font-bold uppercase tracking-wider" style={{ color: Math.abs(varianceMetrics.avgMarginPercent) > 5 ? '#F44336' : Math.abs(varianceMetrics.avgMarginPercent) > 2 ? '#FF9800' : '#00E676' }}>
+              Avg Margin Variance
+            </div>
+            <div className="text-primary text-xs font-bold uppercase tracking-wider mt-1">Last {varianceMetrics.totalOrders} completed</div>
+          </div>
+        )}
+
+        {/* Metric 12: Variance Alerts */}
+        {systemRole === 'super_admin' || departmentRoles.some(r => ['prod_manager', 'qc_manager', 'finance_manager', 'packaging_manager'].includes(r)) ? (
+          <Link to="/production-variance" className="bg-gradient-to-br from-[#1E1E1E] to-[#252525] border border-[#333] p-6 rounded-2xl shadow-lg relative overflow-hidden group hover:border-status-danger/50 transition-colors animate-[fadeIn_1s_ease-out] block cursor-pointer">
+            <div className="absolute top-0 right-0 p-4 opacity-10 text-5xl">🚨</div>
+            <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-status-danger animate-pulse shadow-[0_0_8px_rgba(244,67,54,0.8)]"></span>
+              🚨 Variance Alerts
+            </h3>
+            <div className="text-5xl font-black text-white mb-1">{varianceMetrics.criticalCount}</div>
+            <div className="flex gap-4 text-xs text-gray-400 mb-1">
+              <span>Critical: <strong className="text-status-danger">{varianceMetrics.criticalCount}</strong></span>
+              <span>Warning: <strong className="text-status-warning">{varianceMetrics.warningCount}</strong></span>
+            </div>
+            <div className="text-primary text-xs font-bold uppercase tracking-wider mt-1">📊 View Variance →</div>
+          </Link>
+        ) : (
+          <div className="bg-gradient-to-br from-[#1E1E1E] to-[#252525] border border-[#333] p-6 rounded-2xl shadow-lg relative overflow-hidden group hover:border-status-danger/50 transition-colors animate-[fadeIn_1s_ease-out]">
+            <div className="absolute top-0 right-0 p-4 opacity-10 text-5xl">🚨</div>
+            <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2 flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-status-danger animate-pulse shadow-[0_0_8px_rgba(244,67,54,0.8)]"></span>
+              🚨 Variance Alerts
+            </h3>
+            <div className="text-5xl font-black text-white mb-1">{varianceMetrics.criticalCount}</div>
+            <div className="flex gap-4 text-xs text-gray-400 mb-1">
+              <span>Critical: <strong className="text-status-danger">{varianceMetrics.criticalCount}</strong></span>
+              <span>Warning: <strong className="text-status-warning">{varianceMetrics.warningCount}</strong></span>
+            </div>
+            <div className="text-primary text-xs font-bold uppercase tracking-wider mt-1">This Shift</div>
+          </div>
+        )}
+
+        {/* Metric 13: QC Sachet Checks */}
         {isAdminOrQcManager ? (
           <Link to="/qc-sachet-report" className="bg-gradient-to-br from-[#1E1E1E] to-[#252525] border border-[#333] p-6 rounded-2xl shadow-lg relative overflow-hidden group hover:border-primary/50 transition-colors animate-[fadeIn_1s_ease-out] block cursor-pointer">
             <div className="absolute top-0 right-0 p-4 opacity-10 text-5xl">✅</div>
