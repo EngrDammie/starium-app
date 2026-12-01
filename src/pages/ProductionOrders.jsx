@@ -97,31 +97,49 @@ export default function ProductionOrders() {
     }, 0) * form.plannedBatches;
   }, [selectedBom, form.plannedBatches, itemMap]);
 
-  // Carton calculations per SKU
+  // Carton calculations per SKU (with revenue, profit, margin)
   const cartonCalcs = useMemo(() => {
     if (!selectedBom || totalOutputKg === 0) return {};
     const calcs = {};
     let totalCartons = 0;
     let totalSachets = 0;
+    let totalCost = 0;
+    let totalRevenue = 0;
+    let totalProfit = 0;
     for (const gram of SKU_IDS) {
       const planPct = form.packingPlan[gram] || 0;
       if (planPct === 0) {
-        calcs[gram] = { sachets: 0, cartons: 0, cost: 0 };
+        calcs[gram] = { sachets: 0, cartons: 0, cost: 0, revenue: 0, profit: 0, marginPercent: 0 };
         continue;
       }
       const pkg = packagingCosts[gram];
       if (!pkg || !pkg.cartonCost || !pkg.piecesPerCarton) {
-        calcs[gram] = { sachets: 0, cartons: 0, cost: 0 };
+        calcs[gram] = { sachets: 0, cartons: 0, cost: 0, revenue: 0, profit: 0, marginPercent: 0 };
         continue;
       }
       const sachets = (totalOutputKg * 1000 / gram) * (planPct / 100);
       const cartons = sachets / pkg.piecesPerCarton;
       const cost = cartons * pkg.cartonCost;
-      calcs[gram] = { sachets: Math.round(sachets), cartons: Math.round(cartons * 100) / 100, cost };
+      const sellingPrice = pkg.sellingPricePerCarton || 0;
+      const revenue = cartons * sellingPrice;
+      const profit = revenue - cost;
+      const marginPercent = revenue > 0 ? (profit / revenue * 100) : 0;
+      calcs[gram] = { 
+        sachets: Math.round(sachets), 
+        cartons: Math.round(cartons * 100) / 100, 
+        cost, 
+        revenue,
+        profit,
+        marginPercent
+      };
       totalCartons += cartons;
       totalSachets += sachets;
+      totalCost += cost;
+      totalRevenue += revenue;
+      totalProfit += profit;
     }
-    return { details: calcs, totalCartons: Math.round(totalCartons * 100) / 100, totalSachets: Math.round(totalSachets) };
+    const totalMarginPercent = totalRevenue > 0 ? (totalProfit / totalRevenue * 100) : 0;
+    return { details: calcs, totalCartons: Math.round(totalCartons * 100) / 100, totalSachets: Math.round(totalSachets), totalCost, totalRevenue, totalProfit, totalMarginPercent };
   }, [selectedBom, totalOutputKg, form.packingPlan, packagingCosts]);
 
   const cartonCost = cartonCalcs.details
@@ -509,7 +527,7 @@ const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
                     </div>
                   </div>
 
-                  {/* Cost Breakdown + Carton Counts */}
+                  {/* Cost Breakdown + Revenue/Profit/Margin */}
                   <div className="bg-[#121212] p-3 rounded border border-[#333] mb-3">
                     <div className="text-xs font-bold text-gray-400 uppercase mb-2 flex items-center justify-between flex-wrap gap-2">
                       <span className="whitespace-nowrap">💰 Cost Breakdown</span>
@@ -517,7 +535,7 @@ const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
                         <span className="text-status-success font-mono text-sm whitespace-nowrap">📦 Total Cartons: {formatQty(cartonCalcs.totalCartons)}</span>
                       )}
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm mb-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm mb-3">
                       <div className="bg-[#0a0a0a] p-3 rounded border border-[#333]">
                         <div className="text-xs text-gray-400 mb-1">Ingredient Cost</div>
                         <div className="text-base font-bold text-white font-mono break-all">{formatCurrency(ingredientCost)}</div>
@@ -527,12 +545,24 @@ const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
                         <div className="text-base font-bold text-white font-mono break-all">{formatCurrency(cartonCost)}</div>
                       </div>
                       <div className="bg-[#0a0a0a] p-3 rounded border border-primary/50">
-                        <div className="text-xs text-gray-400 mb-1"><strong>TOTAL</strong></div>
+                        <div className="text-xs text-gray-400 mb-1"><strong>TOTAL COST</strong></div>
                         <div className="text-base font-bold text-primary font-mono break-all">{formatCurrency(totalProductionCost)}</div>
                       </div>
                       <div className="bg-[#0a0a0a] p-3 rounded border border-[#333]">
                         <div className="text-xs text-gray-400 mb-1">Cost/kg Output</div>
                         <div className="text-base font-bold text-white font-mono">{costPerKgOutput.toFixed(2)}</div>
+                      </div>
+                      <div className="bg-[#0a0a0a] p-3 rounded border border-warning/50">
+                        <div className="text-xs text-gray-400 mb-1">Expected Revenue</div>
+                        <div className="text-base font-bold text-warning font-mono break-all">{formatCurrency(cartonCalcs.totalRevenue || 0)}</div>
+                      </div>
+                      <div className="bg-[#0a0a0a] p-3 rounded border border-status-success/50">
+                        <div className="text-xs text-gray-400 mb-1">Expected Profit</div>
+                        <div className="text-base font-bold text-status-success font-mono break-all">{formatCurrency(cartonCalcs.totalProfit || 0)}</div>
+                      </div>
+                      <div className="bg-[#0a0a0a] p-3 rounded border border-status-success/50">
+                        <div className="text-xs text-gray-400 mb-1">Expected Margin</div>
+                        <div className="text-base font-bold text-status-success font-mono break-all">{(cartonCalcs.totalMarginPercent || 0).toFixed(1)}%</div>
                       </div>
                     </div>
 
@@ -548,6 +578,9 @@ const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
                                 <th className="p-2 text-right whitespace-nowrap">Sachets</th>
                                 <th className="p-2 text-right whitespace-nowrap">Cartons</th>
                                 <th className="p-2 text-right whitespace-nowrap">Cost (₦)</th>
+                                <th className="p-2 text-right whitespace-nowrap">Revenue (₦)</th>
+                                <th className="p-2 text-right whitespace-nowrap">Profit (₦)</th>
+                                <th className="p-2 text-right whitespace-nowrap">Margin %</th>
                               </tr>
                             </thead>
                             <tbody className="divide-y divide-[#333]">
@@ -560,6 +593,9 @@ const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
                                     <td className="p-2 text-right text-gray-300 font-mono whitespace-nowrap">{formatQty(c.sachets)}</td>
                                     <td className="p-2 text-right text-status-success font-bold font-mono whitespace-nowrap">{formatQty(c.cartons)}</td>
                                     <td className="p-2 text-right text-primary font-mono whitespace-nowrap">{formatCurrency(c.cost)}</td>
+                                    <td className="p-2 text-right text-warning font-mono whitespace-nowrap">{formatCurrency(c.revenue || 0)}</td>
+                                    <td className="p-2 text-right text-status-success font-bold font-mono whitespace-nowrap">{formatCurrency(c.profit || 0)}</td>
+                                    <td className="p-2 text-right text-status-success font-bold font-mono whitespace-nowrap">{(c.marginPercent || 0).toFixed(1)}%</td>
                                   </tr>
                                 );
                               })}
@@ -568,6 +604,9 @@ const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
                                 <td className="p-2 text-right text-gray-300 font-mono whitespace-nowrap">{formatQty(cartonCalcs.totalSachets)}</td>
                                 <td className="p-2 text-right text-status-success font-mono whitespace-nowrap">{formatQty(cartonCalcs.totalCartons)}</td>
                                 <td className="p-2 text-right text-primary font-mono whitespace-nowrap">{formatCurrency(cartonCost)}</td>
+                                <td className="p-2 text-right text-warning font-mono whitespace-nowrap">{formatCurrency(cartonCalcs.totalRevenue || 0)}</td>
+                                <td className="p-2 text-right text-status-success font-bold font-mono whitespace-nowrap">{formatCurrency(cartonCalcs.totalProfit || 0)}</td>
+                                <td className="p-2 text-right text-status-success font-bold font-mono whitespace-nowrap">{(cartonCalcs.totalMarginPercent || 0).toFixed(1)}%</td>
                               </tr>
                             </tbody>
                           </table>
