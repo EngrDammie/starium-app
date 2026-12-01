@@ -7,6 +7,8 @@ import { useAuth } from '../context/AuthContext';
 import { useConfig } from '../context/ConfigContext';
 import { subscribeToProductionOrders, getProductionOrder, calculateProductionVariance, getPackingActuals } from '../services/productionOperations';
 import Layout from '../components/Layout';
+import { IngredientVarianceChart, MarginBreakdownChart, PackingVarianceChart } from '../components/VarianceCharts';
+import useVarianceExport from '../hooks/useVarianceExport';
 
 export default function ProductionVariance() {
   const { currentUser } = useAuth();
@@ -17,6 +19,7 @@ export default function ProductionVariance() {
   const [order, setOrder] = useState(null);
   const [variance, setVariance] = useState(null);
   const [toast, setToast] = useState({ show: false, message: '', isError: false });
+  const { exportToCSV, exportToPDF } = useVarianceExport();
 
   useEffect(() => {
     const unsub = subscribeToProductionOrders((o) => {
@@ -122,6 +125,25 @@ export default function ProductionVariance() {
                 <div><span className="text-gray-400">Completed</span> <div className="text-white font-bold">{order.actualEndDate ? new Date(order.actualEndDate.seconds * 1000).toLocaleDateString() : '—'}</div></div>
               </div>
             </div>
+          </div>
+
+          {/* Export Buttons */}
+          <div className="mb-6 flex flex-wrap gap-2">
+            <button onClick={() => exportToCSV(variance, order)} className="bg-primary/20 text-primary px-4 py-2 rounded hover:bg-primary hover:text-white text-sm font-bold flex items-center gap-2">
+              📊 Export CSV
+            </button>
+            <button onClick={() => exportToPDF(variance, order)} className="bg-warning/20 text-warning px-4 py-2 rounded hover:bg-warning hover:text-white text-sm font-bold flex items-center gap-2">
+              📄 Export PDF
+            </button>
+          </div>
+
+          {/* Charts */}
+          <div className="mb-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <IngredientVarianceChart data={variance.rawMaterialVariance} />
+            <MarginBreakdownChart variance={variance} />
+          </div>
+          <div className="mb-8">
+            <PackingVarianceChart variance={variance} />
           </div>
 
           {/* Powder Output Variance */}
