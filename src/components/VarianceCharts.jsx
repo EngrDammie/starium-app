@@ -1,7 +1,7 @@
 // src/components/VarianceCharts.jsx
 // Chart components for variance visualization
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useMemo } from 'react';
 import { Chart, registerables } from 'chart.js';
 import { Bar, Doughnut } from 'react-chartjs-2';
 

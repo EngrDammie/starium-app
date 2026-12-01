@@ -5,7 +5,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useConfig } from '../context/ConfigContext';
-import { subscribeToProductionOrders } from '../services/productionOperations';
+import { subscribeToProductionOrders, getPackingActuals, calculateProductionVariance } from '../services/productionOperations';
 import Layout from '../components/Layout';
 
 export default function CostTrendDashboard() {
@@ -16,6 +16,7 @@ export default function CostTrendDashboard() {
   const [loading, setLoading] = useState(true);
   const [timeRange, setTimeRange] = useState('30d'); // 7d, 30d, 90d, all
   const [viewMode, setViewMode] = useState('bom'); // bom, ingredient, sku
+  const [varianceCache, setVarianceCache] = useState({});
 
   // Filter orders by time range
   const filteredOrders = useMemo(() => {
@@ -34,10 +35,32 @@ export default function CostTrendDashboard() {
     });
   }, [orders, timeRange]);
 
+  // Calculate variance for completed orders on-the-fly
+  useEffect(() => {
+    const completedOrders = filteredOrders.filter(o => o.status === 'COMPLETED');
+    if (completedOrders.length === 0) return;
+
+    const computeVariance = async () => {
+      const cache = {};
+      for (const o of completedOrders) {
+        try {
+          const packingActuals = await getPackingActuals(o.orderNumber);
+          const variance = await calculateProductionVariance(o, packingActuals);
+          cache[o.orderNumber] = variance;
+        } catch (e) {
+          console.warn('Variance calc failed for', o.orderNumber, e);
+        }
+      }
+      setVarianceCache(cache);
+    };
+    computeVariance();
+  }, [filteredOrders]);
+
   // Aggregate by BOM
   const bomTrends = useMemo(() => {
     const agg = {};
     for (const o of filteredOrders) {
+      const v = varianceCache[o.orderNumber] || {};
       const key = `${o.bomId}-v${o.bomVersion}`;
       if (!agg[key]) {
         agg[key] = {
@@ -55,7 +78,6 @@ export default function CostTrendDashboard() {
           avgYieldPercent: 0
         };
       }
-      const v = o.variance || {};
       const cost = v.cost || {};
       const rev = v.revenue || {};
       const prof = v.profit || {};
@@ -85,13 +107,13 @@ export default function CostTrendDashboard() {
       }
     }
     return Object.values(agg).sort((a, b) => b.count - a.count);
-  }, [filteredOrders]);
+  }, [filteredOrders, varianceCache]);
 
   // Aggregate by Ingredient
   const ingredientTrends = useMemo(() => {
     const agg = {};
     for (const o of filteredOrders) {
-      const v = o.variance || {};
+      const v = varianceCache[o.orderNumber] || {};
       const rm = v.rawMaterialVariance || [];
       for (const r of rm) {
         const key = r.itemId;
@@ -127,13 +149,13 @@ export default function CostTrendDashboard() {
       }
     }
     return Object.values(agg).sort((a, b) => b.totalActualCost - a.totalActualCost);
-  }, [filteredOrders]);
+  }, [filteredOrders, varianceCache]);
 
   // Aggregate by SKU
   const skuTrends = useMemo(() => {
     const agg = {};
     for (const o of filteredOrders) {
-      const v = o.variance || {};
+      const v = varianceCache[o.orderNumber] || {};
       const packing = v.packing || {};
       for (const [sku, r] of Object.entries(packing)) {
         if (!agg[sku]) {
@@ -169,7 +191,7 @@ export default function CostTrendDashboard() {
       }
     }
     return Object.values(agg).sort((a, b) => Number(b.sku) - Number(a.sku));
-  }, [filteredOrders]);
+  }, [filteredOrders, varianceCache]);
 
   useEffect(() => {
     const unsub = subscribeToProductionOrders((data) => {
