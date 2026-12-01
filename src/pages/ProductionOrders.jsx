@@ -1073,7 +1073,7 @@ const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#333]">
-                    {varianceData.packingVariance ? Object.entries(varianceData.packingVariance).map(([sku, r]) => (
+                    {varianceData.packing ? Object.entries(varianceData.packing).map(([sku, r]) => (
                       <tr key={sku} className="hover:bg-white/5">
                         <td className="p-3 text-white font-bold">{sku}g</td>
                         <td className="p-3 text-gray-400 mono">{Number(r.plannedCartons).toLocaleString()}</td>
