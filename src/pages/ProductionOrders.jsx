@@ -386,8 +386,8 @@ export default function ProductionOrders() {
     return step ? userActionRoles.includes(step.role) : false;
   });
 
-  const formatQty = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
-const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
+  const formatQty = (val) => Number(val).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const formatCurrency = (val) => Number(val).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
   return (
     <Layout title="🏭 Production Orders" subtitle="Plan and track production runs">
@@ -523,7 +523,7 @@ const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
                     <div className="bg-[#121212] p-4 rounded border border-primary/50">
                       <div className="text-xs text-gray-400 mb-1">Total Cost (₦)</div>
                       <div className="text-xl font-bold text-primary font-mono break-all">{formatCurrency(totalProductionCost)}</div>
-                      <div className="text-xs text-gray-500 mt-1">Cost/kg Output: {costPerKgOutput.toFixed(2)}</div>
+                      <div className="text-xs text-gray-500 mt-1">Cost/kg Output: {formatCurrency(costPerKgOutput)}</div>
                     </div>
                   </div>
 
@@ -550,7 +550,7 @@ const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
                       </div>
                       <div className="bg-[#0a0a0a] p-3 rounded border border-[#333]">
                         <div className="text-xs text-gray-400 mb-1">Cost/kg Output</div>
-                        <div className="text-base font-bold text-white font-mono">{costPerKgOutput.toFixed(2)}</div>
+                        <div className="text-base font-bold text-white font-mono">{formatCurrency(costPerKgOutput)}</div>
                       </div>
                       <div className="bg-[#0a0a0a] p-3 rounded border border-warning/50">
                         <div className="text-xs text-gray-400 mb-1">Expected Revenue</div>
@@ -562,7 +562,7 @@ const formatCurrency = (val) => Number(val).toFixed(2).replace(/\.00$/, '');
                       </div>
                       <div className="bg-[#0a0a0a] p-3 rounded border border-status-success/50">
                         <div className="text-xs text-gray-400 mb-1">Expected Margin</div>
-                        <div className="text-base font-bold text-status-success font-mono break-all">{(cartonCalcs.totalMarginPercent || 0).toFixed(1)}%</div>
+                        <div className="text-base font-bold text-status-success font-mono break-all">{Number(cartonCalcs.totalMarginPercent || 0).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</div>
                       </div>
                     </div>
 
