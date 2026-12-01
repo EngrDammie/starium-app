@@ -564,14 +564,16 @@ export async function calculateProductionVariance(productionOrder, packingActual
     console.warn('Could not fetch current packaging config:', e);
   }
 
-  // Merge snapshot with current config (current takes precedence for selling prices)
+  // Merge snapshot with current config (current takes precedence for selling prices AND piecesPerCarton)
   const packagingRates = {};
   for (const sku of SKU_IDS) {
     packagingRates[sku] = {
       ...packagingRatesSnapshot[sku],
       ...currentPackaging[sku],
       // Ensure sellingPricePerCarton comes from current config if available
-      sellingPricePerCarton: currentPackaging[sku]?.sellingPricePerCarton || packagingRatesSnapshot[sku]?.sellingPricePerCarton || 0
+      sellingPricePerCarton: currentPackaging[sku]?.sellingPricePerCarton || packagingRatesSnapshot[sku]?.sellingPricePerCarton || 0,
+      // Ensure piecesPerCarton comes from current config for legacy order fallback
+      piecesPerCarton: currentPackaging[sku]?.piecesPerCarton || packagingRatesSnapshot[sku]?.piecesPerCarton || 0
     };
   }
 
