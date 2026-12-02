@@ -82,7 +82,7 @@
       margin-top: 8px;
       -webkit-text-fill-color: #888;
     }
-    .hero .hero-tilt {
+    .hero-tilt {
       transform-style: preserve-3d;
       transition: transform 0.15s ease-out;
     }
@@ -249,6 +249,8 @@
     .tag-prod { background: rgba(255,152,0,0.12); color: #FF9800; border: 1px solid rgba(255,152,0,0.2); }
     .tag-exec { background: rgba(124,77,255,0.12); color: #7C4DFF; border: 1px solid rgba(124,77,255,0.2); }
     .tag-hr { background: rgba(233,30,99,0.12); color: #E91E63; border: 1px solid rgba(233,30,99,0.2); }
+    .tag-proc { background: rgba(255,193,7,0.12); color: #FFC107; border: 1px solid rgba(255,193,7,0.2); }
+    .tag-wh { background: rgba(33,150,243,0.12); color: #2196F3; border: 1px solid rgba(33,150,243,0.2); }
 
     .arch-container {
       display: grid;
@@ -513,7 +515,7 @@
   <section class="section" id="stats">
     <div class="section-inner">
       <div class="stats-grid">
-        <div class="stat-card reveal"><div class="stat-number">21</div><div class="stat-label">Business Modules</div></div>
+        <div class="stat-card reveal"><div class="stat-number">22</div><div class="stat-label">Business Modules</div></div>
         <div class="stat-card reveal reveal-delay-1"><div class="stat-number">15+</div><div class="stat-label">Factory Operations Covered</div></div>
         <div class="stat-card reveal reveal-delay-2"><div class="stat-number">100%</div><div class="stat-label">Uptime — Even Offline</div></div>
         <div class="stat-card reveal reveal-delay-3"><div class="stat-number">1</div><div class="stat-label">Architect to Maintain It All</div></div>
@@ -534,7 +536,7 @@
           This system replaces all of that. One app. One source of truth. Zero gymnastics.<br/>
           You are a factory manager, not a programmer. You should not need to wrestle with spreadsheets,<br/>
           chase down paper trails, or wait for someone to pull a report. The data you need to make<br/>
-          confident decisions — about production, waste, staffing, quality — should appear on your screen<br/>
+          confident decisions — about production, waste, staffing, quality, procurement — should appear on your screen<br/>
           the moment you need it, without friction, without delay, without frustration.
         </p>
         <div style="margin-top:24px;padding:16px 24px;background:rgba(0,230,118,0.08);border-radius:12px;display:inline-block;">
@@ -672,6 +674,82 @@
         </div>
       </div>
 
+      <!-- Procurement & Warehouse (NEW) -->
+      <h3 style="margin-bottom:20px;font-size:1rem;color:#FFC107;font-weight:700;letter-spacing:2px;text-transform:uppercase;">📋 Procurement & Warehouse — From Vendor to Bin, Every Step Tracked</h3>
+      <div class="features-grid" style="margin-bottom:48px;">
+        <div class="feature-card reveal" style="--accent:#FFC107;">
+          <div class="feature-icon" style="background:rgba(255,193,7,0.1);color:#FFC107;">📋</div>
+          <h3>Purchase Orders — Configurable Approval</h3>
+          <p>Create multi-line POs with vendor, destination warehouse/bin, expected delivery. Default 3-step approval (Procurement → Finance → Plant Manager). Toggle ON/OFF, add/remove/reorder steps. Professional PDF generation.</p>
+          <div class="feature-tags"><span class="feature-tag tag-proc">Procurement</span><span class="feature-tag tag-proc">Approval Workflow</span></div>
+        </div>
+        <div class="feature-card reveal reveal-delay-1" style="--accent:#FFC107;">
+          <div class="feature-icon" style="background:rgba(255,193,7,0.1);color:#FFC107;">📥</div>
+          <h3>Goods Receipt — 3-Way Match</h3>
+          <p>Receive against approved PO. Auto-generates lot numbers. Bin dropdown with real stock. Compares PO ordered vs GRN received vs Invoice. Shortfall auto-drafts Credit Note with PO prices.</p>
+          <div class="feature-tags"><span class="feature-tag tag-proc">Receiving</span><span class="feature-tag tag-proc">3-Way Match</span></div>
+        </div>
+        <div class="feature-card reveal reveal-delay-2" style="--accent:#FFC107;">
+          <div class="feature-icon" style="background:rgba(255,193,7,0.1);color:#FFC107;">🧾</div>
+          <h3>Credit Notes — Full Lifecycle</h3>
+          <p>Auto-drafted from GRN shortfall. Lifecycle: Draft → Sent → Accepted → Applied. Finance Manager can Accept/Reject on behalf of vendor with audit trail. Professional PDF for vendor communication.</p>
+          <div class="feature-tags"><span class="feature-tag tag-proc">Finance</span><span class="feature-tag tag-proc">Audit Trail</span></div>
+        </div>
+        <div class="feature-card reveal reveal-delay-3" style="--accent:#FFC107;">
+          <div class="feature-icon" style="background:rgba(255,193,7,0.1);color:#FFC107;">📤</div>
+          <h3>Stock Transfers — Any Warehouse to Any Warehouse</h3>
+          <p>Move material between any two warehouses (RM-WH ↔ PF-L9 ↔ PF-L8 ↔ FG-WH ↔ OFF-ST). Two-step confirmation: Source Issues → Destination Receives. Lot selection with FEFO suggestion. Bin dropdowns with live stock. Immutable stock ledger.</p>
+          <div class="feature-tags"><span class="feature-tag tag-wh">Warehouse</span><span class="feature-tag tag-wh">Traceability</span></div>
+        </div>
+        <div class="feature-card reveal reveal-delay-4" style="--accent:#FFC107;">
+          <div class="feature-icon" style="background:rgba(255,193,7,0.1);color:#FFC107;">🏪</div>
+          <h3>Bin View — Real-Time Stock Per Shelf</h3>
+          <p>Select a warehouse, see every bin with current item, lot, and quantity. Queries both incoming and outgoing stock ledger entries. Adaptive fetching for slow networks. Loading spinner and clear empty states.</p>
+          <div class="feature-tags"><span class="feature-tag tag-wh">Inventory</span><span class="feature-tag tag-wh">Real-Time</span></div>
+        </div>
+      </div>
+
+      <!-- Production Planning & Variance (NEW) -->
+      <h3 style="margin-bottom:20px;font-size:1rem;color:#7C4DFF;font-weight:700;letter-spacing:2px;text-transform:uppercase;">⚙️ Production Planning & Variance — Plan, Execute, Compare, Profit</h3>
+      <div class="features-grid" style="margin-bottom:48px;">
+        <div class="feature-card reveal" style="--accent:#7C4DFF;">
+          <div class="feature-icon" style="background:rgba(124,77,255,0.1);color:#7C4DFF;">📐</div>
+          <h3>BOM / Recipe Management</h3>
+          <p>Versioned recipes with ingredients (kg/batch), yield %, approval workflow (Recipe Manager → Plant Manager). Clone creates draft. Live batch calculation — input/output kg updates as you type batch count. View Recipe modal with approval history.</p>
+          <div class="feature-tags"><span class="feature-tag tag-prod">Recipes</span><span class="feature-tag tag-prod">Version Control</span></div>
+        </div>
+        <div class="feature-card reveal reveal-delay-1" style="--accent:#7C4DFF;">
+          <div class="feature-icon" style="background:rgba(124,77,255,0.1);color:#7C4DFF;">🏭</div>
+          <h3>Production Orders — Plan to Actual</h3>
+          <p>Create from active BOM. Per-ingredient bin selection with real stock validation. Live batch calculation. Output lot auto-generation. Packing plan sliders (7 SKUs) with live 100% total bar. Live revenue/profit/margin in create modal using selling prices from config.</p>
+          <div class="feature-tags"><span class="feature-tag tag-prod">Planning</span><span class="feature-tag tag-prod">Live Calculation</span></div>
+        </div>
+        <div class="feature-card reveal reveal-delay-2" style="--accent:#7C4DFF;">
+          <div class="feature-icon" style="background:rgba(124,77,255,0.1);color:#7C4DFF;">📊</div>
+          <h3>Record Actuals — Live Yield Display</h3>
+          <p>Enter actual ingredient weights and output powder. Live yield banner shows Σ ingredients, output, losses, vs BOM yield %, with green/amber/red status badges. Lot numbers auto-generated per ingredient. No more manual yield calculation.</p>
+          <div class="feature-tags"><span class="feature-tag tag-qc">Quality</span><span class="feature-tag tag-prod">Live Feedback</span></div>
+        </div>
+        <div class="feature-card reveal reveal-delay-3" style="--accent:#7C4DFF;">
+          <div class="feature-icon" style="background:rgba(124,77,255,0.1);color:#7C4DFF;">📦</div>
+          <h3>Packing Actuals — Per Shift, Per SKU</h3>
+          <p>Select completed order. Auto-calculates planned sachets/cartons per SKU. Enter actuals per shift/team/SKU. Variance % auto-calculates. Saved for variance analysis.</p>
+          <div class="feature-tags"><span class="feature-tag tag-prod">Packing</span><span class="feature-tag tag-prod">Variance</span></div>
+        </div>
+        <div class="feature-card reveal reveal-delay-4" style="--accent:#7C4DFF;">
+          <div class="feature-icon" style="background:rgba(124,77,255,0.1);color:#7C4DFF;">📈</div>
+          <h3>Production Variance — Complete Cost/Revenue/Margin</h3>
+          <p>Raw material variance table (planned/actual qty, cost, variance %, status). Packing variance per SKU (cartons, cost, revenue, profit, margin %). Charts: ingredient cost bar, margin doughnut, packing bar. CSV &amp; PDF export.</p>
+          <div class="feature-tags"><span class="feature-tag tag-exec">Analytics</span><span class="feature-tag tag-exec">Export</span></div>
+        </div>
+        <div class="feature-card reveal" style="--accent:#7C4DFF;">
+          <div class="feature-icon" style="background:rgba(124,77,255,0.1);color:#7C4DFF;">📉</div>
+          <h3>Cost Trend Dashboard — Historical Intelligence</h3>
+          <p>Time filters (7/30/90 days, all). Three views: By BOM, By Ingredient, By SKU. Summary cards + sortable tables. Track cost/kg, margin %, yield %, revenue, profit over time. On-the-fly variance calculation from completed orders.</p>
+          <div class="feature-tags"><span class="feature-tag tag-exec">Trends</span><span class="feature-tag tag-exec">Decision Support</span></div>
+        </div>
+      </div>
+
       <!-- HR & Admin -->
       <h3 style="margin-bottom:20px;font-size:1rem;color:#E91E63;font-weight:700;letter-spacing:2px;text-transform:uppercase;">👥 People & Administration</h3>
       <div class="features-grid">
@@ -710,14 +788,14 @@
       <h2 class="section-title reveal reveal-delay-1">A Bird's-Eye View of<br/>Your Entire Factory</h2>
       <p class="section-desc reveal reveal-delay-2">
         The Command Center gives you a real-time snapshot of everything that matters —<br/>
-        live users, active tests, empty silos, stopped machines, and waste levels — all on one screen.<br/>
+        live users, active tests, empty silos, stopped machines, waste levels, procurement, production — all on one screen.<br/>
         <span style="color:#aaa;">And you can see it from Lagos, London, Dubai, or anywhere else on earth. Your factory travels with you.</span>
       </p>
       <div class="features-grid" style="margin-bottom:20px;">
         <div class="feature-card reveal" style="--accent:#00BCD4;">
           <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">📊</div>
           <h3>The Command Center Dashboard</h3>
-          <p>Eight live metric cards at a glance — Live Users, Active Tests, Empty Silos, Stopped Machines, Carton Waste, Laminate Waste, and QC Sachet Checks. Click any card to drill down into details. Know the health of your factory in under five seconds.</p>
+          <p>Nine live metric cards at a glance — Live Users, Active Tests, Empty Silos, Stopped Machines, Carton Waste, Laminate Waste, QC Sachet Checks, Procurement, Production. Click any card to drill down into details. Know the health of your factory in under five seconds.</p>
         </div>
         <div class="feature-card reveal reveal-delay-1" style="--accent:#00BCD4;">
           <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">📈</div>
@@ -738,8 +816,18 @@
         </div>
         <div class="feature-card reveal reveal-delay-4" style="--accent:#00BCD4;">
           <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">🛢️</div>
-          <h3>Empty Silos & Stopped Machines Reports</h3>
+          <h3>Empty Silos &amp; Stopped Machines Reports</h3>
           <p>Dedicated manager reports for empty silos and stopped machines. Color-coded machine grids, refill counters with buggy numbers, 4-color machine state tracking, and complete shift history for root cause analysis.</p>
+        </div>
+        <div class="feature-card reveal" style="--accent:#00BCD4;">
+          <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">📊</div>
+          <h3>Production Variance Dashboard</h3>
+          <p>Real-time cost vs actual, yield variance, margin analysis. Ingredient-level and SKU-level breakdowns. Charts and summary cards. Export to CSV/PDF for Monday meetings.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-1" style="--accent:#00BCD4;">
+          <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">📉</div>
+          <h3>Cost Trend Dashboard</h3>
+          <p>Historical cost tracking per BOM, ingredient, and SKU. Time range filters, sortable tables. See how your margins and yields trend over weeks and months. Data-driven decisions for continuous improvement.</p>
         </div>
       </div>
     </div>
@@ -773,7 +861,7 @@
       <p class="section-desc reveal reveal-delay-2">
         Every module listed here is already built, tested, and running. Nothing is "coming soon."<br/>
         This is the full system — deployed and ready for your factory.<br/>
-        <span style="color:#00BCD4;font-weight:600;font-size:1rem;">And here's the best part: anything else you need, just ask. Payroll, procurement, inventory, HR, custom reports — whatever your team dreams up, your in-house architect will build it.</span>
+        <span style="color:#00BCD4;font-weight:600;font-size:1rem;">And here's the best part: anything else you need, just ask. Payroll, sales, finance, custom reports — whatever your team dreams up, your in-house architect will build it.</span>
       </p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;">
         <div class="diff-item reveal"><div class="check">✓</div><div><strong>Command Center Dashboard</strong><span>9 live metric cards, each clickable. Real-time factory health in under 5 seconds. QC Sachet Command Center card shows live record counts per check type (SW/BI/CI) for all users; managers can link to reports.</span></div></div>
@@ -801,9 +889,24 @@
         <div class="diff-item reveal"><div class="check">✓</div><div><strong>Active Users Page</strong><span>Live table of all logged-in users with role, status, and current page.</span></div></div>
         <div class="diff-item reveal reveal-delay-1"><div class="check">✓</div><div><strong>Employee Onboarding & Leave Management</strong><span>Complete digitization of paper Leave Request Form — Employee Roster, My Leave self-service, 3-stage approval chain (Supervisor → HOD → Head of HR), printable form fits one A4, Recall from leave, HR Lodge Leave, email notifications (7 events via Cloudflare Worker + Gmail SMTP). No leave purpose in emails.</span></div></div>
         <div class="diff-item reveal reveal-delay-1" style="opacity:0.55;"><div class="check" style="background:rgba(255,255,255,0.1);color:#888;">🔄</div><div><strong>Employee Roster & Payroll</strong><span>Staff directory with role filtering and integrated payroll module. <em style="color:#aaa;">(Ready when you need it — your architect adds it on your timeline.)</em></span></div></div>
-        <div class="diff-item reveal reveal-delay-2"><div class="check">✓</div><div><strong>System Configuration Panel</strong><span>9-tab admin panel — machines, lines, gram specs, roles, intervals, thresholds, import/export/reset.</span></div></div>
-        <div class="diff-item reveal reveal-delay-3"><div class="check">✓</div><div><strong>Offline-First Architecture</strong><span>8 independent queues, auto-sync on reconnect, zero data loss guarantee.</span></div></div>
+        <div class="diff-item reveal reveal-delay-2"><div class="check">✓</div><div><strong>System Configuration Panel</strong><span>15-tab admin panel — machines, lines, gram specs, roles, global settings, QC, carton, laminate, pallet, approval chains, item master, warehouse master, vendor master, packaging costs, import/export/reset.</span></div></div>
+        <div class="diff-item reveal reveal-delay-3"><div class="check">✓</div><div><strong>Offline-First Architecture</strong><span>16+ independent queues, auto-sync on reconnect, zero data loss guarantee.</span></div></div>
         <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>3-Tier Security (RBAC)</strong><span>System role, department roles, action roles. Emergency kiosk failover if auth goes down.</span></div></div>
+        <div class="diff-item reveal"><div class="check">✓</div><div><strong>Purchase Orders</strong><span>Multi-line PO creation, 3-step configurable approval, PDF generation, email notifications.</span></div></div>
+        <div class="diff-item reveal reveal-delay-1"><div class="check">✓</div><div><strong>Goods Receipt (GRN)</strong><span>Receive against PO, auto lot numbers, bin dropdown with live stock, 3-way match, credit note auto-draft.</span></div></div>
+        <div class="diff-item reveal reveal-delay-2"><div class="check">✓</div><div><strong>Credit Notes</strong><span>Auto-draft from shortfall, lifecycle (Draft→Sent→Accepted→Applied), Finance accept on behalf of vendor, PDF.</span></div></div>
+        <div class="diff-item reveal reveal-delay-3"><div class="check">✓</div><div><strong>Stock Transfers</strong><span>Any warehouse → any warehouse, two-step confirm (issue + receive), lot/bin selection, immutable ledger.</span></div></div>
+        <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>Bin View</strong><span>Real-time stock per bin, adaptive fetching, queries both incoming &amp; outgoing ledger entries.</span></div></div>
+        <div class="diff-item reveal"><div class="check">✓</div><div><strong>BOMs / Recipes</strong><span>Versioned, ingredients with kg/batch, yield%, 2-step approval, clone, activate, live batch calc, view recipe modal.</span></div></div>
+        <div class="diff-item reveal reveal-delay-1"><div class="check">✓</div><div><strong>Production Orders</strong><span>Create from BOM, per-ingredient bin selection, live batch calc, output lot auto-gen, packing plan sliders (7 SKUs), live revenue/profit/margin.</span></div></div>
+        <div class="diff-item reveal reveal-delay-2"><div class="check">✓</div><div><strong>Record Actuals</strong><span>Live yield display (ingredients, output, losses, vs BOM yield, status badges), lot auto-gen per ingredient.</span></div></div>
+        <div class="diff-item reveal reveal-delay-3"><div class="check">✓</div><div><strong>Packing Actuals</strong><span>Per shift/team/SKU, auto-calculated planned sachets/cartons, variance %, save for variance analysis.</span></div></div>
+        <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>Production Variance</strong><span>Raw material + packing variance tables, charts (bar, doughnut), summary cards, CSV/PDF export.</span></div></div>
+        <div class="diff-item reveal"><div class="check">✓</div><div><strong>Cost Trend Dashboard</strong><span>Time filters, 3 view modes (BOM/Ingredient/SKU), sortable tables, on-the-fly variance calculation.</span></div></div>
+        <div class="diff-item reveal reveal-delay-1"><div class="check">✓</div><div><strong>Configurable Approval Engine</strong><span>Generic engine, per flow type (PO/GRN/Transfer/BOM/ProdOrder/Packing), toggle ON/OFF, add/remove/reorder steps.</span></div></div>
+        <div class="diff-item reveal reveal-delay-2"><div class="check">✓</div><div><strong>Master Data</strong><span>Items, Warehouses, Bins, Vendors — separate Firestore collections with CRUD + auto bin grid (~1,500 bins).</span></div></div>
+        <div class="diff-item reveal reveal-delay-3"><div class="check">✓</div><div><strong>Packaging Costs + Selling Prices</strong><span>Per SKU: carton cost, pieces per carton, selling price per carton. Used in production cost summary &amp; variance.</span></div></div>
+        <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>Dashboard Variance Widgets</strong><span>4 cards: Cost Variance, Yield Variance, Margin Variance, Alerts — for production managers on Command Center.</span></div></div>
       </div>
     </div>
   </section>
@@ -827,293 +930,275 @@
       </p>
       <div class="diff-grid">
         <div class="diff-item reveal"><div class="check">✓</div><div><strong>Zero Data Loss, Even Offline</strong><span>Factory internet goes down. Work never stops. The system saves everything locally and syncs when the connection returns. No lost production data, no duplicate entry, no frustrated staff.</span></div></div>
-        <div class="diff-item reveal reveal-delay-1"><div class="check">✓</div><div><strong>One Person Built It — One Person Maintains It</strong><span>No expensive agency retainers. No waiting for a team of developers. No finger-pointing when something breaks. One architect who understands every inch of the system.</span></div></div>
-        <div class="diff-item reveal reveal-delay-2"><div class="check">✓</div><div><strong>Boardroom-Ready Reports — Instantly</strong><span>Every report is designed for printing in landscape format with professional styling. Walk into any management meeting with printed, verified data.</span></div></div>
-        <div class="diff-item reveal reveal-delay-3"><div class="check">✓</div><div><strong>Built for Scale</strong><span>Add machines. Add production lines. Add users. The system grows with your factory without needing to be rebuilt. Configuration changes take effect immediately.</span></div></div>
-        <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>Complete Ownership — No Licensing Fees</strong><span>This is a fully owned system. No per-user licensing, no subscription tiers, no surprise price increases. The factory owns everything.</span></div></div>
-        <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>Impressive Design That Builds Confidence</strong><span>A premium, polished interface that makes a statement to investors, partners, and auditors. The factory looks professional because the software looks professional.</span></div></div>
-        <div class="diff-item reveal"><div class="check">✓</div><div><strong>Actionable Data, Not Data Chaos</strong><span>Too many factories sit on mountains of data but starve for insights. This system flips that. Every screen, every report, every live card is designed to answer one question: "What should I do next?" The noise is filtered. The signal is amplified. You stop guessing and start deciding.</span></div></div>
-        <div class="diff-item reveal reveal-delay-1"><div class="check">✓</div><div><strong>Data When You Want It, However You Want It</strong><span>A dashboard at your desk. A push alert on your phone. A PDF report in your email. A live view on your laptop from a hotel room at midnight. The data is yours — you choose when, where, and how to see it. The system bends to your preferences, not the other way around.</span></div></div>
-        <div class="diff-item reveal reveal-delay-2"><div class="check">✓</div><div><strong>Your Vision, Your Features — On Your Timeline</strong><span>This is the real magic of having an in-house architect. Imagine any workflow, any report, any automation your team wishes existed. Describe it once, and it appears in the app. No bureaucracy, no contract negotiations, no "that's not in scope." Your in-house architect turns your ideas into reality — as fast as you can dream them up.</span></div></div>
-        <div class="diff-item reveal reveal-delay-3"><div class="check">✓</div><div><strong>Hard Problems, Simple Solutions — That's the Point</strong><span>Factory operations are complicated. Your software should not be. This app takes the complexity of production tracking, quality control, waste analysis, and shift management — and wraps it in an interface that anyone can use from day one. No training seminars. No thick manuals. Just open and go.</span></div></div>
-        <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>On Your Team. On Your Side. Winning Daily.</strong><span>This is not a vendor relationship. This is a partnership. When you hire this architect, you get someone who eats, sleeps, and breathes your factory's success. Every feature built, every bug fixed, every report generated — it all serves one purpose: making your day easier and your factory more profitable. You are not alone in this. You have an architect who fights for your efficiency, every single shift.</span></div></div>
+        <div class="diff-item reveal reveal-delay-1"><div class="check">✓</div><div><strong>Boardroom-Ready Reports</strong><span>Walk into any meeting with printed, verified data. PDF and CSV exports for every report. Charts that look professional, not like a spreadsheet screenshot.</span></div></div>
+        <div class="diff-item reveal reveal-delay-2"><div class="check">✓</div><div><strong>Complete Ownership — No Licensing Fees</strong><span>No per-user fees, no surprise price increases, no vendor lock-in. You own the code, the data, and the architecture. Your architect maintains it for you.</span></div></div>
+        <div class="diff-item reveal reveal-delay-3"><div class="check">✓</div><div><strong>Built for Scale</strong><span>Add machines, lines, users, warehouses, SKUs instantly. The system grows with your factory — no re-platforming needed.</span></div></div>
+        <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>Nigeria-Network Ready</strong><span>Cloudflare Workers deployment means the app loads on MTN, Airtel, Glo, 9mobile — no VPN needed. Your team connects from anywhere.</span></div></div>
+        <div class="diff-item reveal"><div class="check">✓</div><div><strong>Single Point of Accountability</strong><span>One architect. One codebase. One person who understands every layer — from Firestore rules to Three.js animations to the approval chain logic. No finger-pointing.</span></div></div>
       </div>
     </div>
   </section>
 
-  <!-- Final CTA -->
-  <section class="cta-section">
+  <!-- Contact CTA -->
+  <section class="cta-section" id="contact">
     <div class="section-inner">
-      <div class="reveal"><span class="section-label">The Bottom Line</span></div>
-      <h2 class="reveal reveal-delay-1">One Architect. One System.<br/>Infinite Possibilities.</h2>
-      <p class="reveal reveal-delay-2">
-        This platform was built by a single person who understands every layer of the technology —<br/>
-        and every challenge of your factory floor. Not a team. Not an agency. One dedicated architect<br/>
-        who can own, evolve, and scale your entire factory operating system.<br/><br/>
-        <span style="color:#aaa;">Imagine having any software tool your team needs — built exactly the way you want it —<br/>available from anywhere in the world, updated in real time, and maintained by one person who answers to you.</span><br/><br/>
-        <strong style="color:#00E676;">Getting the data you need to make confident decisions should be the easiest part of your day.<br/>With this system and this architect, it is.</strong>
+      <div class="reveal"><span class="section-label">Ready to Start</span></div>
+      <h2 class="reveal reveal-delay-1">Your Factory Deserves<br/>Its Own Operating System</h2>
+      <p class="reveal reveal-delay-2" style="max-width:700px;margin:0 auto 40px;">
+        Not a generic ERP. Not a consultant's template. A system built around <strong>your</strong> machines,<br/>
+        <strong>your</strong> shifts, <strong>your</strong> people, <strong>your</strong> decisions.
       </p>
-      <div class="reveal reveal-delay-3" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
-        <a href="https://wa.me/2347053331253" target="_blank" class="btn btn-primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;"><span>💬</span> Hire the Architect — WhatsApp Dammie</a>
-        <a href="tel:+2347053331253" class="btn btn-outline" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;"><span>📞</span> Premium Retainer Available — Call +234 705 333 1253</a>
+      <div class="reveal reveal-delay-3" style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;">
+        <a href="https://wa.me/2347053331253" target="_blank" class="btn btn-primary" style="font-size:1.1rem;padding:18px 40px;">💬 Start the Conversation on WhatsApp</a>
+        <a href="tel:+2347053331253" class="btn btn-outline" style="font-size:1.1rem;padding:18px 40px;">📞 Call +234 705 333 1253</a>
       </div>
-      <p style="margin-top:40px;color:#444;font-size:0.85rem;letter-spacing:1px;">
-        Dammie (Optimus) Ayodele · +234 705 333 1253 · STARIUM RAFA ENTERPRISE ERP — BUILT WITH EXTREME ATTENTION TO DETAIL
-      </p>
+      <p class="reveal reveal-delay-4" style="margin-top:40px;color:#666;font-size:0.9rem;">Engr. Damilare Paul Ayodele (Dammie Optimus Solutions) · Lagos, Nigeria</p>
     </div>
   </section>
 
-  <!-- Three.js -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
-      }
-    }
-  </script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js"}}</script>
   <script type="module">
-    import * as THREE from 'three';
+  import * as THREE from 'three';
 
-    const canvas = document.getElementById('three-canvas');
-    const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x0a0a0f, 0.0008);
+  // ── Three.js Factory Scene ──
+  const canvas = document.getElementById('three-canvas');
+  const w = window.innerWidth, h = window.innerHeight;
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x0a0a0f, 0.0015);
+  const camera = new THREE.PerspectiveCamera(55, w/h, 0.1, 500);
+  camera.position.set(0, 18, 42);
+  camera.lookAt(0, 0, 0);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setSize(w, h);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
+  canvas.appendChild(renderer.domElement);
 
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.z = 40;
+  // Lights
+  const ambient = new THREE.AmbientLight(0x112244, 0.4);
+  scene.add(ambient);
+  const dir = new THREE.DirectionalLight(0xffffff, 1.2);
+  dir.position.set(10, 30, 20);
+  scene.add(dir);
+  const fill = new THREE.DirectionalLight(0x00BCD4, 0.3);
+  fill.position.set(-15, 10, -10);
+  scene.add(fill);
+  const rim = new THREE.DirectionalLight(0x00E676, 0.2);
+  rim.position.set(0, -20, 10);
+  scene.add(rim);
 
-    const renderer = new THREE.WebGLRenderer({ 
-      antialias: true, 
-      alpha: true,
-      powerPreference: "high-performance"
+  // Ground
+  const groundGeo = new THREE.PlaneGeometry(120, 120);
+  const groundMat = new THREE.MeshStandardMaterial({
+    color: 0x080810,
+    roughness: 0.9,
+    metalness: 0.1,
+    transparent: true,
+    opacity: 0.6
+  });
+  const ground = new THREE.Mesh(groundGeo, groundMat);
+  ground.rotation.x = -Math.PI/2;
+  ground.position.y = -2;
+  scene.add(ground);
+
+  // Grid
+  const grid = new THREE.GridHelper(80, 40, 0x00BCD4, 0x00E676);
+  grid.position.y = -1.9;
+  grid.material.transparent = true;
+  grid.material.opacity = 0.15;
+  scene.add(grid);
+
+  // Factory Buildings
+  const buildings = [];
+  function createBuilding(x, z, w, d, h, color, emissiveIntensity = 0.08) {
+    const geo = new THREE.BoxGeometry(w, h, d);
+    const mat = new THREE.MeshStandardMaterial({
+      color, roughness: 0.6, metalness: 0.3,
+      emissive: color, emissiveIntensity,
+      transparent: true, opacity: 0.7
     });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    canvas.appendChild(renderer.domElement);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(x, h/2-2, z);
+    scene.add(mesh);
+    const edges = new THREE.EdgesGeometry(geo);
+    const edgeMat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.12 });
+    const line = new THREE.LineSegments(edges, edgeMat);
+    line.position.copy(mesh.position);
+    scene.add(line);
+    buildings.push({ mesh, line, baseY: h/2-2 });
+    return mesh;
+  }
 
-    const ambientLight = new THREE.AmbientLight(0x222244, 0.5);
-    scene.add(ambientLight);
+  const layout = [
+    [-16, -10, 5, 5, 6, 0x00BCD4],
+    [-6, -10, 5, 5, 5, 0x00BCD4],
+    [4, -10, 5, 5, 7, 0x00BCD4],
+    [14, -10, 5, 5, 5, 0x00BCD4],
+    [-16, 4, 5, 5, 7, 0x00E676],
+    [-6, 4, 5, 5, 5, 0x00E676],
+    [4, 4, 5, 5, 6, 0x00E676],
+    [14, 4, 5, 5, 5, 0x00E676],
+    [-16, -2, 8, 3, 4, 0x7C4DFF],
+    [12, -2, 8, 3, 4, 0x7C4DFF],
+  ];
+  layout.forEach(([x, z, w, d, h, c]) => createBuilding(x, z, w, d, h, c));
 
-    const particleCount = 4000;
-    const positions = new Float32Array(particleCount * 3);
-    const colors = new Float32Array(particleCount * 3);
-    const sizes = new Float32Array(particleCount);
+  // Silo towers
+  [-16, 0, 16].forEach((x, i) => {
+    const geo = new THREE.CylinderGeometry(1.8, 2.2, 8, 12);
+    const mat = new THREE.MeshStandardMaterial({ color: 0x00BCD4, roughness: 0.5, metalness: 0.4, emissive: 0x00BCD4, emissiveIntensity: 0.06, transparent: true, opacity: 0.5 });
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, 2, -18+i*7);
+    scene.add(m);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.08, 8, 16), new THREE.MeshStandardMaterial({ color: 0x00BCD4, emissive: 0x00BCD4, emissiveIntensity: 0.2, transparent: true, opacity: 0.4 }));
+    ring.position.set(x, 5.8, -18+i*7);
+    ring.rotation.x = Math.PI/2;
+    scene.add(ring);
+  });
 
-    const palette = [
-      new THREE.Color(0x00E676),
-      new THREE.Color(0x00BCD4),
-      new THREE.Color(0x7C4DFF),
-      new THREE.Color(0x00E676).multiplyScalar(0.6)
-    ];
-
-    for (let i = 0; i < particleCount; i++) {
-      const radius = 10 + Math.random() * 50;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      
-      positions[i*3] = radius * Math.sin(phi) * Math.cos(theta);
-      positions[i*3+1] = radius * Math.sin(phi) * Math.sin(theta);
-      positions[i*3+2] = radius * Math.cos(phi);
-
-      const col = palette[Math.floor(Math.random() * palette.length)];
-      colors[i*3] = col.r;
-      colors[i*3+1] = col.g;
-      colors[i*3+2] = col.b;
-      
-      sizes[i] = 0.5 + Math.random() * 2;
+  // Conveyor belts
+  function createConveyor(x, z, length) {
+    const beltGeo = new THREE.BoxGeometry(length, 0.15, 0.8);
+    const beltMat = new THREE.MeshStandardMaterial({ color: 0x222233, roughness: 0.8, metalness: 0.2 });
+    const belt = new THREE.Mesh(beltGeo, beltMat);
+    belt.position.set(x, -1.6, z);
+    scene.add(belt);
+    for (let i = -length/2+0.5; i < length/2; i += 0.8) {
+      const seg = new THREE.Mesh(
+        new THREE.BoxGeometry(0.05, 0.08, 0.6),
+        new THREE.MeshStandardMaterial({ color: 0x00BCD4, emissive: 0x00BCD4, emissiveIntensity: 0.15, transparent: true, opacity: 0.3 })
+      );
+      seg.position.set(x+i, -1.5, z);
+      scene.add(seg);
     }
+  }
+  createConveyor(-10, -8, 12);
+  createConveyor(6, -8, 12);
+  createConveyor(-10, 0, 12);
+  createConveyor(6, 0, 12);
 
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
-
-    const texture = (() => {
-      const t = new THREE.CanvasTexture((() => {
-        const c = document.createElement('canvas');
-        c.width = 64; c.height = 64;
-        const ctx = c.getContext('2d');
-        const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-        gradient.addColorStop(0, 'rgba(255,255,255,1)');
-        gradient.addColorStop(0.2, 'rgba(255,255,255,0.8)');
-        gradient.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0, 0, 64, 64);
-        return c;
-      })());
-      return t;
-    })();
-
-    const material = new THREE.PointsMaterial({
-      size: 0.2,
-      map: texture,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      transparent: true,
-      vertexColors: true,
-      opacity: 0.6
+  // Floating hexagons
+  const hexColors = [0x00E676, 0x00BCD4, 0x7C4DFF, 0xFF9800];
+  const hexes = [];
+  for (let i = 0; i < 30; i++) {
+    const size = 0.3 + Math.random() * 0.8;
+    const geo = new THREE.CylinderGeometry(size, size, size*0.15, 6);
+    const col = hexColors[i % hexColors.length];
+    const mat = new THREE.MeshStandardMaterial({
+      color: col, emissive: col, emissiveIntensity: 0.2,
+      transparent: true, opacity: 0.15 + Math.random() * 0.15,
+      roughness: 0.3, metalness: 0.5
     });
+    const m = new THREE.Mesh(geo, mat);
+    const angle = Math.random() * Math.PI * 2;
+    const rad = 12 + Math.random() * 20;
+    m.position.set(Math.cos(angle) * rad, -2 + Math.random() * 8, Math.sin(angle) * rad);
+    m.rotation.x = Math.random() * Math.PI;
+    m.rotation.y = Math.random() * Math.PI;
+    scene.add(m);
+    hexes.push({ mesh: m, angle, rad, speed: 0.002 + Math.random() * 0.004, phase: Math.random() * Math.PI * 2, rotX: Math.random() * 0.005, rotY: Math.random() * 0.005, floatA: Math.random() * 0.5 + 0.2, floatF: 0.3 + Math.random() * 0.4 });
+  }
 
-    const particles = new THREE.Points(geometry, material);
-    scene.add(particles);
+  // Particles
+  const pc = 3000;
+  const pos = new Float32Array(pc * 3);
+  const cols = new Float32Array(pc * 3);
+  const sizes = new Float32Array(pc);
+  const pal = [new THREE.Color(0x00E676), new THREE.Color(0x00BCD4), new THREE.Color(0x7C4DFF), new THREE.Color(0x00E676).multiplyScalar(0.5)];
+  for (let i = 0; i < pc; i++) {
+    const r = 15 + Math.random() * 45;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    pos[i*3] = r * Math.sin(phi) * Math.cos(theta);
+    pos[i*3+1] = r * Math.sin(phi) * Math.sin(theta) - 2;
+    pos[i*3+2] = r * Math.cos(phi);
+    const c = pal[Math.floor(Math.random() * pal.length)];
+    cols[i*3] = c.r; cols[i*3+1] = c.g; cols[i*3+2] = c.b;
+    sizes[i] = 0.5 + Math.random() * 2;
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  pGeo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+  pGeo.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+  const pTex = (() => {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+    const ctx = c.getContext('2d');
+    const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.15, 'rgba(255,255,255,0.8)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(c);
+  })();
+  const pMat = new THREE.PointsMaterial({ size: 0.25, map: pTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, vertexColors: true, opacity: 0.4 });
+  const particles = new THREE.Points(pGeo, pMat);
+  scene.add(particles);
 
-    const shapes = [];
-    const createHex = (color, pos, size = 1.2) => {
-      const geo = new THREE.CylinderGeometry(size, size, size * 0.3, 6);
-      const mat = new THREE.MeshPhongMaterial({
-        color,
-        emissive: color,
-        emissiveIntensity: 0.15,
-        transparent: true,
-        opacity: 0.25,
-        wireframe: false
-      });
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.position.set(pos[0], pos[1], pos[2]);
-      mesh.rotation.x = Math.random() * Math.PI;
-      mesh.rotation.y = Math.random() * Math.PI;
-      scene.add(mesh);
-      shapes.push({ mesh, rotSpeed: { x: (Math.random() - 0.5) * 0.003, y: (Math.random() - 0.5) * 0.003 }, floatSpeed: 0.2 + Math.random() * 0.3, floatOffset: Math.random() * Math.PI * 2 });
-    };
+  // Data nodes
+  const nodeMat = new THREE.MeshStandardMaterial({ color: 0x00E676, emissive: 0x00E676, emissiveIntensity: 0.3, transparent: true, opacity: 0.15, roughness: 0.2, metalness: 0.8 });
+  const nodes = [];
+  for (let i = 0; i < 12; i++) {
+    const geo = new THREE.OctahedronGeometry(0.2 + Math.random() * 0.2);
+    const m = new THREE.Mesh(geo, nodeMat);
+    const a = Math.random() * Math.PI * 2;
+    const rad = 10 + Math.random() * 15;
+    m.position.set(Math.cos(a) * rad, 1 + Math.random() * 6, Math.sin(a) * rad);
+    scene.add(m);
+    nodes.push({ mesh: m, angle: a, rad, speed: 0.001 + Math.random() * 0.003, phase: Math.random() * Math.PI * 2 });
+  }
 
-    const shapePositions = [
-      [-18, 6, -15], [20, -5, -12], [-22, -8, -20], [18, 9, -18],
-      [-8, -12, -25], [25, 3, -22], [-25, -3, -10], [12, 10, -28]
-    ];
-    shapePositions.forEach((pos, i) => {
-      const colors2 = [0x00E676, 0x00BCD4, 0x7C4DFF, 0x00E676, 0x00BCD4, 0x7C4DFF, 0x00E676, 0x00BCD4];
-      createHex(colors2[i % colors2.length], pos, 1 + Math.random() * 1.5);
+  // Mouse interaction
+  let mx = 0, my = 0;
+  document.addEventListener('mousemove', e => { mx = (e.clientX/w)*2-1; my = -(e.clientY/h)*2+1; });
+  document.addEventListener('touchmove', e => { const t = e.touches[0]; mx = (t.clientX/w)*2-1; my = -(t.clientY/h)*2+1; }, { passive: true });
+  window.addEventListener('resize', () => {
+    const w2 = window.innerWidth, h2 = window.innerHeight;
+    camera.aspect = w2/h2; camera.updateProjectionMatrix();
+    renderer.setSize(w2, h2);
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Animate
+  let clock = new THREE.Clock();
+  function animate() {
+    const t = clock.getElapsedTime();
+    const orbitAngle = t * 0.04;
+    const orbitRadius = 42;
+    const baseX = Math.sin(orbitAngle) * orbitRadius * 0.3;
+    const baseZ = 42 - Math.abs(Math.sin(orbitAngle)) * 10 + Math.cos(orbitAngle) * 5;
+    camera.position.x += ((baseX + mx * 2) - camera.position.x) * 0.008;
+    camera.position.y += ((16 + my * 2) - camera.position.y) * 0.008;
+    camera.position.z += ((baseZ) - camera.position.z) * 0.008;
+    camera.lookAt(0, 0, 0);
+    particles.rotation.y = t * 0.012;
+    particles.rotation.x = Math.sin(t * 0.003) * 0.03;
+    hexes.forEach(h => {
+      h.angle += h.speed;
+      const yOff = Math.sin(t * h.floatF + h.phase) * h.floatA;
+      h.mesh.position.x = Math.cos(h.angle + t*0.001) * h.rad;
+      h.mesh.position.z = Math.sin(h.angle + t*0.001) * h.rad;
+      h.mesh.position.y = yOff;
+      h.mesh.rotation.x += h.rotX;
+      h.mesh.rotation.y += h.rotY;
     });
-
-    const lineMat = new THREE.LineBasicMaterial({ color: 0x00BCD4, transparent: true, opacity: 0.04 });
-    for (let i = 0; i < 20; i++) {
-      const points = [];
-      const y = -20 + Math.random() * 40;
-      const z = -25 + Math.random() * 50;
-      for (let x = -30; x <= 30; x += 2) {
-        points.push(new THREE.Vector3(x, y + Math.sin(x * 0.3 + i) * 0.5, z));
-      }
-      const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
-      const line = new THREE.Line(lineGeo, lineMat);
-      scene.add(line);
-    }
-
-    let mouseX = 0, mouseY = 0;
-    document.addEventListener('mousemove', (e) => {
-      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+    nodes.forEach(n => {
+      n.angle += n.speed;
+      n.mesh.position.x = Math.cos(n.angle + t*0.002) * n.rad;
+      n.mesh.position.z = Math.sin(n.angle + t*0.002) * n.rad;
+      n.mesh.position.y = 6 + Math.sin(t*0.5 + n.phase) * 2;
+      n.mesh.rotation.x += 0.01;
+      n.mesh.rotation.y += 0.01;
     });
-    document.addEventListener('touchmove', (e) => {
-      const t = e.touches[0];
-      mouseX = (t.clientX / window.innerWidth) * 2 - 1;
-      mouseY = -(t.clientY / window.innerHeight) * 2 + 1;
-    }, { passive: true });
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    let clock = new THREE.Clock();
-    const heroTilt = document.querySelector('.hero-tilt');
-    const heroGlow = document.querySelector('.hero h1 .glow-text');
-    function animate() {
-      const t = clock.getElapsedTime();
-
-      particles.rotation.y = t * 0.015;
-      particles.rotation.x = Math.sin(t * 0.005) * 0.05;
-
-      shapes.forEach((s, i) => {
-        s.mesh.rotation.x += s.rotSpeed.x;
-        s.mesh.rotation.y += s.rotSpeed.y;
-        s.mesh.position.y += Math.sin(t * s.floatSpeed + s.floatOffset) * 0.004;
-      });
-
-      camera.position.x += (mouseX * 3 - camera.position.x) * 0.01;
-      camera.position.y += (mouseY * 2 - camera.position.y) * 0.01;
-      camera.lookAt(0, 0, 0);
-
-      // Title 3D tilt follows mouse
-      if (heroTilt) {
-        const rx = mouseY * -6;
-        const ry = mouseX * 6;
-        heroTilt.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-      }
-
-      renderer.render(scene, camera);
-      requestAnimationFrame(animate);
-    }
-    animate();
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+  animate();
   </script>
-
-  <a href="#" class="back-to-top" id="backToTop" aria-label="Back to top">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-  </a>
-
-  <style>
-    .back-to-top {
-      position: fixed;
-      bottom: 32px;
-      right: 32px;
-      z-index: 999;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #00E676;
-      background: rgba(10,10,15,0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(0,230,118,0.25);
-      box-shadow: 0 4px 24px rgba(0,0,0,0.5), 0 0 0 0 rgba(0,230,118,0);
-      text-decoration: none;
-      opacity: 0;
-      transform: translateY(16px) scale(0.9);
-      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease, border-color 0.3s ease;
-      pointer-events: none;
-    }
-    .back-to-top.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-    .back-to-top:hover {
-      box-shadow: 0 4px 32px rgba(0,230,118,0.2), 0 0 0 1px rgba(0,230,118,0.15);
-      border-color: rgba(0,230,118,0.5);
-      transform: translateY(-2px) scale(1);
-    }
-    .back-to-top:active {
-      transform: translateY(0) scale(0.95);
-    }
-  </style>
-
-  <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-      const backBtn = document.getElementById('backToTop');
-      let lastScroll = 0;
-      window.addEventListener('scroll', () => {
-        const y = window.scrollY;
-        if (y > 500) {
-          backBtn.classList.add('visible');
-        } else {
-          backBtn.classList.remove('visible');
-        }
-        lastScroll = y;
-      }, { passive: true });
-    });
-  </script>
-
 </body>
 </html>

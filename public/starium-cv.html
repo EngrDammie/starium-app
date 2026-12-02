@@ -430,16 +430,22 @@
           <span class="chip">CSV / Print Reports</span>
           <span class="chip">Offline Queue Engine</span>
           <span class="chip">Employee Onboarding & Leave Management</span>
+          <span class="chip">Procurement: PO/GRN/Credit Notes</span>
+          <span class="chip">Warehouse: Stock Transfers/Bin View</span>
+          <span class="chip">Production: BOMs/Orders/Variance</span>
+          <span class="chip">Cost Trend Dashboard</span>
+          <span class="chip">Configurable Approval Engine</span>
         </div>
         <ul class="sp-points">
-          <li>Architected an <strong>offline-first data engine</strong> — nine independent local queues reconcile automatically after network outages, making zero data loss a structural property, not a policy.</li>
+          <li>Architected an <strong>offline-first data engine</strong> — 16+ independent local queues reconcile automatically after network outages, making zero data loss a structural property, not a policy.</li>
           <li>Deployed <strong>triple redundant hosting</strong> (Firebase Hosting + GitHub Pages + Cloudflare Workers Pages) so operations survive any single platform failure — the third route chosen deliberately because some networks block the first two, keeping the system reachable on ordinary connections with no VPN workarounds.</li>
           <li>Designed three-tier security (system / department / action roles) with named digital sign-off workflows mirroring real plant authority.</li>
           <li>Delivered boardroom-ready cross-shift analytics — trend charts, threshold alerts, CSV export and print-perfect report layouts.</li>
+          <li>Built <strong>complete Phase 1 ERP</strong> (Procurement → Warehouse → Production) in 9 weeks: Purchase Orders with 3-step approval, GRN with 3-way match &amp; auto Credit Notes, Stock Transfers any-WH→any-WH, BOMs with versioning, Production Orders with live variance, Packing Actuals, Cost Trend Dashboard — 307 unit tests passing.</li>
           <li>Achieved all of this <strong>outside working hours, alongside full QC duties, at zero cost</strong> to my employer — proof of both capability and ownership mindset.</li>
         </ul>
         <div class="impact-row">
-          <div class="impact"><div class="num">20+</div><div class="lbl">Modules shipped</div></div>
+          <div class="impact"><div class="num">22</div><div class="lbl">Modules shipped</div></div>
           <div class="impact"><div class="num">0 ₦</div><div class="lbl">Software licence cost</div></div>
           <div class="impact"><div class="num">3×</div><div class="lbl">Redundant hosting</div></div>
           <div class="impact"><div class="num">100%</div><div class="lbl">Offline capture</div></div>

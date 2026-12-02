@@ -106,13 +106,13 @@
 <div id="progress"></div>
 <div id="pause-indicator">⏸ Paused</div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 
 // ── DATA ──
-const COLORS = {green:0x00E676,cyan:0x00BCD4,purple:0x7C4DFF,orange:0xFF9800,pink:0xE91E63,white:0xffffff};
-const ACCENTS = ['#00E676','#00BCD4','#7C4DFF','#FF9800','#E91E63','#00E676'];
+const COLORS = {green:0x00E676,cyan:0x00BCD4,purple:0x7C4DFF,orange:0xFF9800,pink:0xE91E63,white:0xffffff,yellow:0xFFC107,blue:0x2196F3};
+const ACCENTS = ['#00E676','#00BCD4','#7C4DFF','#FF9800','#E91E63','#FFC107','#2196F3','#00E676'];
 
 const slides = [
   {
@@ -139,9 +139,22 @@ const slides = [
     tags:['Reliability','Offline-First','Auto-Sync']
   },
   {
+    badge:'Security & Access',
+    title:'Right People. Right Access. Full Control.',
+    text:'<strong>3-Tier RBAC</strong> — System Role (super_admin bypass), Department Roles (page access), Action Roles (button powers). <strong>Ghost Admin Mode</strong> — Emergency kiosk if auth ever goes down. <strong>Live Presence</strong> — See who is online, what page, last heartbeat. <strong>Configurable Roles</strong> — Add/edit roles in System Config, no code changes.',
+    accent:4,
+    tags:['RBAC','Administration','Live Visibility'],
+    cards:[
+      {icon:'🔐',title:'System Role',desc:'super_admin / standard — master key'},
+      {icon:'🏷️',title:'Department Roles',desc:'16 roles across QC, Prod, Pkg, HR, Proc, Wh, Finance'},
+      {icon:'⚡',title:'Action Roles',desc:'10 approval powers (PO, BOM, CN, Leave, etc.)'},
+      {icon:'🚨',title:'Ghost Admin',desc:'Emergency bypass when auth is down'}
+    ]
+  },
+  {
     badge:'Quality Control',
     title:'Every Check. Every Machine. Every Shift.',
-    text:'<strong>Powder Density Testing</strong> — Two test modes (Level 9 & BOT) with color-coded machine grids. <strong>Sachet Production Checks</strong> — String Weight, Bag Inspection, Carton Inspection with configurable timing and dual-approval sign-off. <strong>QC Reports</strong> — Filter by date, shift, team, machine. Print or export to CSV.',
+    text:'<strong>Powder Density Testing</strong> — Two test modes (Level 9 &amp; BOT) with color-coded machine grids. <strong>Sachet Production Checks</strong> — String Weight, Bag Inspection, Carton Inspection with configurable timing and dual-approval sign-off. <strong>QC Reports</strong> — Filter by date, shift, team, machine. Print or export to CSV.',
     accent:2,
     tags:['Quality','Approval Workflow','Digital Sign-Off'],
     cards:[
@@ -177,22 +190,44 @@ const slides = [
     ]
   },
   {
+    badge:'Procurement & Warehouse',
+    title:'From Vendor to Bin — Every Step Tracked',
+    text:'<strong>Purchase Orders</strong> — Multi-line, configurable approval (default 3-step), PDF, email notifications. <strong>Goods Receipt</strong> — Receive against PO, auto lot numbers, bin dropdown with live stock, 3-way match. <strong>Credit Notes</strong> — Auto-draft on shortfall, full lifecycle (Draft→Sent→Accepted→Applied). <strong>Stock Transfers</strong> — Any warehouse to any warehouse, two-step confirm (Issue + Receive), FEFO lot selection. <strong>Bin View</strong> — Real-time stock per bin, adaptive fetching for slow networks.',
+    accent:6,
+    tags:['Procurement','Warehouse','Traceability'],
+    cards:[
+      {icon:'📋',title:'Purchase Orders',desc:'3-step approval, PDF, vendor management'},
+      {icon:'📥',title:'Goods Receipt',desc:'3-way match, auto lot gen, credit note trigger'},
+      {icon:'🧾',title:'Credit Notes',desc:'Draft→Sent→Accepted→Applied, audit trail'},
+      {icon:'📤',title:'Stock Transfers',desc:'Any WH→Any WH, Issue+Receive, immutable ledger'},
+      {icon:'🏪',title:'Bin View',desc:'Real-time per-bin stock, incoming+outgoing query'}
+    ]
+  },
+  {
+    badge:'Production Planning & Variance',
+    title:'Plan. Execute. Compare. Profit.',
+    text:'<strong>BOMs/Recipes</strong> — Versioned, ingredients (kg/batch), yield%, 2-step approval, clone, live batch calc. <strong>Production Orders</strong> — Create from BOM, per-ingredient bin selection, live batch calc, output lot auto-gen, packing plan sliders (7 SKUs), live revenue/profit/margin. <strong>Record Actuals</strong> — Live yield display (Σ inputs, output, losses, vs BOM yield, status badges). <strong>Packing Actuals</strong> — Per shift/team/SKU, auto-calculated planned, variance %. <strong>Production Variance</strong> — Raw material + packing variance, charts, CSV/PDF export. <strong>Cost Trend Dashboard</strong> — Time filters, 3 views (BOM/Ingredient/SKU), sortable tables.',
+    accent:2,
+    tags:['Planning','Variance','Cost Intelligence'],
+    cards:[
+      {icon:'📐',title:'BOMs/Recipes',desc:'Versioned, approval, live batch calc, clone'},
+      {icon:'🏭',title:'Production Orders',desc:'Bin selection, packing sliders, live margin'},
+      {icon:'📊',title:'Live Yield',desc:'Real-time yield % as you type actuals'},
+      {icon:'📦',title:'Packing Actuals',desc:'Per shift/SKU, auto variance calculation'},
+      {icon:'📈',title:'Variance Report',desc:'Raw material + packing, charts, CSV/PDF'},
+      {icon:'📉',title:'Cost Trends',desc:'BOM/Ingredient/SKU views, time filters'}
+    ]
+  },
+  {
     badge:'For Senior Management',
     title:"A Bird's-Eye View of Your Entire Factory",
-    text:'The <strong>Command Center Dashboard</strong> gives you 9 live metric cards — Live Users, Active Tests, Empty Silos, Stopped Machines, Waste Levels, Pallet Transfers, QC Checks. Click any card to drill down. <strong>Know the health of your factory in under 5 seconds.</strong>',
+    text:'The <strong>Command Center Dashboard</strong> gives you 9 live metric cards — Live Users, Active Tests, Empty Silos, Stopped Machines, Waste Levels, Pallet Transfers, QC Checks, Procurement, Production. Click any card to drill down. <strong>Know the health of your factory in under 5 seconds.</strong>',
     accent:1,
     highlight:'And you can see it from Lagos, London, Dubai, or anywhere else on earth. Your factory travels with you.',
     tags:['Executive Dashboard','Real-Time','Anywhere']
   },
   {
-    badge:'People & Security',
-    title:'Right People. Right Access. Full Control.',
-    text:'<strong>User Management</strong> — Create accounts, assign roles, manage passwords. <strong>3-Tier Security</strong> (System Role + Department Roles + Action Roles). <strong>Live Presence Tracking</strong> — See who is logged in, what page they are on. <strong>Emergency Kiosk Mode</strong> if auth ever goes down.',
-    accent:4,
-    tags:['RBAC','Administration','Live Visibility']
-  },
-  {
-    badge:'Employee Onboarding & Leave Management',
+    badge:'People & HR',
     title:'Your Paper Leave Form, Digitized — End to End',
     text:'<strong>Employee Roster</strong> — HR registers every employee once (SAP, name, dept, shift, contacts). <strong>My Leave</strong> — Staff self-service: live balance, request form, history, notice validation. <strong>Leave Approvals</strong> — Three-stage chain (Supervisor → HOD → Head of HR) with deputy fallback, self-sign refusal. <strong>Printable Form</strong> — Fits exactly one A4 page, all signatures, dates, recall/cancel/reject reasons. <strong>Recall from Leave</strong> — HR cuts short started leave; consumed days stay counted, remainder returns to balance. <strong>Email Notifications</strong> — 7 events (submitted, signed, approved, rejected, lodged, cancelled, recalled) via Cloudflare Worker + Gmail SMTP. No leave purpose in emails. <strong>HR Lodge Leave</strong> — One click to file for staff without login.',
     accent:3,
@@ -205,6 +240,32 @@ const slides = [
       {icon:'↩',title:'Recall',desc:'Cut short started leave; days returned'},
       {icon:'📧',title:'Emails',desc:'7 events, no purpose, deterministic dedupe'}
     ]
+  },
+  {
+    badge:'System Configuration',
+    title:'15 Tabs. Zero Code Changes.',
+    text:'Machines, Lines, Gram Specs, Roles, Global Settings, QC Settings, Carton Waste, Laminate Waste, Pallet Transfer, Approval Chains, Item Master, Warehouse Master, Vendor Master, Packaging Costs, Import/Export. Every setting configurable at runtime. Export/Import JSON backup. Reset to 30-machine factory defaults.',
+    accent:5,
+    tags:['Self-Service','Zero-Downtime','Runtime Config'],
+    cards:[
+      {icon:'🤖',title:'Machines/Lines',desc:'30 machines, 6 lines, gram, fill heads'},
+      {icon:'⚖️',title:'Gram Specs',desc:'7 SKUs, density ranges, pieces/carton'},
+      {icon:'👥',title:'Roles',desc:'16 dept roles, 10 action roles'},
+      {icon:'🔗',title:'Approval Chains',desc:'6 flow types, toggle, add/remove/reorder'},
+      {icon:'📦',title:'Item Master',desc:'5 categories, lot tracking, std cost'},
+      {icon:'🏪',title:'Warehouse Master',desc:'5 WH, auto bin grid (~1,500 bins)'},
+      {icon:'🏭',title:'Vendor Master',desc:'Contacts, payment terms, tax ID'},
+      {icon:'💰',title:'Packaging Costs',desc:'Carton cost, pieces/carton, selling price'}
+    ]
+  },
+  {
+    badge:'Architecture Deep Dive',
+    title:'Modern Stack. Zero Maintenance.',
+    sub:'React 19 • Vite • Firebase • Tailwind • Chart.js • Three.js',
+    text:'<strong>Triple-Redundant Hosting:</strong> Firebase Hosting (primary) + GitHub Pages (Actions) + Cloudflare Workers Pages (tertiary — bypasses Nigerian carrier blocks). <strong>Offline-First:</strong> 16+ independent queues, registry-driven auto-sync, IndexedDB persistence. <strong>Real-Time:</strong> Firestore onSnapshot subscriptions everywhere. <strong>Testing:</strong> 307 unit tests (Vitest), static Firestore rules guard. <strong>CI/CD:</strong> Push to main → auto-deploy to all 3 platforms.',
+    accent:0,
+    tags:['React 19','Firebase','Triple Deploy','307 Tests'],
+    stats:[['307','Tests'],['3','Platforms'],['16+','Offline Queues'],['15','Config Tabs'],['22','Modules']]
   },
   {
     badge:'Why Hire the Architect',
@@ -388,9 +449,8 @@ grid.material.transparent = true;
 grid.material.opacity = 0.15;
 scene.add(grid);
 
-// ── FACTORY BUILDINGS ──
+// Factory Buildings
 const buildings = [];
-
 function createBuilding(x,z,w,d,h,color,emissiveIntensity=0.08){
   const geo = new THREE.BoxGeometry(w,h,d);
   const mat = new THREE.MeshStandardMaterial({
@@ -401,7 +461,6 @@ function createBuilding(x,z,w,d,h,color,emissiveIntensity=0.08){
   const mesh = new THREE.Mesh(geo,mat);
   mesh.position.set(x,h/2-2,z);
   scene.add(mesh);
-  // Edge glow
   const edges = new THREE.EdgesGeometry(geo);
   const edgeMat = new THREE.LineBasicMaterial({color,transparent:true,opacity:0.12});
   const line = new THREE.LineSegments(edges,edgeMat);
@@ -411,7 +470,6 @@ function createBuilding(x,z,w,d,h,color,emissiveIntensity=0.08){
   return mesh;
 }
 
-// Factory layout - rows of buildings
 const layout = [
   [-16,-10,5,5,6,COLORS.cyan],
   [-6,-10,5,5,5,COLORS.cyan],
@@ -446,7 +504,6 @@ function createConveyor(x,z,length){
   const belt = new THREE.Mesh(beltGeo,beltMat);
   belt.position.set(x,-1.6,z);
   scene.add(belt);
-  // Segments
   for(let i=-length/2+0.5; i<length/2; i+=0.8){
     const seg = new THREE.Mesh(
       new THREE.BoxGeometry(0.05,0.08,0.6),
