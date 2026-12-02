@@ -403,7 +403,7 @@ footer { border-top: 1.5px solid var(--border); margin-top: 56px; padding-top: 3
         tests that found them now stand guard.
       </p>
       <div class="meta">
-        <span class="chip">205 automated unit tests</span>
+        <span class="chip">287 automated unit tests</span>
         <span class="chip">20 live-database tests</span>
         <span class="chip">10 browser steps on the deployed app</span>
         <span class="chip">3 findings, all fixed</span>
@@ -414,7 +414,7 @@ footer { border-top: 1.5px solid var(--border); margin-top: 56px; padding-top: 3
     <!-- 01 -->
     <section id="why">
       <h2><span class="num">01</span> Why evidence, not a tick</h2>
-      <p class="lede">The pipeline was already green when this pass began — 202 tests, clean build. The purpose of testing was not to turn the pipeline green. It was to find what the pipeline could not see.</p>
+      <p class="lede">The pipeline was already green when this pass began — 287 tests, clean build. The purpose of testing was not to turn the pipeline green. It was to find what the pipeline could not see.</p>
 
       <p>A unit test proves a function behaves in the world the test constructs. It cannot prove the world matches. The only way to know whether the three-signature chain actually holds in production — where the database, the rules, the network and five real accounts all meet — is to walk it there, as real users, and to try to break it on purpose.</p>
 
@@ -541,7 +541,7 @@ footer { border-top: 1.5px solid var(--border); margin-top: 56px; padding-top: 3
             <tr><td>Permission matrix</td><td>16</td><td><code>npm test</code></td><td>No</td></tr>
             <tr><td>Security rules (static)</td><td>13</td><td><code>npm test</code></td><td>No</td></tr>
             <tr><td>Offline registry</td><td>9</td><td><code>npm test</code></td><td>No</td></tr>
-            <tr><td>Everything else (factory modules, employees, queue store)</td><td>64</td><td><code>npm test</code></td><td>No</td></tr>
+            <tr><td>Everything else (factory modules, employees, queue store, procurement, warehouse, production)</td><td>146</td><td><code>npm test</code></td><td>No</td></tr>
             <tr><td>Live smoke + full chain + cleanup list</td><td>20</td><td><code>npm run test:live</code></td><td><strong>Yes</strong> — creates tagged requests, signs real approvals</td></tr>
             <tr><td>Browser click-through on the deployed app</td><td>10</td><td><code>node scripts/live/browser/browser-check.mjs</code></td><td><strong>Yes</strong> — signs in as the test accounts</td></tr>
           </tbody>
