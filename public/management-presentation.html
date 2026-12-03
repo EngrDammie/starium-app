@@ -1,1204 +1,1060 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Starium Rafa ERP — Enterprise Factory Platform</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: #0a0a0f;
-      color: #e0e0e0;
-      overflow-x: hidden;
-    }
-    #three-canvas {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Starium Rafa Enterprise ERP — Complete Platform Overview | Dammie Optimus Solutions</title>
+<meta name="description" content="The complete platform overview for Starium Rafa ERP — 22 modules, offline-first, real-time, triple-redundant hosting. QC, Production, Procurement, Warehouse, HR, Analytics — all built by one architect in 9 weeks." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   DAMMIE OPTIMUS SOLUTIONS — DOCUMENT DESIGN SYSTEM
+   Self-contained. Mirrors public/assets/docs.css in the
+   portfolio repo, inlined so this file stands alone.
+   ============================================================ */
 
-    .section { position: relative; z-index: 1; padding: 100px 24px; }
-    .section-inner { max-width: 1200px; margin: 0 auto; }
+:root {
+  --emerald: #10b981;
+  --cyan: #06b6d4;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+  --grad: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
 
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-      padding: 24px;
-    }
-    .hero-badge {
-      display: inline-block;
-      padding: 8px 20px;
-      border-radius: 100px;
-      background: rgba(0, 230, 118, 0.1);
-      border: 1px solid rgba(0, 230, 118, 0.3);
-      color: #00E676;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 28px;
-      backdrop-filter: blur(8px);
-    }
-    .hero h1 {
-      font-size: clamp(2.8rem, 8vw, 6rem);
-      font-weight: 900;
-      line-height: 1;
-      margin-bottom: 20px;
-      letter-spacing: -2px;
-      transform-style: preserve-3d;
-      perspective: 1200px;
-    }
-    .hero h1 .glow-text {
-      display: block;
-      background: linear-gradient(135deg, #00E676 0%, #00BCD4 50%, #7C4DFF 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      transition: filter 0.3s ease;
-      filter: brightness(1);
-    }
-    .hero h1 .glow-text:hover {
-      filter: brightness(1.3) drop-shadow(0 0 40px rgba(0,230,118,0.3));
-    }
-    .hero h1 .title-line {
-      display: block;
-      font-size: 0.45em;
-      font-weight: 300;
-      letter-spacing: 8px;
-      text-transform: uppercase;
-      color: #888;
-      margin-top: 8px;
-      -webkit-text-fill-color: #888;
-    }
-    .hero-tilt {
-      transform-style: preserve-3d;
-      transition: transform 0.15s ease-out;
-    }
-    .hero p {
-      font-size: clamp(1rem, 2vw, 1.3rem);
-      color: #888;
-      max-width: 750px;
-      margin-bottom: 40px;
-      line-height: 1.7;
-    }
-    .hero-cta {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .btn {
-      padding: 14px 36px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 15px;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      cursor: default;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #00E676, #00BCD4);
-      color: #000;
-      box-shadow: 0 0 40px rgba(0,230,118,0.3);
-    }
-    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 60px rgba(0,230,118,0.5); }
-    .btn-outline {
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #fff;
-      background: rgba(255,255,255,0.05);
-      backdrop-filter: blur(8px);
-    }
-    .btn-outline:hover { border-color: #00E676; background: rgba(0,230,118,0.1); transform: translateY(-3px); }
+  --bg: #020617;
+  --bg-2: #0f172a;
+  --bg-3: #1e293b;
+  --border: #1e293b;
+  --border-soft: #334155;
+  --text: #f1f5f9;
+  --text-2: #cbd5e1;
+  --text-3: #94a3b8;
+  --code-bg: #020617;
+  --shadow: 0 18px 40px -12px rgba(0, 0, 0, .6);
+  --radius: 16px;
 
-    .scroll-indicator {
-      position: absolute;
-      bottom: 40px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: #555;
-      font-size: 12px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      animation: float 2s ease-in-out infinite;
-    }
-    .scroll-indicator .arrow {
-      width: 24px; height: 24px;
-      border-right: 2px solid #555;
-      border-bottom: 2px solid #555;
-      transform: rotate(45deg);
-      animation: bounce 2s ease-in-out infinite;
-    }
-    @keyframes float { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-8px); } }
-    @keyframes bounce { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+  --emerald-ink: #34d399;
+  --cyan-ink: #22d3ee;
+  --amber-ink: #fbbf24;
+  --rose-ink: #fb7185;
+  --syn-key: #c084fc;
+  --syn-str: #86efac;
+  --syn-num: #fbbf24;
+}
+html[data-theme="light"] {
+  --bg: #eaeff5;
+  --bg-2: #ffffff;
+  --bg-3: #f1f5f9;
+  --border: #cbd5e1;
+  --border-soft: #94a3b8;
+  --text: #020617;
+  --text-2: #1e293b;
+  --text-3: #334155;
+  --code-bg: #f1f5f9;
+  --shadow: 0 12px 28px -10px rgba(15, 23, 42, .22);
 
-    .section-label {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: #00E676;
-      margin-bottom: 12px;
-    }
-    .section-title {
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 900;
-      margin-bottom: 16px;
-      line-height: 1.2;
-    }
-    .section-desc {
-      color: #777;
-      font-size: 1.05rem;
-      line-height: 1.7;
-      max-width: 700px;
-      margin-bottom: 60px;
-    }
+  --emerald-ink: #047857;
+  --cyan-ink: #0e7490;
+  --amber-ink: #b45309;
+  --rose-ink: #be123c;
+  --syn-key: #7e22ce;
+  --syn-str: #15803d;
+  --syn-num: #b45309;
+}
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 20px;
-      margin-bottom: 80px;
-    }
-    .stat-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 16px;
-      padding: 28px 20px;
-      text-align: center;
-      backdrop-filter: blur(8px);
-      transition: all 0.4s ease;
-    }
-    .stat-card:hover { border-color: rgba(0,230,118,0.3); transform: translateY(-4px); }
-    .stat-number {
-      font-size: 2.4rem;
-      font-weight: 900;
-      background: linear-gradient(135deg, #00E676, #00BCD4);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .stat-label { color: #888; font-size: 0.85rem; margin-top: 6px; font-weight: 500; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+body {
+  font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(760px 420px at 12% -8%, rgba(16, 185, 129, .14), transparent 62%),
+    radial-gradient(700px 400px at 92% 4%, rgba(6, 182, 212, .12), transparent 60%);
+}
+.wrap { position: relative; z-index: 1; }
 
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 20px;
-    }
-    .feature-card {
-      background: rgba(255,255,255,0.02);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 20px;
-      padding: 36px 28px;
-      transition: all 0.4s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    .feature-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      right: 0; height: 3px;
-      background: linear-gradient(90deg, transparent, var(--accent, #00E676), transparent);
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-    .feature-card:hover::before { opacity: 1; }
-    .feature-card:hover { border-color: rgba(255,255,255,0.12); transform: translateY(-4px); background: rgba(255,255,255,0.04); }
-    .feature-icon {
-      width: 48px; height: 48px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      margin-bottom: 18px;
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-    .feature-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
-    .feature-card p { color: #777; font-size: 0.9rem; line-height: 1.6; }
-    .feature-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-    .feature-tag {
-      padding: 4px 12px;
-      border-radius: 100px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-    .tag-core { background: rgba(0,188,212,0.12); color: #00BCD4; border: 1px solid rgba(0,188,212,0.2); }
-    .tag-qc { background: rgba(0,230,118,0.12); color: #00E676; border: 1px solid rgba(0,230,118,0.2); }
-    .tag-prod { background: rgba(255,152,0,0.12); color: #FF9800; border: 1px solid rgba(255,152,0,0.2); }
-    .tag-exec { background: rgba(124,77,255,0.12); color: #7C4DFF; border: 1px solid rgba(124,77,255,0.2); }
-    .tag-hr { background: rgba(233,30,99,0.12); color: #E91E63; border: 1px solid rgba(233,30,99,0.2); }
-    .tag-proc { background: rgba(255,193,7,0.12); color: #FFC107; border: 1px solid rgba(255,193,7,0.2); }
-    .tag-wh { background: rgba(33,150,243,0.12); color: #2196F3; border: 1px solid rgba(33,150,243,0.2); }
+a { color: var(--cyan-ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mono { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
-    .arch-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-top: 40px;
-    }
-    .arch-item {
-      background: rgba(255,255,255,0.02);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 14px;
-      padding: 24px 20px;
-      text-align: center;
-    }
-    .arch-item .icon { font-size: 2rem; margin-bottom: 12px; }
-    .arch-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
-    .arch-item p { color: #666; font-size: 0.8rem; line-height: 1.5; }
+#progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--grad); z-index: 60; transition: width .1s linear;
+}
 
-    .diff-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 12px;
-    }
-    .diff-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 18px 20px;
-      background: rgba(255,255,255,0.02);
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.04);
-    }
-    .diff-item .check {
-      width: 24px; height: 24px;
-      border-radius: 50%;
-      background: rgba(0,230,118,0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #00E676;
-      font-weight: 700;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .diff-item strong { display: block; font-size: 0.9rem; margin-bottom: 4px; }
-    .diff-item span { color: #777; font-size: 0.82rem; line-height: 1.5; }
+header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1.5px solid var(--border);
+}
+.hdr { max-width: 1240px; margin: 0 auto; padding: 14px 22px; display: flex; align-items: center; gap: 14px; }
+.brandbox {
+  display: flex; align-items: center; justify-content: center;
+  padding: 7px; border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-2) 92%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--emerald) 35%, transparent);
+  box-shadow: 0 6px 18px -8px rgba(16, 185, 129, .4);
+  flex-shrink: 0;
+}
+.brandbox svg { width: 40px; height: 30px; display: block; }
+.brandtext { line-height: 1.25; min-width: 0; }
+.brandname { font-weight: 800; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; }
+.brandsub { font-size: 11.5px; color: var(--text-3); white-space: nowrap; }
+.hdr-spacer { flex: 1; }
 
-    .cta-section {
-      text-align: center;
-      padding: 120px 24px;
-      position: relative;
-      z-index: 1;
-    }
-    .cta-section h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; margin-bottom: 20px; }
-    .cta-section p { color: #888; max-width: 600px; margin: 0 auto 40px; font-size: 1.05rem; line-height: 1.7; }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  border: 1.5px solid var(--border-soft); background: var(--bg-2); color: var(--text-2);
+  padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  font-family: inherit; transition: all .15s ease; white-space: nowrap;
+}
+.btn:hover { border-color: var(--emerald); color: var(--text); text-decoration: none; }
+.btn.ghost { background: transparent; }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-    .reveal-delay-4 { transition-delay: 0.4s; }
+@media (max-width: 780px) {
+  .hdr { flex-wrap: wrap; row-gap: 10px; padding: 12px 16px; }
+  .hdr-spacer { display: none; }
+  .brandtext { flex: 1 1 auto; }
+  .btn { font-size: 12.5px; padding: 7px 11px; }
+}
 
-    @media (max-width: 1024px) {
-      .features-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-      .diff-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-    }
-    @media (max-width: 768px) {
-      .section { padding: 50px 16px; }
-      .features-grid { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .stat-card { padding: 20px 14px; }
-      .stat-number { font-size: 1.8rem; }
-      .feature-card { padding: 24px 18px; }
-      .arch-container { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-      .diff-grid { grid-template-columns: 1fr; }
-      .section-title { font-size: 1.6rem; }
-      .hero h1 { letter-spacing: -1px; }
-      .hero-badge { font-size: 11px; padding: 6px 14px; }
-      .scroll-indicator { display: none; }
-      .cta-section { padding: 60px 16px; }
-    }
-    @media (max-width: 480px) {
-      .section { padding: 36px 12px; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-      .stat-card { padding: 14px 10px; }
-      .stat-number { font-size: 1.4rem; }
-      .stat-label { font-size: 0.7rem; }
-      .feature-card { padding: 18px 14px; }
-      .feature-card h3 { font-size: 1rem; }
-      .feature-card p { font-size: 0.82rem; }
-      .btn { padding: 12px 24px; font-size: 13px; }
-      .section-title { font-size: 1.4rem; }
-      .section-desc { font-size: 0.9rem; margin-bottom: 32px; }
-      .arch-item { padding: 16px 14px; }
-      .arch-item h4 { font-size: 0.85rem; }
-      .hero { min-height: 90vh; padding: 16px; }
-      .hero h1 { font-size: 2rem; }
-      .hero p { font-size: 0.9rem; }
-      .hero-cta { flex-direction: column; align-items: center; }
-      .diff-item { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 16px; }
-      .cta-section { padding: 40px 12px; }
-      .cta-section h2 { font-size: 1.4rem; }
-      .cta-section p { font-size: 0.85rem; }
-      h3[style*="margin-bottom"] { font-size: 0.85rem !important; }
-    }
-    @media (max-width: 360px) {
-      .stats-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
-      .stat-number { font-size: 1.2rem; }
-      .hero h1 { font-size: 1.6rem; }
-    }
-    @media (min-width: 1600px) {
-      .section-inner { max-width: 1400px; }
-      .features-grid { grid-template-columns: repeat(3, 1fr); }
-    }
+.layout { max-width: 1240px; margin: 0 auto; padding: 34px 22px 90px; display: grid; grid-template-columns: 252px 1fr; gap: 44px; align-items: start; }
+.layout > * { min-width: 0; }
+@media (max-width: 940px) { .layout { grid-template-columns: 1fr; gap: 26px; } .toc { display: none; } }
 
-    /* ── YouTube Embed Cards ── */
-    .video-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      margin: 32px auto 0;
-      width: 100%;
-      max-width: 960px;
-    }
-    .video-card {
-      border-radius: 18px;
-      overflow: hidden;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
-      backdrop-filter: blur(8px);
-      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s ease;
-    }
-    .video-card:hover {
-      transform: scale(1.015);
-      box-shadow: 0 20px 60px rgba(0,230,118,0.12), 0 0 40px rgba(0,188,212,0.08);
-      border-color: rgba(0,230,118,0.2);
-    }
-    .video-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: #0a0a0a;
-    }
-    .video-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-    .video-info {
-      padding: 16px 20px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .video-info h4 {
-      font-size: clamp(0.95rem,1.3vw,1.15rem);
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 4px;
-      letter-spacing: -0.2px;
-      text-align: center;
-    }
-    .video-info p {
-      text-align: center;
-      font-size: clamp(0.78rem,1vw,0.88rem);
-      color: rgba(255,255,255,0.55);
-      line-height: 1.5;
-      margin: 0;
-      max-width: 720px;
-    }
-    .video-badge {
-      display: inline-block;
-      padding: 3px 12px;
-      border-radius: 100px;
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      background: rgba(0,230,118,0.10);
-      color: #00E676;
-      border: 1px solid rgba(0,230,118,0.15);
-      margin-bottom: 8px;
-    }
-    @media (max-width: 640px) {
-      .video-stack { gap: 16px; margin-top: 20px; }
-      .video-info { padding: 12px 14px 14px; }
-      .video-info h4 { font-size: 0.9rem; }
-      .video-info p { font-size: 0.78rem; }
-    }
-  </style>
+.toc {
+  position: sticky; top: 92px;
+  max-height: calc(100vh - 116px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-soft) transparent;
+}
+.toc::-webkit-scrollbar { width: 7px; }
+.toc::-webkit-scrollbar-thumb { background: var(--border-soft); border-radius: 99px; }
+.toc::-webkit-scrollbar-thumb:hover { background: var(--emerald); }
+@supports (max-height: 100dvh) { .toc { max-height: calc(100dvh - 116px); } }
+.toc-title {
+  font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3);
+  margin-bottom: 12px; padding-bottom: 8px;
+  position: sticky; top: 0; z-index: 1;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+}
+.toc a {
+  display: block; padding: 7px 12px; margin-bottom: 2px; border-radius: 9px;
+  font-size: 13.5px; color: var(--text-3); border-left: 2.5px solid transparent; transition: all .15s ease;
+}
+.toc a:hover { background: var(--bg-2); color: var(--text); text-decoration: none; }
+.toc a.active { color: var(--emerald-ink); border-left-color: var(--emerald); background: color-mix(in srgb, var(--emerald) 8%, transparent); font-weight: 600; }
+.toc .back { border-left-color: var(--cyan); color: var(--cyan-ink); font-weight: 600; margin-bottom: 14px; }
+
+.hero {
+  border: 1.5px solid var(--border); border-radius: 22px; padding: 38px 34px;
+  background: linear-gradient(160deg, var(--bg-2), var(--bg));
+  box-shadow: var(--shadow); margin-bottom: 38px; position: relative; overflow: hidden;
+}
+.hero::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad); }
+.pill {
+  display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600;
+  padding: 6px 13px; border-radius: 999px; margin-bottom: 18px;
+  background: color-mix(in srgb, var(--emerald) 12%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--emerald) 32%, transparent); color: var(--emerald-ink);
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 9px var(--emerald); }
+h1 { font-size: clamp(28px, 4.6vw, 42px); font-weight: 800; letter-spacing: -.028em; line-height: 1.14; margin-bottom: 15px; }
+.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { color: var(--text-2); font-size: 16.5px; max-width: 66ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.chip {
+  font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px;
+  background: var(--bg-3); border: 1.5px solid var(--border); color: var(--text-3);
+}
+
+section { margin-bottom: 46px; scroll-margin-top: 92px; }
+h2 { font-size: clamp(21px, 3vw, 26px); font-weight: 800; letter-spacing: -.02em; margin-bottom: 8px; display: flex; align-items: baseline; gap: 13px; }
+h2 .num {
+  font-size: 13px; font-weight: 700; color: var(--emerald-ink);
+  background: color-mix(in srgb, var(--emerald) 13%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--emerald) 30%, transparent);
+  padding: 3px 10px; border-radius: 8px; flex-shrink: 0; align-self: center;
+}
+.lede { color: var(--text-2); font-size: 15.5px; margin-bottom: 22px; max-width: 70ch; }
+h3 { font-size: 17px; font-weight: 700; margin: 26px 0 11px; letter-spacing: -.01em; }
+h4 { font-size: 14.5px; font-weight: 700; margin: 18px 0 8px; color: var(--text); }
+p { margin-bottom: 13px; color: var(--text-2); }
+ul, ol { margin: 0 0 15px 22px; color: var(--text-2); }
+li { margin-bottom: 8px; }
+strong { color: var(--text); font-weight: 650; }
+
+.card { border: 1.5px solid var(--border); border-radius: var(--radius); background: var(--bg-2); padding: 24px; margin: 20px 0; box-shadow: var(--shadow); }
+.grid2 > *, .grid3 > * { min-width: 0; }
+.card > :last-child { margin-bottom: 0; }
+.card-t { font-size: 15px; font-weight: 700; margin-bottom: 11px; display: flex; align-items: center; gap: 9px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 20px 0; }
+@media (max-width: 860px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+.callout { border-radius: 13px; padding: 17px 19px; margin: 19px 0; border: 1.5px solid; font-size: 14.5px; display: flex; gap: 13px; align-items: flex-start; }
+.callout .ic { flex-shrink: 0; font-size: 17px; line-height: 1.45; }
+.callout .bd { min-width: 0; }
+.callout .ct { font-weight: 700; margin-bottom: 5px; font-size: 13.5px; letter-spacing: .01em; }
+.callout p { margin: 0; font-size: 14.5px; }
+.callout p + p { margin-top: 8px; }
+.callout ul { margin: 8px 0 0 20px; }
+.callout li { font-size: 14px; }
+.co-info { background: rgba(6, 182, 212, .08); border-color: rgba(6, 182, 212, .32); }
+.co-info .ct { color: var(--cyan-ink); }
+.co-good { background: rgba(16, 185, 129, .08); border-color: rgba(16, 185, 129, .32); }
+.co-good .ct { color: var(--emerald-ink); }
+.co-warn { background: rgba(245, 158, 11, .08); border-color: rgba(245, 158, 11, .34); }
+.co-warn .ct { color: var(--amber-ink); }
+.co-stop { background: rgba(244, 63, 94, .08); border-color: rgba(244, 63, 94, .32); }
+.co-stop .ct { color: var(--rose-ink); }
+
+.tw { overflow-x: auto; margin: 20px 0; border: 1.5px solid var(--border); border-radius: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 540px; }
+th { text-align: left; padding: 13px 16px; background: var(--bg-3); font-weight: 700; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--text-3); border-bottom: 1.5px solid var(--border); }
+td { padding: 13px 16px; border-bottom: 1px solid var(--border); color: var(--text-2); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: color-mix(in srgb, var(--emerald) 4%, transparent); }
+td code, p code, li code, .codechip {
+  font-family: 'Geist Mono', monospace; font-size: .89em;
+  background: var(--bg-3); border: 1px solid var(--border);
+  padding: 1.5px 6px; border-radius: 6px; color: var(--cyan-ink);
+}
+
+.codewrap { position: relative; margin: 19px 0; }
+pre {
+  background: var(--code-bg); border: 1.5px solid var(--border); border-radius: 13px;
+  padding: 17px 19px; overflow-x: auto; font-family: 'Geist Mono', monospace;
+  font-size: 13px; line-height: 1.68; color: var(--text-2);
+}
+pre .c { color: var(--text-3); font-style: italic; }
+pre .k { color: var(--syn-key); }
+pre .s { color: var(--syn-str); }
+pre .n { color: var(--syn-num); }
+.copy {
+  position: absolute; top: 9px; right: 9px; z-index: 2;
+  font-size: 11.5px; font-weight: 600; padding: 5px 11px; border-radius: 8px;
+  background: var(--bg-2); border: 1.5px solid var(--border-soft); color: var(--text-3);
+  cursor: pointer; font-family: inherit; transition: all .15s ease;
+}
+.copy:hover { border-color: var(--emerald); color: var(--emerald-ink); }
+.copy.done { border-color: var(--emerald); color: var(--emerald-ink); }
+.fname { font-size: 11.5px; color: var(--text-3); font-weight: 600; margin-bottom: -8px; padding-left: 3px; font-family: 'Geist Mono', monospace; }
+
+.step { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; }
+.badge {
+  flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800; color: #020617;
+  background: var(--grad); box-shadow: 0 6px 16px -6px rgba(16, 185, 129, .55);
+}
+.step-b { min-width: 0; flex: 1; padding-top: 2px; }
+.step-b h4 { margin-top: 0; font-size: 15.5px; }
+.step-b > :last-child { margin-bottom: 0; }
+.do { display: flex; gap: 11px; align-items: flex-start; margin: 11px 0; font-size: 14px; }
+.do .mk { flex-shrink: 0; width: 19px; height: 19px; border-radius: 5px; background: color-mix(in srgb, var(--emerald) 18%, transparent); border: 1.5px solid color-mix(in srgb, var(--emerald) 40%, transparent); color: var(--emerald-ink); font-size: 11px; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-top: 2px; }
+
+.flow { display: flex; flex-direction: column; gap: 9px; margin: 20px 0; }
+.fnode { display: flex; align-items: center; gap: 13px; padding: 13px 17px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--bg-2); font-size: 14px; }
+.fnode .fi { font-size: 17px; flex-shrink: 0; }
+.fnode .ft { font-weight: 600; color: var(--text); }
+.fnode .fs { color: var(--text-3); font-size: 12.5px; }
+.fnode.hi { border-color: color-mix(in srgb, var(--emerald) 45%, transparent); background: color-mix(in srgb, var(--emerald) 8%, var(--bg-2)); }
+.farrow { text-align: center; color: var(--emerald); font-size: 17px; line-height: 1; margin: -3px 0; }
+
+.gloss { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin: 20px 0; }
+@media (max-width: 720px) { .gloss { grid-template-columns: 1fr; } }
+.gitem { border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 17px; background: var(--bg-2); }
+.gterm { font-weight: 700; color: var(--emerald-ink); font-size: 14px; margin-bottom: 5px; font-family: 'Geist Mono', monospace; }
+.gdef { font-size: 13.5px; color: var(--text-2); line-height: 1.62; }
+
+.check { list-style: none; margin-left: 0; }
+.check li { padding-left: 29px; position: relative; }
+.check li::before { content: "☐"; position: absolute; left: 0; top: -1px; font-size: 17px; color: var(--emerald-ink); line-height: 1.45; }
+
+.links-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin: 20px 0; }
+@media (max-width: 720px) { .links-strip { grid-template-columns: 1fr; } }
+.linkbox { border: 1.5px solid var(--border); border-radius: 13px; padding: 16px 18px; background: var(--bg-2); text-decoration: none; display: block; transition: all .15s ease; }
+.linkbox:hover { border-color: var(--emerald); text-decoration: none; transform: translateY(-2px); }
+.linkbox .lb-t { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.linkbox .lb-d { font-size: 12.5px; color: var(--text-3); }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  padding: 11px 18px; border-radius: 11px; font-size: 13.5px; font-weight: 700;
+  background: var(--grad); color: #020617; border: none; font-family: inherit;
+  box-shadow: 0 8px 20px -8px rgba(16, 185, 129, .6); transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn-primary:hover { transform: translateY(-1px); text-decoration: none; box-shadow: 0 12px 26px -8px rgba(16, 185, 129, .7); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  padding: 11px 17px; border-radius: 11px; font-size: 13.5px; font-weight: 600;
+  background: transparent; border: 1.5px solid var(--border-soft); color: var(--text-2); transition: all .15s ease;
+}
+.btn-secondary:hover { border-color: var(--emerald); color: var(--text); text-decoration: none; }
+
+.module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+.module-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 22px; background: var(--bg-2); transition: all .18s ease; }
+.module-card:hover { border-color: var(--emerald); transform: translateY(-3px); box-shadow: 0 12px 30px -10px rgba(16, 185, 129, .25); }
+.module-card .mc-icon { font-size: 22px; margin-bottom: 10px; }
+.module-card .mc-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.module-card .mc-desc { font-size: 13.5px; color: var(--text-2); line-height: 1.55; }
+.module-card .mc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.module-tag { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--bg-3); border: 1px solid var(--border); color: var(--text-3); }
+
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 24px 0; }
+.stat-box { text-align: center; padding: 20px 16px; background: var(--bg-2); border: 1.5px solid var(--border); border-radius: 14px; }
+.stat-box .num { font-size: clamp(28px, 4vw, 36px); font-weight: 900; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1; }
+.stat-box .lbl { font-size: 12.5px; color: var(--text-3); margin-top: 6px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+
+.video-embed { border-radius: 16px; overflow: hidden; border: 1.5px solid var(--border); background: var(--bg-2); margin: 24px 0; }
+.video-embed iframe { width: 100%; aspect-ratio: 16/9; border: none; display: block; }
+
+footer { border-top: 1.5px solid var(--border); margin-top: 56px; padding-top: 30px; }
+.fgrid { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; justify-content: space-between; }
+.fnote { font-size: 12.5px; color: var(--text-3); line-height: 1.7; }
+.fnote strong { color: var(--text-2); }
+
+.toast {
+  position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(90px);
+  background: var(--bg-2); border: 1.5px solid var(--emerald); color: var(--text);
+  padding: 11px 21px; border-radius: 11px; font-size: 13.5px; font-weight: 600;
+  box-shadow: var(--shadow); z-index: 80; transition: transform .28s cubic-bezier(.2, .9, .3, 1.2);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+@media print {
+  header, .toc, #progress, .copy, .toast, .video-embed, .btn-primary, .btn-secondary { display: none !important; }
+  body { background: #fff; color: #000; }
+  .layout { grid-template-columns: 1fr; }
+  .card, .tw, pre, .callout, .module-card, .stat-box { break-inside: avoid; }
+  .hero { box-shadow: none; border-color: #000; }
+  .hero::after { background: #000 !important; }
+  .pill, .dot, .badge, .chip, .grad-text { color: #000 !important; background: transparent !important; border-color: #000 !important; box-shadow: none !important; }
+  a { color: inherit; text-decoration: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== YOUTUBE VIDEO CARDS ===== */
+.video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin: 24px 0; }
+.video-card { border-radius: 16px; overflow: hidden; background: var(--bg-2); border: 1.5px solid var(--border); transition: transform .3s ease, box-shadow .3s ease; }
+.video-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px -12px rgba(16, 185, 129, .2); border-color: var(--emerald); }
+.video-thumb { position: relative; width: 100%; aspect-ratio: 16/9; background: var(--bg-3); }
+.video-thumb iframe { width: 100%; height: 100%; border: none; display: block; }
+.video-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(2,6,23,.6); opacity: 0; transition: opacity .2s ease; }
+.video-card:hover .video-play { opacity: 1; }
+.video-play svg { width: 64px; height: 64px; filter: drop-shadow(0 4px 12px rgba(0,0,0,.4)); }
+.video-info { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.video-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(16,185,129,.15); color: var(--emerald-ink); border: 1px solid rgba(16,185,129,.3); width: fit-content; }
+.video-info h4 { font-size: 15px; font-weight: 700; color: var(--text); }
+.video-info p { font-size: 13px; color: var(--text-3); margin: 0; line-height: 1.55; }
+
+/* ===== ARCHITECTURE GRID ===== */
+.arch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 24px 0; }
+.arch-item { border: 1.5px solid var(--border); border-radius: 14px; padding: 24px; background: var(--bg-2); text-align: center; transition: all .2s ease; }
+.arch-item:hover { border-color: var(--emerald); transform: translateY(-2px); }
+.arch-item .icon { font-size: 28px; margin-bottom: 12px; display: block; }
+.arch-item h4 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.arch-item p { font-size: 13.5px; color: var(--text-2); line-height: 1.6; margin: 0; }
+
+/* ===== FEATURE GRID (for module cards) ===== */
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin: 24px 0; }
+.feature-card { border: 1.5px solid var(--border); border-radius: 16px; padding: 28px; background: var(--bg-2); position: relative; overflow: hidden; transition: all .25s ease; }
+.feature-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad); opacity: 0; transition: opacity .25s ease; }
+.feature-card:hover::before { opacity: 1; }
+.feature-card:hover { border-color: color-mix(in srgb, var(--emerald) 40%, transparent); transform: translateY(-4px); box-shadow: 0 20px 50px -15px rgba(16, 185, 129, .2); }
+.feature-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 16px; border: 1.5px solid var(--border); background: var(--bg-3); }
+.feature-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+.feature-card p { font-size: 14px; line-height: 1.65; color: var(--text-2); margin-bottom: 16px; }
+.feature-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.feature-tag { font-size: 10.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--bg-3); border: 1px solid var(--border); color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; }
+
+/* ===== COMPLETE MODULE LIST ===== */
+.module-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin: 20px 0; }
+.module-item { display: flex; gap: 14px; padding: 16px 18px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--bg-2); align-items: flex-start; transition: all .18s ease; }
+.module-item:hover { border-color: var(--emerald); background: color-mix(in srgb, var(--emerald) 3%, transparent); }
+.module-check { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: rgba(16, 185, 129, .15); display: flex; align-items: center; justify-content: center; color: var(--emerald-ink); font-weight: 800; font-size: 13px; margin-top: 2px; }
+.module-item .content { min-width: 0; }
+.module-item strong { display: block; font-size: 14.5px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.module-item span { font-size: 13px; color: var(--text-2); line-height: 1.55; }
+
+/* ===== WHY HIRE GRID ===== */
+.reason-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 24px 0; }
+.reason-item { display: flex; gap: 14px; padding: 18px 20px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--bg-2); align-items: flex-start; }
+.reason-item .check { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: rgba(16, 185, 129, .15); display: flex; align-items: center; justify-content: center; color: var(--emerald-ink); font-weight: 800; font-size: 12px; margin-top: 2px; }
+.reason-item .content { min-width: 0; }
+.reason-item strong { display: block; font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.reason-item span { font-size: 13px; color: var(--text-2); line-height: 1.55; }
+
+/* ===== CONTACT CTA ===== */
+.contact-cta { text-align: center; padding: 40px 24px; margin-top: 20px; background: linear-gradient(160deg, var(--bg-2), var(--bg)); border: 1.5px solid var(--border); border-radius: 20px; }
+.contact-cta h2 { font-size: clamp(22px, 3.5vw, 30px); font-weight: 800; margin-bottom: 12px; justify-content: center; }
+.contact-cta p { color: var(--text-2); max-width: 600px; margin: 0 auto 28px; }
+.contact-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+
+/* ===== HIGHLIGHT BOX ===== */
+.highlight-box { margin: 24px 0; padding: 22px 26px; border-radius: 14px; background: linear-gradient(135deg, rgba(16,185,129,.06) 0%, rgba(6,182,212,.06) 100%); border: 1.5px solid rgba(16,185,129,.18); display: flex; flex-direction: column; gap: 10px; }
+.highlight-box .hb-title { font-size: 18px; font-weight: 800; color: var(--emerald-ink); letter-spacing: -.01em; }
+.highlight-box .hb-text { font-size: 15px; color: var(--text-2); line-height: 1.7; }
+</style>
 </head>
 <body>
 
-  <div id="three-canvas"></div>
+<div id="progress"></div>
 
-  <!-- Hero -->
-  <header class="hero" id="hero">
-    <div class="hero-badge reveal">Production-Ready · Never Loses Data · Real-Time</div>
-    <div class="reveal reveal-delay-1" style="margin-bottom:20px;">
-      <img src="rafa-logo.svg" alt="Rafa Logo" style="height:60px;opacity:0.9;filter:brightness(1.2);" />
+<header>
+  <div class="hdr">
+    <div class="brandbox">
+      <svg viewBox="0 0 160 120" fill="none" aria-label="Dammie Optimus Monogram">
+        <g stroke="url(#dosGrad)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 30 25 L 30 95" />
+          <path d="M 30 25 L 60 25 A 35 35 0 0 1 60 95 L 30 95" />
+          <circle cx="100" cy="60" r="35" />
+        </g>
+        <circle cx="100" cy="60" r="10" fill="url(#dosGrad)" />
+      </svg>
     </div>
-    <div class="hero-tilt reveal reveal-delay-1">
-      <h1>
-        <span class="glow-text">Starium Rafa</span>
-        <span class="glow-text">Enterprise ERP</span>
-        <span class="title-line">Your Factory Operating System</span>
-      </h1>
+    <div class="brandtext">
+      <div class="brandname">Dammie Optimus Solutions</div>
+      <div class="brandsub">Starium Rafa ERP · Platform Overview</div>
     </div>
-    <p class="reveal reveal-delay-2">
-      Real-time production data, live dashboards, instant reports — from anywhere in the world.<br/>
-      Your factory never stops, and now neither does your visibility into it.
-    </p>
-    <div class="reveal reveal-delay-2" style="color:#00BCD4;font-weight:600;letter-spacing:0.5px;margin-bottom:16px;font-size:clamp(0.85rem,1.4vw,1rem);">
-      🌍 Your location no longer matters. You are always connected to your floor.
-    </div>
-    <div class="reveal reveal-delay-2" style="color:#aaa;font-weight:400;margin-bottom:30px;font-size:clamp(0.8rem,1.2vw,0.95rem);">
-      🔹 Getting the data you need to make important decisions has never been easier.
-    </div>
-    <div class="hero-cta reveal reveal-delay-3">
-      <a href="#features" class="btn btn-primary">See What It Does ↓</a>
-      <a href="#why" class="btn btn-outline">Why It Matters</a>
-    </div>
+    <div class="hdr-spacer"></div>
+    <a class="btn ghost" href="documents.html" target="_blank" rel="noopener">← Documents Hub</a>
+    <button class="btn" id="themeBtn" type="button" aria-label="Toggle colour theme">
+      <span id="themeIcon">◐</span> <span id="themeLabel">Light</span>
+    </button>
+    <button class="btn" id="printBtn" type="button">⎙ Save / Print</button>
+  </div>
+</header>
 
-    <!-- Demo Videos -->
-    <div class="video-stack reveal reveal-delay-3">
-      <div class="video-card">
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/EjhFWjsLDcA?autoplay=0&controls=1&rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="video-info">
-          <div class="video-badge">🔥 Watch First</div>
-          <h4>Command Centre &amp; QC in Action</h4>
-          <p>See the live dashboard, powder density testing (Level 9 &amp; BOT), and how the factory pulse is always at your fingertips.</p>
-        </div>
-      </div>
-      <div class="video-card">
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/Z32CKJGERfg?autoplay=0&controls=1&rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="video-info">
-          <div class="video-badge">📦 New Feature</div>
-          <h4>Pallet Transfer &amp; Smart Reports</h4>
-          <p>Watch how pallets move from production to warehouse with auto-calculated cartons, and explore boardroom-ready reports with one click.</p>
-        </div>
-      </div>
-    </div>
+<div class="wrap">
+<div class="layout">
 
-    <div class="scroll-indicator">
-      <span>Scroll</span>
-      <div class="arrow"></div>
-    </div>
-  </header>
+  <!-- ============ TABLE OF CONTENTS ============ -->
+  <nav class="toc">
+    <div class="toc-title">Contents</div>
+    <a class="back" href="documents.html">← Documents Hub</a>
+    <a href="#one">01 · The One-Minute Version</a>
+    <a href="#problem">02 · The Problem — Data Should Not Be Hard</a>
+    <a href="#core">03 · The Engine Under the Hood</a>
+    <a href="#qc">04 · Quality Control — Every Check, Every Shift</a>
+    <a href="#prod-waste">05 · Production & Waste — Track Every Gram</a>
+    <a href="#floor">06 · Factory Floor — Stop Problems Before They Stop Production</a>
+    <a href="#procurement">07 · Procurement & Warehouse — Vendor to Bin</a>
+    <a href="#production">08 · Production Planning & Variance — Plan, Execute, Compare, Profit</a>
+    <a href="#hr">09 · People & Administration</a>
+    <a href="#command">10 · For Senior Management — A Bird's-Eye View</a>
+    <a href="#arch">11 · Architecture — Why It's Built This Way</a>
+    <a href="#complete">12 · The Complete Package — 22 Modules</a>
+    <a href="#why-hire">13 · Why Hire the Architect</a>
+    <a href="#contact">14 · Ready to Start</a>
+  </nav>
 
-  <!-- Stats -->
-  <section class="section" id="stats">
-    <div class="section-inner">
-      <div class="stats-grid">
-        <div class="stat-card reveal"><div class="stat-number">22</div><div class="stat-label">Business Modules</div></div>
-        <div class="stat-card reveal reveal-delay-1"><div class="stat-number">15+</div><div class="stat-label">Factory Operations Covered</div></div>
-        <div class="stat-card reveal reveal-delay-2"><div class="stat-number">100%</div><div class="stat-label">Uptime — Even Offline</div></div>
-        <div class="stat-card reveal reveal-delay-3"><div class="stat-number">1</div><div class="stat-label">Architect to Maintain It All</div></div>
-        <div class="stat-card reveal reveal-delay-4"><div class="stat-number">Zero</div><div class="stat-label">Data Loss Guarantee</div></div>
-      </div>
+  <!-- ============ CONTENT ============ -->
+  <main>
 
-      <!-- Emphasis: Data Shouldn't Be Hard -->
-      <div class="reveal" style="text-align:center;max-width:900px;margin:0 auto 60px;padding:40px 32px;border:1px solid rgba(0,230,118,0.15);border-radius:20px;background:radial-gradient(ellipse at center, rgba(0,230,118,0.05) 0%, transparent 70%);">
-        <div style="font-size:2.5rem;margin-bottom:16px;">⚡</div>
-        <h3 style="font-size:clamp(1.3rem,2.5vw,2rem);font-weight:900;color:#fff;margin-bottom:16px;line-height:1.3;">
-          No More Manual Gymnastics.<br/>
-          No More Paper Chases. No More Siloed Apps.
-        </h3>
-        <p style="color:#aaa;font-size:clamp(0.9rem,1.2vw,1.1rem);line-height:1.8;max-width:750px;margin:0 auto;">
-          Right now, your team is probably jumping between notebooks, spreadsheets, WhatsApp messages,<br/>
-          and standalone apps just to track one production shift. That is mental labour that should not exist.<br/>
-          That is time, energy, and accuracy lost to a process that could be a single button tap.<br/><br/>
-          This system replaces all of that. One app. One source of truth. Zero gymnastics.<br/>
-          You are a factory manager, not a programmer. You should not need to wrestle with spreadsheets,<br/>
-          chase down paper trails, or wait for someone to pull a report. The data you need to make<br/>
-          confident decisions — about production, waste, staffing, quality, procurement — should appear on your screen<br/>
-          the moment you need it, without friction, without delay, without frustration.
-        </p>
-        <div style="margin-top:24px;padding:16px 24px;background:rgba(0,230,118,0.08);border-radius:12px;display:inline-block;">
-          <span style="color:#00E676;font-weight:700;font-size:1.05rem;">
-            That is exactly what this system delivers. And that is exactly what this architect guarantees.
-          </span>
+    <!-- 01 HERO -->
+    <section id="one">
+      <div class="hero">
+        <div class="pill"><span class="dot"></span> ✅ Production-Ready · 307 Tests Passing · 9 Weeks · Zero Data Loss</div>
+        <h1>Starium Rafa Enterprise ERP<span class="grad-text"> — Your Factory Operating System</span></h1>
+        <p>Real-time production data, live dashboards, instant reports — from anywhere in the world. Your factory never stops, and now neither does your visibility into it.</p>
+        <div class="meta">
+          <span class="chip">22 Modules</span>
+          <span class="chip">Offline-First</span>
+          <span class="chip">Triple-Redundant Hosting</span>
+          <span class="chip">307 Unit Tests</span>
+          <span class="chip">Built in 9 Weeks</span>
+          <span class="chip">Zero Licence Cost</span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Features -->
-  <section class="section" id="features">
-    <div class="section-inner">
-      <div class="reveal"><span class="section-label">What It Does</span></div>
-      <h2 class="section-title reveal reveal-delay-1">Every Part of Your Factory,<br/>One Dashboard</h2>
-      <p class="section-desc reveal reveal-delay-2">
-        From the production floor to the boardroom — this platform gives you complete visibility,<br/>
-        eliminates paperwork, and makes sure not a single data point ever gets lost.
-      </p>
+    <!-- 02 THE PROBLEM -->
+    <section id="problem">
+      <h2><span class="num">02</span>The Problem — Data Should Not Be Hard</h2>
+      <p class="lede">Right now, your team is probably jumping between notebooks, spreadsheets, WhatsApp messages, and standalone apps just to track one production shift. That is mental labour that should not exist. That is time, energy, and accuracy lost to a process that could be a single button tap.</p>
 
-      <!-- Core Platform -->
-      <h3 style="margin-bottom:20px;font-size:1rem;color:#00BCD4;font-weight:700;letter-spacing:2px;text-transform:uppercase;">⚙️ The Engine Under the Hood</h3>
-      <div class="features-grid" style="margin-bottom:48px;">
-        <div class="feature-card reveal" style="--accent:#00BCD4;">
-          <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">📡</div>
+      <div class="callout co-stop">
+        <span class="ic">⚠️</span>
+        <div class="bd">
+          <div class="ct">The Cost of Disconnected Data</div>
+          <p>Every shift run on verbal handovers is data lost forever. Every decision made from memory is a risk taken blind. Every network outage freezes what little digitisation exists. Managers decide from gut feel; supervisors walk the floor to discover facts that are already an hour old. The distance between what happens on your factory floor and what leadership knows is, fundamentally, <strong>a software problem</strong>.</p>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <div class="hb-title">The Solution Is Already Built</div>
+        <div class="hb-text">This system replaces all of that. One app. One source of truth. Zero gymnastics. You are a factory manager, not a programmer. You should not need to wrestle with spreadsheets, chase down paper trails, or wait for someone to pull a report. The data you need to make confident decisions — about production, waste, staffing, quality, procurement — should appear on your screen the moment you need it, without friction, without delay, without frustration. That is exactly what this system delivers. And that is exactly what this architect guarantees.</div>
+      </div>
+
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-thumb">
+            <iframe src="https://www.youtube.com/embed/EjhFWjsLDcA?autoplay=0&controls=1&rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            <div class="video-play"><svg viewBox="0 0 24 24" fill="#10b981"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          <div class="video-info">
+            <span class="video-badge">🔥 Watch First</span>
+            <h4>Command Centre &amp; QC in Action</h4>
+            <p>See the live dashboard, powder density testing (Level 9 &amp; BOT), and how the factory pulse is always at your fingertips.</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb">
+            <iframe src="https://www.youtube.com/embed/Z32CKJGERfg?autoplay=0&controls=1&rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            <div class="video-play"><svg viewBox="0 0 24 24" fill="#10b981"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          <div class="video-info">
+            <span class="video-badge">📦 New Feature</span>
+            <h4>Pallet Transfer &amp; Smart Reports</h4>
+            <p>Watch how pallets move from production to warehouse with auto-calculated cartons, and explore boardroom-ready reports with one click.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 CORE PLATFORM -->
+    <section id="core">
+      <h2><span class="num">03</span>The Engine Under the Hood</h2>
+      <p class="lede">Six foundational capabilities that make everything else possible. These are not features — they are the bedrock.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(16,185,129,.1);color:var(--emerald);">📡</div>
           <h3>Never Loses Data — Even When the Internet Goes Down</h3>
-          <p>Factory internet is never 100% reliable. This system was built for that reality. It works offline, saves everything locally, and uploads automatically when the connection returns. Zero data loss. Zero rework. Zero frustrated staff.</p>
-          <div class="feature-tags"><span class="feature-tag tag-core">Reliability</span><span class="feature-tag tag-core">Offline-First</span></div>
+          <p>Factory internet is never 100% reliable. This system was built for that reality. It works offline, saves everything locally in 16+ independent queues, and uploads automatically when the connection returns. Zero data loss. Zero rework. Zero frustrated staff.</p>
+          <div class="feature-tags"><span class="feature-tag">Reliability</span><span class="feature-tag">Offline-First</span><span class="feature-tag">Auto-Sync</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-1" style="--accent:#00BCD4;">
-          <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">🔐</div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(16,185,129,.1);color:var(--emerald);">🔐</div>
           <h3>Right People, Right Access — Plus Emergency Kiosk Mode</h3>
-          <p>Not everyone should see everything. Administrators see the full picture. Floor staff see what they need. Managers approve what matters. Roles are configurable — you decide who has access to what. And if the auth system ever goes down, a built-in kiosk mode keeps the factory running without interruption.</p>
-          <div class="feature-tags"><span class="feature-tag tag-core">Security</span><span class="feature-tag tag-core">Access Control</span></div>
+          <p>Three-tier RBAC: System Role (super_admin bypass), Department Roles (page access), Action Roles (button powers). 16 department roles, 10 action roles — all configurable at runtime in System Config. And if the auth system ever goes down, a built-in Ghost Admin mode keeps the factory running without interruption.</p>
+          <div class="feature-tags"><span class="feature-tag">Security</span><span class="feature-tag">Access Control</span><span class="feature-tag">Runtime Config</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-2" style="--accent:#00BCD4;">
-          <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">🔔</div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(6,182,212,.1);color:var(--cyan);">🔔</div>
           <h3>Instant Alerts — Targeted to the Right Screens</h3>
-          <p>A silo is empty. A machine is down. Waste is too high. The Command Center sends color-coded alerts to specific screens across the factory. No more yelling across the floor. No more missed messages.</p>
-          <div class="feature-tags"><span class="feature-tag tag-core">Communication</span><span class="feature-tag tag-core">Real-Time</span></div>
+          <p>A silo is empty. A machine is down. Waste is too high. The Command Center sends color-coded alerts (Info/Warning/Critical with shake animation) to specific screens across the factory. Auto-dismisses after 15 seconds. No more yelling across the floor. No more missed messages.</p>
+          <div class="feature-tags"><span class="feature-tag">Communication</span><span class="feature-tag">Real-Time</span><span class="feature-tag">Page-Targeted</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-3" style="--accent:#00BCD4;">
-          <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">⚙️</div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(6,182,212,.1);color:var(--cyan);">⚙️</div>
           <h3>Change Settings Without IT</h3>
-          <p>Add a new machine. Update a gram spec. Change shift times. Adjust waste thresholds. All done through an admin panel — no coding, no waiting for developers, no downtime.</p>
-          <div class="feature-tags"><span class="feature-tag tag-core">Self-Service</span><span class="feature-tag tag-core">Zero-Downtime</span></div>
+          <p>Add a new machine. Update a gram spec. Change shift times. Adjust waste thresholds. Configure approval chains. All done through a 15-tab admin panel — no coding, no waiting for developers, no downtime. Export/import JSON for backups. Reset to 30-machine factory defaults in one click.</p>
+          <div class="feature-tags"><span class="feature-tag">Self-Service</span><span class="feature-tag">Zero-Downtime</span><span class="feature-tag">15 Config Tabs</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-4" style="--accent:#00BCD4;">
-          <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">👤</div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(245,158,11,.1);color:var(--amber);">👤</div>
           <h3>Know Who's on the Floor — Right Now</h3>
-          <p>Live presence tracking shows who is logged in, what page they are on, and whether they are active. Supervisors can see the entire workforce at a glance — no need to walk around counting heads.</p>
-          <div class="feature-tags"><span class="feature-tag tag-core">Visibility</span><span class="feature-tag tag-core">Live</span></div>
+          <p>Live presence tracking shows who is logged in, what page they are on, and whether they are active — with a 3-minute heartbeat and 5-minute stale safety net. Supervisors can see the entire workforce at a glance — no need to walk around counting heads.</p>
+          <div class="feature-tags"><span class="feature-tag">Visibility</span><span class="feature-tag">Live</span><span class="feature-tag">Heartbeat</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-4" style="--accent:#00BCD4;">
-          <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">🚀</div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(245,158,11,.1);color:var(--amber);">🚀</div>
           <h3>Updates Deployed Automatically</h3>
-          <p>Push to the main branch, and the system updates itself. No manual deployment, no server maintenance, no downtime. The factory always runs the latest version.</p>
-          <div class="feature-tags"><span class="feature-tag tag-core">Automation</span><span class="feature-tag tag-core">Continuous Delivery</span></div>
+          <p>Push to the main branch, and the system updates itself across three platforms simultaneously — Firebase Hosting, GitHub Pages, and Cloudflare Workers Pages. No manual deployment, no server maintenance, no downtime. The factory always runs the latest version.</p>
+          <div class="feature-tags"><span class="feature-tag">Automation</span><span class="feature-tag">CI/CD</span><span class="feature-tag">3× Hosting</span></div>
         </div>
       </div>
 
-      <!-- Quality Control -->
-      <h3 style="margin-bottom:20px;font-size:1rem;color:#00E676;font-weight:700;letter-spacing:2px;text-transform:uppercase;">🔬 Quality Control — Every Check, Every Machine, Every Shift</h3>
-      <div class="features-grid" style="margin-bottom:48px;">
-        <div class="feature-card reveal" style="--accent:#00E676;">
-          <div class="feature-icon" style="background:rgba(0,230,118,0.1);color:#00E676;">📝</div>
-          <h3>Powder Density Testing</h3>
-          <p>Two test modes (Level 9 and BOT) with a color-coded machine grid that instantly shows which machines are within spec and which need attention. No more paper logs, no more manual calculations.</p>
-          <div class="feature-tags"><span class="feature-tag tag-qc">Quality</span><span class="feature-tag tag-qc">Real-Time</span></div>
+      <div class="arch-grid">
+        <div class="arch-item"><div class="icon">⚛️</div><h4>Modern, Fast Technology</h4><p>React 19, Vite, Tailwind CSS, Firebase Firestore V9. Pages load instantly, updates happen without refresh, build optimised for speed.</p></div>
+        <div class="arch-item"><div class="icon">🔒</div><h4>Enterprise-Grade Security</h4><p>Firebase Auth with configurable RBAC. Data encrypted in transit and at rest. Only authorised users see what they should. Ghost Admin for emergencies.</p></div>
+        <div class="arch-item"><div class="icon">🎨</div><h4>Premium Look and Feel</h4><p>Dark-themed professional interface that looks as good in the boardroom as it does on the factory floor. Print-ready reports for meetings.</p></div>
+        <div class="arch-item"><div class="icon">📈</div><h4>Beautiful Visual Reports</h4><p>Bar charts, line charts, doughnut charts — Chart.js powered. No training required — executives can read them instantly. CSV + PDF export on every report.</p></div>
+        <div class="arch-item"><div class="icon">☁️</div><h4>Cloud-Hosted, Zero Maintenance</h4><p>No servers to manage. No software to install. Triple-redundant: Firebase + GitHub Pages + Cloudflare Workers. If one network blocks a platform, another still loads.</p></div>
+        <div class="arch-item"><div class="icon">📱</div><h4>Works on Any Device, Anywhere</h4><p>Designed for desktop, tablet, and mobile. Staff enter data from the factory floor. Managers monitor from home, a hotel, or another continent. Open a browser and you're connected — no VPN, no special setup.</p></div>
+      </div>
+    </section>
+
+    <!-- 04 QUALITY CONTROL -->
+    <section id="qc">
+      <h2><span class="num">04</span>Quality Control — Every Check, Every Machine, Every Shift</h2>
+      <p class="lede">The QC module is where it all began. Built on the factory floor, for the factory floor. Every pixel shaped by the actual work.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(16,185,129,.1);color:var(--emerald);">📝</div>
+          <h3>Powder Density Testing — Level 9 &amp; BOT</h3>
+          <p>Two test modes with color-coded machine grids that instantly show which machines are within spec and which need attention. Level 9: density range 0.200–0.310 (divisor 1580), tracks Appearance + Fragrance. BOT: density range 0.200–0.240 (divisor 1680), tracks Appearance + Flow Property. Buggy number assignment. 5-level weight validation per fill head. Auto-remarks generation. No more paper logs. No more manual calculations.</p>
+          <div class="feature-tags"><span class="feature-tag">Quality</span><span class="feature-tag">Real-Time</span><span class="feature-tag">Dual-Mode</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-1" style="--accent:#00E676;">
-          <div class="feature-icon" style="background:rgba(0,230,118,0.1);color:#00E676;">⚖️</div>
-          <h3>Sachet Production Checks</h3>
-          <p>Three interdependent check types per machine — String Weight, Bag Inspection, Carton Inspection. Each with configurable timing, automatic reminders, and digital sign-off. Both a QC Supervisor and a Line Leader must approve each shift.</p>
-          <div class="feature-tags"><span class="feature-tag tag-qc">Quality</span><span class="feature-tag tag-qc">Approval</span><span class="feature-tag tag-core">Offline</span></div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(16,185,129,.1);color:var(--emerald);">⚖️</div>
+          <h3>Sachet Production Checks — Three Interdependent Types</h3>
+          <p><strong>String Weight Check:</strong> Per-machine, per-round with 5-level validation (Too Low / Low / Target / High / Too High) per gram config. Configurable 15-min cooldown. <strong>Bag Inspection:</strong> 6 criteria (Leakage, Dirt &amp; Print, Completeness, Freebies, Perforation, Perfume) graded A/M/U. <strong>Carton Inspection:</strong> 5 criteria (Detergent/Dust, Print Quality, Seal Quality, Damage, Code Readability) graded A/U. All three share a batch number (entered in String Weight R1, read-only thereafter). Dependency: Bag &amp; Carton locked until String Weight Round 1 complete. Dual approval: QC Supervisor + Line Leader must both sign.</p>
+          <div class="feature-tags"><span class="feature-tag">Quality</span><span class="feature-tag">Approval Workflow</span><span class="feature-tag">Offline</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-2" style="--accent:#00E676;">
-          <div class="feature-icon" style="background:rgba(0,230,118,0.1);color:#00E676;">📊</div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(6,182,212,.1);color:var(--cyan);">📊</div>
           <h3>QC Reports at Your Fingertips</h3>
-          <p>Filter by date, shift, team, and machine. Print professional reports or export to CSV. Every data point is recorded and available for audits, management reviews, and continuous improvement.</p>
-          <div class="feature-tags"><span class="feature-tag tag-exec">Reports</span><span class="feature-tag tag-exec">Analytics</span></div>
+          <p>Filter by date, shift, team, and machine. Print professional reports (landscape A4) or export to CSV. Density trend line charts, pass/fail distribution doughnut charts, full data tables with color-coded string weights (tooLow=red, low=orange, target=green, high=orange, tooHigh=red). Shift approvers section with digital signatures. Every data point recorded and available for audits, management reviews, and continuous improvement.</p>
+          <div class="feature-tags"><span class="feature-tag">Reports</span><span class="feature-tag">Analytics</span><span class="feature-tag">Print-Ready</span></div>
         </div>
       </div>
 
-      <!-- Production & Waste -->
-      <h3 style="margin-bottom:20px;font-size:1rem;color:#FF9800;font-weight:700;letter-spacing:2px;text-transform:uppercase;">🏭 Production & Waste — Track Every Gram, Save Every Naira</h3>
-      <div class="features-grid" style="margin-bottom:48px;">
-        <div class="feature-card reveal" style="--accent:#FF9800;">
-          <div class="feature-icon" style="background:rgba(255,152,0,0.1);color:#FF9800;">📦</div>
-          <h3>Carton Waste Tracking</h3>
-          <p>Know exactly how much carton material each machine uses and wastes. Real-time per-machine tracking with alerts when waste exceeds thresholds. Data-driven decisions to reduce packaging costs.</p>
-          <div class="feature-tags"><span class="feature-tag tag-prod">Waste Reduction</span><span class="feature-tag tag-prod">Cost Savings</span></div>
-        </div>
-        <div class="feature-card reveal reveal-delay-1" style="--accent:#FF9800;">
-          <div class="feature-icon" style="background:rgba(255,152,0,0.1);color:#FF9800;">🗑️</div>
-          <h3>Laminate Waste Tracking</h3>
-          <p>Weight-based tracking using standard sac types. The system automatically calculates laminate usage from the machine's gram setting. No manual math, no guesswork, no hidden waste.</p>
-          <div class="feature-tags"><span class="feature-tag tag-prod">Waste Reduction</span><span class="feature-tag tag-core">Offline</span></div>
-        </div>
-        <div class="feature-card reveal reveal-delay-2" style="--accent:#FF9800;">
-          <div class="feature-icon" style="background:rgba(255,152,0,0.1);color:#FF9800;">📈</div>
-          <h3>Waste Reports & Charts</h3>
-          <p>Beautiful visual reports comparing waste across shifts, machines, and teams. Bar charts, line charts, and detailed breakdowns. Print them for meetings or export to Excel. Real data for real decisions.</p>
-          <div class="feature-tags"><span class="feature-tag tag-exec">Analytics</span><span class="feature-tag tag-exec">Data-Driven</span></div>
+      <div class="callout co-info">
+        <span class="ic">🔧</span>
+        <div class="bd">
+          <div class="ct">Quick Actions Bar — No Navigation Required</div>
+          <p>The main Dashboard includes a Quick Actions bar with a machine selector dropdown and per-check-type shortcut buttons (String Weight, Bag Inspection, Carton Inspection) with live cooldown status. Manager-only buttons for "Approve Shift" and "View Reports" shown beside the check buttons. All visible on the main page without clicking into a machine.</p>
         </div>
       </div>
+    </section>
 
-      <!-- Factory Operations -->
-      <h3 style="margin-bottom:20px;font-size:1rem;color:#7C4DFF;font-weight:700;letter-spacing:2px;text-transform:uppercase;">🏗️ Factory Floor — Stop Problems Before They Stop Production</h3>
-      <div class="features-grid" style="margin-bottom:48px;">
-        <div class="feature-card reveal" style="--accent:#7C4DFF;">
-          <div class="feature-icon" style="background:rgba(124,77,255,0.1);color:#7C4DFF;">🛢️</div>
-          <h3>Empty Silos — Automatic Detection</h3>
-          <p>When a machine runs out of powder, the system knows immediately. It broadcasts an alert and tracks the refill. When the next density test is saved, it automatically marks the silo as refilled. No production delays from undetected empty silos.</p>
-          <div class="feature-tags"><span class="feature-tag tag-prod">Uptime</span><span class="feature-tag tag-prod">Automation</span></div>
+    <!-- 05 PRODUCTION & WASTE -->
+    <section id="prod-waste">
+      <h2><span class="num">05</span>Production &amp; Waste — Track Every Gram, Save Every Naira</h2>
+      <p class="lede">Waste is money leaking out of the factory. These modules plug the leaks with data.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(245,158,11,.1);color:var(--amber);">📦</div>
+          <h3>Carton Waste Tracking — Per-Machine, Per-Round</h3>
+          <p>Real-time per-machine tracking: allocated cartons, remaining, used (computed), wasted, waste%. Smart validation: remaining ≤ available, wasted ≤ available, used + wasted ≤ allocated. 3-status machine grid: Unchecked (gray), Checked (green, waste% ≤ target), High Waste (red, waste% > target). "Save &amp; Next Machine" flow advances sequentially by display number. Running totals across rounds. High-waste alerts (default 10%) broadcast to Command Center and waste pages.</p>
+          <div class="feature-tags"><span class="feature-tag">Waste Reduction</span><span class="feature-tag">Cost Savings</span><span class="feature-tag">Smart Validation</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-1" style="--accent:#7C4DFF;">
-          <div class="feature-icon" style="background:rgba(124,77,255,0.1);color:#7C4DFF;">🛑</div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(245,158,11,.1);color:var(--amber);">🗑️</div>
+          <h3>Laminate Waste Tracking — Weight-Based, Auto-Calculated</h3>
+          <p>Weight-based tracking using standard sac types (Small 80g / Large 160g, configurable). Staff record gross weight each round; waste collected = gross − sac weight (auto). Total laminate used auto-computed from machine gram: rollsPerShift × rollWeight[gram] (e.g., 22g = 51.32kg/roll × 3 = 153.96kg). Running waste totals, waste%, 3-status grid. Offline queue via localStorage. No manual math, no guesswork, no hidden waste.</p>
+          <div class="feature-tags"><span class="feature-tag">Waste Reduction</span><span class="feature-tag">Auto-Calculated</span><span class="feature-tag">Offline</span></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(6,182,212,.1);color:var(--cyan);">📈</div>
+          <h3>Waste Reports &amp; Charts — Boardroom Ready</h3>
+          <p>Carton Waste Report: waste% by machine bar chart, waste trend over rounds (Top 5) line chart, cross-shift comparison bar chart (last 14 shifts), per-machine breakdown table, round-by-round detail table, CSV export with UTF-8 BOM for Excel, print styles with white backgrounds on charts. Laminate Waste Report: 4 summary cards (total used, total waste, waste%, machines with data), waste% by machine bar chart, waste trend Top 5 line chart, cross-shift comparison, shift comparison table with vs-prev diff arrows, per-machine breakdown, round-by-round details. Both print as landscape A4 with dedicated print titles.</p>
+          <div class="feature-tags"><span class="feature-tag">Analytics</span><span class="feature-tag">Data-Driven</span><span class="feature-tag">Print/CSV</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 FACTORY FLOOR -->
+    <section id="floor">
+      <h2><span class="num">06</span>Factory Floor — Stop Problems Before They Stop Production</h2>
+      <p class="lede">Machines stop. Silos run empty. The system catches it instantly and structures the resolution.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(16,185,129,.1);color:var(--emerald);">🛢️</div>
+          <h3>Empty Silos — Automatic Detection &amp; Refill Tracking</h3>
+          <p>Cross-shift live tracking of machines marked as empty. Click a machine on the grid → "Mark as Empty" → creates Firestore record + warning broadcast to Dashboard, Powder Density, Level 9 Exec, BOT Exec. <strong>Auto-stop integration:</strong> marking empty automatically creates/gets a "No Powder" issue in <code>machine_issues</code> and reports the machine as stopped via the Stopped Machines system. <strong>Auto-refill:</strong> when a density test is saved for a previously-empty machine, it automatically marks the silo as refilled, sets the buggy number, resolves the "No Powder" issue, and broadcasts a reminder to START the machine. Manager report with color-coded grid, refill counters, human-readable empty duration (e.g., "2h 15m ago").</p>
+          <div class="feature-tags"><span class="feature-tag">Uptime</span><span class="feature-tag">Automation</span><span class="feature-tag">Cross-Shift</span></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(16,185,129,.1);color:var(--emerald);">🛑</div>
           <h3>Stopped Machines — Structured Resolution</h3>
-          <p>When a machine stops, staff can log the issue, track resolution steps, and mark it resolved — all from the same screen. Managers get a live view of every stopped machine, what's wrong, and who's fixing it.</p>
-          <div class="feature-tags"><span class="feature-tag tag-prod">Downtime Reduction</span><span class="feature-tag tag-prod">Issue Tracking</span></div>
+          <p>Reusable issue definitions stored in <code>machine_issues</code> (click "Add New Issue" to create on the fly). Machine grid with 4 color-coded states: Normal (green), Stopped w/ issues (dark red), Started w/ issues (cycling red↔green), Issues cleared (light red). Click-once solve buttons (confirms via dialog). START button only visible when machine not yet started. "Report More Issues" appends to existing record and re-stops the machine (clears startedAt). Sparkle animation (✨) when last issue solved. Scrollable modals (max-h-[85vh]) with fixed footers so buttons always visible. Cross-shift <code>isActive</code> query powers live Dashboard count.</p>
+          <div class="feature-tags"><span class="feature-tag">Downtime Reduction</span><span class="feature-tag">Issue Tracking</span><span class="feature-tag">4-Color Grid</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-2" style="--accent:#7C4DFF;">
-          <div class="feature-icon" style="background:rgba(124,77,255,0.1);color:#7C4DFF;">📦</div>
-          <h3>Pallet Transfer — Production to Warehouse</h3>
-          <p>Record pallet transfers from the production floor to the warehouse in real time. Select gram/SKU, set pallet size, adjust pallet count with stepper controls, and get instant total carton calculations. Per-gram summaries and a dedicated report page with Day vs Night comparison charts.</p>
-          <div class="feature-tags"><span class="feature-tag tag-prod">Logistics</span><span class="feature-tag tag-prod">Inventory</span></div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(6,182,212,.1);color:var(--cyan);">📦</div>
+          <h3>Pallet Transfer — Production Floor to Warehouse</h3>
+          <p>Per-shift tracking: gram/SKU dropdown (from config.gramSpecs), cartons per pallet (auto-remembered per gram), pallet count stepper (−/+, min 1). Auto-calculated total cartons = pallet size × pallet count. Team dropdown (persisted). Per-gram summary cards (real-time totals). <strong>Pallet Calculator</strong> (🧮 Calc floating button): two modes — Cartons→Pallets (full pallets + leftover cartons) and Pallets→Cartons. Divisor from config.palletTransfer.palletSizes with editable override. Headline tiles for full pallets, leftover, total slots. Truck Fill Efficiency bar (green ≥95%, amber 70–94%, red <70%). Live equation footer. Offline queue. 7-day report with Day vs Night comparison chart.</p>
+          <div class="feature-tags"><span class="feature-tag">Logistics</span><span class="feature-tag">Inventory</span><span class="feature-tag">Calculator</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-3" style="--accent:#7C4DFF;">
-          <div class="feature-icon" style="background:rgba(124,77,255,0.1);color:#7C4DFF;">⏱️</div>
-          <h3>Downtime History — Root Cause Analysis</h3>
-          <p>Search past downtime events by date, shift, and machine. Identify patterns. Find recurring problems. Make data-driven decisions to reduce downtime across the entire factory.</p>
-          <div class="feature-tags"><span class="feature-tag tag-prod">Analytics</span><span class="feature-tag tag-prod">Continuous Improvement</span></div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(6,182,212,.1);color:var(--cyan);">⏱️</div>
+          <h3>Machine Downtime Log — Root Cause Analysis</h3>
+          <p>Query historical downtime events by date and shift (DAY/NIGHT). One-time fetch (not subscription) from <code>stopped_machines</code> collection. Results table: machine, stopped at, started at, duration (human-readable), issues list, reported by. Pure historical query for root cause analysis — identify patterns, find recurring problems, make data-driven decisions to reduce downtime across the entire factory.</p>
+          <div class="feature-tags"><span class="feature-tag">Analytics</span><span class="feature-tag">Continuous Improvement</span><span class="feature-tag">Historical</span></div>
         </div>
       </div>
+    </section>
 
-      <!-- Procurement & Warehouse (NEW) -->
-      <h3 style="margin-bottom:20px;font-size:1rem;color:#FFC107;font-weight:700;letter-spacing:2px;text-transform:uppercase;">📋 Procurement & Warehouse — From Vendor to Bin, Every Step Tracked</h3>
-      <div class="features-grid" style="margin-bottom:48px;">
-        <div class="feature-card reveal" style="--accent:#FFC107;">
-          <div class="feature-icon" style="background:rgba(255,193,7,0.1);color:#FFC107;">📋</div>
-          <h3>Purchase Orders — Configurable Approval</h3>
-          <p>Create multi-line POs with vendor, destination warehouse/bin, expected delivery. Default 3-step approval (Procurement → Finance → Plant Manager). Toggle ON/OFF, add/remove/reorder steps. Professional PDF generation.</p>
-          <div class="feature-tags"><span class="feature-tag tag-proc">Procurement</span><span class="feature-tag tag-proc">Approval Workflow</span></div>
+    <!-- 07 PROCUREMENT & WAREHOUSE -->
+    <section id="procurement">
+      <h2><span class="num">07</span>Procurement &amp; Warehouse — From Vendor to Bin, Every Step Tracked</h2>
+      <p class="lede">The complete procure-to-receive flow. Configurable approvals. Immutable stock ledger. Bin-level traceability.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(255,193,7,.1);color:var(--amber);">📋</div>
+          <h3>Purchase Orders — Configurable 3-Step Approval</h3>
+          <p>Multi-line PO creation: vendor dropdown, destination warehouse/bin, expected delivery date, notes. Item dropdown auto-fills Code, Unit, Price from standardCost (price editable). Live totals (line, subtotal, tax, grand). Submit triggers approval engine using <code>config.settings.approvalChains.purchaseOrder</code> (default 3 steps: Procurement Head → Finance Manager → Plant Manager). Toggle ON/OFF, add/remove/reorder steps per flow type. Status: DRAFT → PENDING (Step 1/2/3) → APPROVED / REJECTED. Professional PDF generation. Email notifications at each step via Cloudflare Worker.</p>
+          <div class="feature-tags"><span class="feature-tag">Procurement</span><span class="feature-tag">Approval Workflow</span><span class="feature-tag">Configurable</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-1" style="--accent:#FFC107;">
-          <div class="feature-icon" style="background:rgba(255,193,7,0.1);color:#FFC107;">📥</div>
-          <h3>Goods Receipt — 3-Way Match</h3>
-          <p>Receive against approved PO. Auto-generates lot numbers. Bin dropdown with real stock. Compares PO ordered vs GRN received vs Invoice. Shortfall auto-drafts Credit Note with PO prices.</p>
-          <div class="feature-tags"><span class="feature-tag tag-proc">Receiving</span><span class="feature-tag tag-proc">3-Way Match</span></div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(255,193,7,.1);color:var(--amber);">📥</div>
+          <h3>Goods Receipt (GRN) — 3-Way Match &amp; Auto Credit Notes</h3>
+          <p>Receive against approved PO. Ordered qty pre-filled (read-only). Received qty defaults to ordered (editable for shortfalls). Lot number auto-generated <code>LOT-YYYYMMDD-####</code> per line (editable). Bin dropdown with lazy warehouse-scoped subscription showing real stock. Condition (GOOD/DAMAGED). Post GRN writes <code>stock_ledger</code> (movementType: GRN), updates bin qty. <strong>3-Way Match:</strong> compares PO ordered vs GRN received vs Invoice (manual entry). <strong>Shortfall detection:</strong> if received < ordered, "Create Credit Note" button appears — auto-drafts Credit Note with PO prices (short qty × PO unit price). Professional GRN PDF with lot numbers, bin assignments, conditions.</p>
+          <div class="feature-tags"><span class="feature-tag">Receiving</span><span class="feature-tag">3-Way Match</span><span class="feature-tag">Auto Credit Note</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-2" style="--accent:#FFC107;">
-          <div class="feature-icon" style="background:rgba(255,193,7,0.1);color:#FFC107;">🧾</div>
-          <h3>Credit Notes — Full Lifecycle</h3>
-          <p>Auto-drafted from GRN shortfall. Lifecycle: Draft → Sent → Accepted → Applied. Finance Manager can Accept/Reject on behalf of vendor with audit trail. Professional PDF for vendor communication.</p>
-          <div class="feature-tags"><span class="feature-tag tag-proc">Finance</span><span class="feature-tag tag-proc">Audit Trail</span></div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(255,193,7,.1);color:var(--amber);">🧾</div>
+          <h3>Credit Notes — Full Lifecycle (Draft → Sent → Accepted → Applied)</h3>
+          <p>Auto-drafted from GRN shortfall or created manually. Lines: item, short qty, unit price (from PO), tax, reason (SHORT_DELIVERY / DAMAGED / WRONG_ITEM / PRICE_DISPUTE). Lifecycle: DRAFT → SENT (to vendor) → ACCEPTED (vendor accepts) → APPLIED (adjusts payable). <strong>Finance Manager can Accept/Reject on behalf of vendor</strong> with <code>acceptedOnBehalfOf</code> audit trail. REJECTED records reason. Professional Credit Note PDF. Full status history with timestamps, actors, notes.</p>
+          <div class="feature-tags"><span class="feature-tag">Finance</span><span class="feature-tag">Audit Trail</span><span class="feature-tag">Vendor Management</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-3" style="--accent:#FFC107;">
-          <div class="feature-icon" style="background:rgba(255,193,7,0.1);color:#FFC107;">📤</div>
-          <h3>Stock Transfers — Any Warehouse to Any Warehouse</h3>
-          <p>Move material between any two warehouses (RM-WH ↔ PF-L9 ↔ PF-L8 ↔ FG-WH ↔ OFF-ST). Two-step confirmation: Source Issues → Destination Receives. Lot selection with FEFO suggestion. Bin dropdowns with live stock. Immutable stock ledger.</p>
-          <div class="feature-tags"><span class="feature-tag tag-wh">Warehouse</span><span class="feature-tag tag-wh">Traceability</span></div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(33,150,243,.1);color:#2196F3;">📤</div>
+          <h3>Stock Transfers — Any Warehouse → Any Warehouse</h3>
+          <p>Move material between any two of the 5 warehouses (RM-WH, PF-L9, PF-L8, FG-WH, OFF-ST). Source and destination selected by user. Lines: item dropdown (filtered to items in source WH), lot dropdown (FEFO suggested — oldest expiry first, shows available qty, clerk can override with reason), from bin (shows stock), to bin (shows capacity). <strong>Two-step confirmation:</strong> Source clerk ISSUES → writes <code>stock_ledger</code> TRANSFER_OUT, decreases fromBin qty. Destination operator RECEIVES → writes <code>stock_ledger</code> TRANSFER_IN, increases toBin qty. <strong>Lazy bin subscription:</strong> per warehouse, cached stock, no UI freeze. Item code in line items and PDF. Configurable approval (default OFF). Printable transfer note with item codes. Immutable stock ledger audit trail.</p>
+          <div class="feature-tags"><span class="feature-tag">Warehouse</span><span class="feature-tag">Traceability</span><span class="feature-tag">Any-to-Any</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-4" style="--accent:#FFC107;">
-          <div class="feature-icon" style="background:rgba(255,193,7,0.1);color:#FFC107;">🏪</div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(33,150,243,.1);color:#2196F3;">🏪</div>
           <h3>Bin View — Real-Time Stock Per Shelf</h3>
-          <p>Select a warehouse, see every bin with current item, lot, and quantity. Queries both incoming and outgoing stock ledger entries. Adaptive fetching for slow networks. Loading spinner and clear empty states.</p>
-          <div class="feature-tags"><span class="feature-tag tag-wh">Inventory</span><span class="feature-tag tag-wh">Real-Time</span></div>
+          <p>Select a warehouse → see every bin with current item, lot, quantity. <strong>Dual-direction stock query:</strong> sums both <code>toBinId</code> (incoming) and <code>fromBinId</code> (outgoing) from <code>stock_ledger</code>. <strong>Adaptive fetching:</strong> network quality detection + batching for slow connections. Loading spinner during subscription. Skeleton loading placeholders. Clear empty states: "No bins found" / "No stock in bins". ~1,500 bins total (auto-generated grid: Zone A–C, Aisle 01–10, Rack 1–5, Shelf 1–4 per warehouse).</p>
+          <div class="feature-tags"><span class="feature-tag">Inventory</span><span class="feature-tag">Real-Time</span><span class="feature-tag">Adaptive</span></div>
         </div>
       </div>
 
-      <!-- Production Planning & Variance (NEW) -->
-      <h3 style="margin-bottom:20px;font-size:1rem;color:#7C4DFF;font-weight:700;letter-spacing:2px;text-transform:uppercase;">⚙️ Production Planning & Variance — Plan, Execute, Compare, Profit</h3>
-      <div class="features-grid" style="margin-bottom:48px;">
-        <div class="feature-card reveal" style="--accent:#7C4DFF;">
-          <div class="feature-icon" style="background:rgba(124,77,255,0.1);color:#7C4DFF;">📐</div>
-          <h3>BOM / Recipe Management</h3>
-          <p>Versioned recipes with ingredients (kg/batch), yield %, approval workflow (Recipe Manager → Plant Manager). Clone creates draft. Live batch calculation — input/output kg updates as you type batch count. View Recipe modal with approval history.</p>
-          <div class="feature-tags"><span class="feature-tag tag-prod">Recipes</span><span class="feature-tag tag-prod">Version Control</span></div>
+      <div class="callout co-good">
+        <span class="ic">🏗️</span>
+        <div class="bd">
+          <div class="ct">Master Data Foundation</div>
+          <p>All master data lives in separate Firestore collections (not in config/settings): <strong>Items</strong> (15+ items: RAW_MATERIAL, PACKAGING, CONSUMABLE, OFFICE_SUPPLY, FINISHED_GOOD — code, name, category, unit, standardCost, min/max stock, lot tracking, expiry), <strong>Warehouses</strong> (5 pre-seeded: RM-WH, PF-L9, PF-L8, FG-WH, OFF-ST — code, name, type, zones, manager), <strong>Bins</strong> (auto-generated grid, ~1,500 total — fullAddress, capacity, currentItem, currentLot, currentQty), <strong>Vendors</strong> (3+ — contact, email, phone, address, paymentTerms, taxId). All with full CRUD in System Config tabs (Item Master, Warehouse Master, Vendor Master). Auto bin grid generator creates full warehouse layout in seconds.</p>
         </div>
-        <div class="feature-card reveal reveal-delay-1" style="--accent:#7C4DFF;">
-          <div class="feature-icon" style="background:rgba(124,77,255,0.1);color:#7C4DFF;">🏭</div>
-          <h3>Production Orders — Plan to Actual</h3>
-          <p>Create from active BOM. Per-ingredient bin selection with real stock validation. Live batch calculation. Output lot auto-generation. Packing plan sliders (7 SKUs) with live 100% total bar. Live revenue/profit/margin in create modal using selling prices from config.</p>
-          <div class="feature-tags"><span class="feature-tag tag-prod">Planning</span><span class="feature-tag tag-prod">Live Calculation</span></div>
+      </div>
+    </section>
+
+    <!-- 08 PRODUCTION PLANNING & VARIANCE -->
+    <section id="production">
+      <h2><span class="num">08</span>Production Planning &amp; Variance — Plan, Execute, Compare, Profit</h2>
+      <p class="lede">From recipe to actuals to profit. Every number calculated, never guessed. Live feedback as you type.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(124,77,255,.1);color:#7C4DFF;">📐</div>
+          <h3>BOM / Recipe Management — Versioned, Approved, Live Calculation</h3>
+          <p>Versioned recipes (v1, v2, v3… only one ACTIVE at a time). Ingredients: item, kg/batch, critical flag, notes. Yield % auto-calculates output = sum(inputs) × yield%/100. <strong>Configurable approval:</strong> default 2-step (Recipe Manager → Plant Manager) via <code>approvalChains.bom</code>. Clone creates DRAFT version for editing. Activate: only Recipe Manager can activate. <strong>Live batch calculation</strong> in Create/Edit modal — input/output kg updates live as you type batch count. <strong>View Recipe modal:</strong> batch summary, ingredients × batches, approval history. Item Code read-only in line items. Role-based CRUD: only <code>recipe_manager</code> can create/edit.</p>
+          <div class="feature-tags"><span class="feature-tag">Recipes</span><span class="feature-tag">Version Control</span><span class="feature-tag">Live Calc</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-2" style="--accent:#7C4DFF;">
-          <div class="feature-icon" style="background:rgba(124,77,255,0.1);color:#7C4DFF;">📊</div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(124,77,255,.1);color:#7C4DFF;">🏭</div>
+          <h3>Production Orders — Create from BOM, Live Revenue/Margin</h3>
+          <p>Select active BOM, enter planned batches → auto-calculates all ingredient quantities. <strong>Per-ingredient bin selection:</strong> warehouse-first, real stock validation, no default bins. <strong>Live batch calculation:</strong> input/output kg updates live. <strong>Output Lot # auto-generation:</strong> <code>L-RM-YYYYMMDD-XXXX</code> per ingredient, pre-filled in Create and Actuals modals. <strong>Packing plan sliders:</strong> 7 SKUs (22, 40, 45, 85, 125, 170, 850g) with live 100% total bar. <strong>Live Revenue/Profit/Margin:</strong> per-SKU table with selling prices from <code>config.packagingCosts</code> (cartonCost, piecesPerCarton, sellingPricePerCarton). Release → Start → Complete workflow. All figures comma-formatted (<code>toLocaleString</code>) for readability.</p>
+          <div class="feature-tags"><span class="feature-tag">Planning</span><span class="feature-tag">Live Margin</span><span class="feature-tag">7 SKUs</span></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(16,185,129,.1);color:var(--emerald);">📊</div>
           <h3>Record Actuals — Live Yield Display</h3>
-          <p>Enter actual ingredient weights and output powder. Live yield banner shows Σ ingredients, output, losses, vs BOM yield %, with green/amber/red status badges. Lot numbers auto-generated per ingredient. No more manual yield calculation.</p>
-          <div class="feature-tags"><span class="feature-tag tag-qc">Quality</span><span class="feature-tag tag-prod">Live Feedback</span></div>
+          <p>Independent ingredient weights + output weight entry. <strong>Live yield banner</strong> updates as you type: Σ ingredients, output, losses, vs BOM yield %, with green/amber/red status badges (OK <2%, WARNING 2–5%, CRITICAL >5%). Lot numbers auto-generated <code>L-RM-YYYYMMDD-XXXX</code> per ingredient (editable). Writes CONSUMPTION to <code>stock_ledger</code> (stock decreases automatically). No more manual yield calculation. Variance table: planned/actual qty, variance kg, variance %, planned/actual cost, cost variance, cost variance %, status.</p>
+          <div class="feature-tags"><span class="feature-tag">Quality</span><span class="feature-tag">Live Feedback</span><span class="feature-tag">Status Badges</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-3" style="--accent:#7C4DFF;">
-          <div class="feature-icon" style="background:rgba(124,77,255,0.1);color:#7C4DFF;">📦</div>
-          <h3>Packing Actuals — Per Shift, Per SKU</h3>
-          <p>Select completed order. Auto-calculates planned sachets/cartons per SKU. Enter actuals per shift/team/SKU. Variance % auto-calculates. Saved for variance analysis.</p>
-          <div class="feature-tags"><span class="feature-tag tag-prod">Packing</span><span class="feature-tag tag-prod">Variance</span></div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(124,77,255,.1);color:#7C4DFF;">📦</div>
+          <h3>Packing Actuals — Per Shift, Team, SKU</h3>
+          <p>Select completed production order. Auto-calculates planned sachets/cartons per SKU from order's packingPlan + <code>config.packagingCosts.piecesPerCarton</code>. Entry grid: one row per SKU — planned/actual sachets, planned/actual cartons, variance % (auto). Shift (DAY/NIGHT) and team (A/B/C) dropdowns. Saved to <code>packing_actuals</code> collection for variance analysis. Wider layout (<code>max-w-7xl</code>) for full visibility.</p>
+          <div class="feature-tags"><span class="feature-tag">Packing</span><span class="feature-tag">Variance</span><span class="feature-tag">Per Shift</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-4" style="--accent:#7C4DFF;">
-          <div class="feature-icon" style="background:rgba(124,77,255,0.1);color:#7C4DFF;">📈</div>
-          <h3>Production Variance — Complete Cost/Revenue/Margin</h3>
-          <p>Raw material variance table (planned/actual qty, cost, variance %, status). Packing variance per SKU (cartons, cost, revenue, profit, margin %). Charts: ingredient cost bar, margin doughnut, packing bar. CSV &amp; PDF export.</p>
-          <div class="feature-tags"><span class="feature-tag tag-exec">Analytics</span><span class="feature-tag tag-exec">Export</span></div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(6,182,212,.1);color:var(--cyan);">📈</div>
+          <h3>Production Variance — Complete Cost/Revenue/Margin Analysis</h3>
+          <p>Filter by date, BOM, status. <strong>Raw Material Variance table:</strong> per ingredient — planned/actual qty, variance kg, variance %, planned/actual cost, cost variance, cost variance %, status (OK/WARNING/CRITICAL). <strong>Packing Variance table:</strong> per SKU — planned/actual cartons, variance, variance %, cost, revenue, profit, margin %. <strong>Charts (Chart.js):</strong> Ingredient cost bar chart, Margin breakdown doughnut (Revenue/Cost/Profit), Packing variance bar chart. <strong>Summary cards:</strong> Raw material cost, Carton cost, Revenue, Profit, Margin %, Cost/kg output. <strong>Export:</strong> 📊 CSV (full variance data), 📄 PDF (professional report with overflow protection via <code>ensureSpace()</code>). Variance threshold 5% default (configurable).</p>
+          <div class="feature-tags"><span class="feature-tag">Analytics</span><span class="feature-tag">Charts</span><span class="feature-tag">CSV/PDF Export</span></div>
         </div>
-        <div class="feature-card reveal" style="--accent:#7C4DFF;">
-          <div class="feature-icon" style="background:rgba(124,77,255,0.1);color:#7C4DFF;">📉</div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(6,182,212,.1);color:var(--cyan);">📉</div>
           <h3>Cost Trend Dashboard — Historical Intelligence</h3>
-          <p>Time filters (7/30/90 days, all). Three views: By BOM, By Ingredient, By SKU. Summary cards + sortable tables. Track cost/kg, margin %, yield %, revenue, profit over time. On-the-fly variance calculation from completed orders.</p>
-          <div class="feature-tags"><span class="feature-tag tag-exec">Trends</span><span class="feature-tag tag-exec">Decision Support</span></div>
+          <p>Route <code>/cost-trend-dashboard</code>. Time filters: Last 7 days / 30 days / 90 days / All time. <strong>Three view modes:</strong> By BOM / By Ingredient / By SKU. <strong>Summary cards:</strong> Completed orders count, Avg cost/kg, Avg margin %, Total revenue. <strong>On-the-fly variance:</strong> calculates variance for each completed order using <code>getPackingActuals</code> + <code>calculateProductionVariance</code>. <strong>By BOM table:</strong> Runs, Avg cost/kg, Avg margin %, Avg yield %, Total revenue, Total profit. <strong>By Ingredient table:</strong> Runs, Avg cost/kg, Avg planned/actual cost, Avg variance %, Total qty used. <strong>By SKU table:</strong> Runs, Total cartons, Avg cost/carton, Avg revenue/carton, Avg margin %, Total revenue, Total profit. Sortable columns.</p>
+          <div class="feature-tags"><span class="feature-tag">Trends</span><span class="feature-tag">Decision Support</span><span class="feature-tag">Sortable</span></div>
         </div>
       </div>
 
-      <!-- HR & Admin -->
-      <h3 style="margin-bottom:20px;font-size:1rem;color:#E91E63;font-weight:700;letter-spacing:2px;text-transform:uppercase;">👥 People & Administration</h3>
-      <div class="features-grid">
-        <div class="feature-card reveal" style="--accent:#E91E63;">
-          <div class="feature-icon" style="background:rgba(233,30,99,0.1);color:#E91E63;">👤</div>
+      <div class="callout co-info">
+        <span class="ic">💰</span>
+        <div class="bd">
+          <div class="ct">Packaging Costs + Selling Prices — The Profit Engine</div>
+          <p>System Config → Packaging Costs tab: per SKU (22, 40, 45, 85, 125, 170, 850g) — Carton Cost (₦), Pieces per Carton, Selling Price per Carton (₦). Used by Production Order cost summary (live revenue/profit/margin) and Variance calculation (revenue = actualCartons × sellingPrice, cost = actualCartons × cartonCost, profit = revenue − cost, margin = profit/revenue). This is where the bottom line lives.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 HR & ADMIN -->
+    <section id="hr">
+      <h2><span class="num">09</span>People &amp; Administration</h2>
+      <p class="lede">Complete digitization of your paper Leave Request Form. Employee records. Role management. All in one platform.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(233,30,99,.1);color:#E91E63;">👤</div>
           <h3>User Management — Full Control</h3>
-          <p>Create staff accounts, assign roles and permissions, manage passwords — all from one screen. New hires get access immediately. Departing staff are removed instantly. Complete identity lifecycle management.</p>
-          <div class="feature-tags"><span class="feature-tag tag-hr">Administration</span><span class="feature-tag tag-hr">Security</span></div>
+          <p>Create staff accounts, assign roles and permissions, manage passwords — all from one screen. New hires get access immediately. Departing staff removed instantly. Complete identity lifecycle. System Role (super_admin/standard), Department Roles (16 roles across QC, Production, Packaging, HR, Procurement, Warehouse, Finance), Action Roles (10 approval powers). Firebase Auth via REST API. <code>user_roles/{uid}</code> document with names, email, roles, timestamps.</p>
+          <div class="feature-tags"><span class="feature-tag">Administration</span><span class="feature-tag">Security</span><span class="feature-tag">RBAC</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-1" style="--accent:#E91E63;">
-          <div class="feature-icon" style="background:rgba(233,30,99,0.1);color:#E91E63;">🟢</div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(233,30,99,.1);color:#E91E63;">🟢</div>
           <h3>Live User Directory</h3>
-          <p>See every logged-in user, their role, and what they are working on — in real time. Factory managers always know who is on duty and where they are in the system.</p>
-          <div class="feature-tags"><span class="feature-tag tag-hr">Visibility</span><span class="feature-tag tag-hr">Live</span></div>
+          <p>Real-time <code>presence</code> subscription (3-min heartbeat, 5-min stale filter). Table: Name (title-cased), Email, Current Page (human-readable label from hash path), Last Heartbeat (relative time: "3m ago"). Super_admin-only: Dashboard card links to this page; sidebar entry in Administration menu. <code>PAGE_LABELS</code> constant maps every route to a friendly name.</p>
+          <div class="feature-tags"><span class="feature-tag">Visibility</span><span class="feature-tag">Live</span><span class="feature-tag">Heartbeat</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-2" style="--accent:#E91E63;">
-          <div class="feature-icon" style="background:rgba(233,30,99,0.1);color:#E91E63;">👥</div>
-          <h3>Employee Onboarding & Leave Management</h3>
-          <p>Complete digitization of your paper Leave Request Form. Employee Roster (HR registers every employee once), My Leave self-service (live balance, notice validation, self-overlap block), three-stage approval chain (Supervisor → HOD → Head of HR) with deputy fallback, printable form fits one A4, Recall from leave, HR Lodge Leave for staff without login, email notifications at every stage (7 events via Cloudflare Worker + Gmail SMTP). No leave purpose in emails.</p>
-          <div class="feature-tags"><span class="feature-tag tag-hr">HR</span><span class="feature-tag tag-hr">Compliance</span><span class="feature-tag tag-hr">Zero Paper</span></div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(233,30,99,.1);color:#E91E63;">👥</div>
+          <h3>Employee Onboarding &amp; Leave Management — Zero Paper</h3>
+          <p><strong>Employee Roster:</strong> HR registers every employee once (SAP, name, designation, department, shift, contacts, date joined). Duplicate SAP guard. Inactive/reactivate (never delete — history preserved). Create/Remove Login flows. "Load sample data" seeds 30 fictional employees. <strong>My Leave:</strong> Live balance cards (Entitled, Taken, Carried over, Available). Request form with live day count, notice validation, self-overlap block, pending exposure shown. Offline queue for submissions. <strong>Leave Approvals:</strong> Sequential 3-stage chain (Supervisor → HOD → Head of HR) with deputy fallback, self-sign refusal, state tags (Approved/Rejected/Cancelled/Recalled), decided tray newest-first. HR Cancel on approved (reason required). Recall cuts short started leave — consumed days stay counted, remainder returns to balance. <strong>Leave Report:</strong> Department/team filters, per-person balances, who's away today, coverage conflict warnings. <strong>Printable Form:</strong> <code>/print/leave/{id}</code> — A4 replica, frozen arithmetic, 3 signature blocks with dates/notes, recall/cancel/reject reasons, resumption confirmation. <strong>Email:</strong> 7 events (submitted, stage_signed, approved, rejected, lodged, cancelled, recalled) via Cloudflare Worker + Gmail SMTP. No leave purpose in emails. Deterministic queue deduplication.</p>
+          <div class="feature-tags"><span class="feature-tag">HR</span><span class="feature-tag">Compliance</span><span class="feature-tag">Zero Paper</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-3" style="--accent:#E91E63;">
-          <div class="feature-icon" style="background:rgba(233,30,99,0.1);color:#E91E63;">💰</div>
-          <h3>Employee Records & Payroll</h3>
-          <p>Staff directory and integrated payroll module — everything in one unified platform. No need for separate HR software.</p>
-          <div class="feature-tags"><span class="feature-tag tag-hr">Management</span><span class="feature-tag tag-hr">Payroll</span></div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(233,30,99,.1);color:#E91E63;">💰</div>
+          <h3>Employee Records &amp; Payroll — Ready When Needed</h3>
+          <p>Staff directory with role filtering and integrated payroll module — everything in one unified platform. No need for separate HR software. Payroll generation, statutory deductions, bank file export — architected and ready to build on your timeline.</p>
+          <div class="feature-tags"><span class="feature-tag">Management</span><span class="feature-tag">Payroll</span><span class="feature-tag">Architected</span></div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Executive Command Center -->
-  <section class="section" id="command-center">
-    <div class="section-inner">
-      <div class="reveal"><span class="section-label">For Senior Management</span></div>
-      <h2 class="section-title reveal reveal-delay-1">A Bird's-Eye View of<br/>Your Entire Factory</h2>
-      <p class="section-desc reveal reveal-delay-2">
-        The Command Center gives you a real-time snapshot of everything that matters —<br/>
-        live users, active tests, empty silos, stopped machines, waste levels, procurement, production — all on one screen.<br/>
-        <span style="color:#aaa;">And you can see it from Lagos, London, Dubai, or anywhere else on earth. Your factory travels with you.</span>
-      </p>
-      <div class="features-grid" style="margin-bottom:20px;">
-        <div class="feature-card reveal" style="--accent:#00BCD4;">
-          <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">📊</div>
+      <div class="callout co-good">
+        <span class="ic">🔑</span>
+        <div class="bd">
+          <div class="ct">The Golden Rule: Approvals Do Not Queue Offline</div>
+          <p>Submissions queue offline (leave requests, QC tests, waste checks, etc.) — approvals do NOT. A signature authorising paid leave or a shift sign-off must go straight into the real record, not sit on one phone. The offline registry carries a tripwire test; any attempt to add approval queues fails the build. This is by design, not accident.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 COMMAND CENTER -->
+    <section id="command">
+      <h2><span class="num">10</span>For Senior Management — A Bird's-Eye View of Your Entire Factory</h2>
+      <p class="lede">The Command Center gives you a real-time snapshot of everything that matters — all on one screen. And you can see it from Lagos, London, Dubai, or anywhere else on earth. Your factory travels with you.</p>
+
+      <div class="stats-row">
+        <div class="stat-box"><div class="num">9</div><div class="lbl">Live Metric Cards</div></div>
+        <div class="stat-box"><div class="num">< 5s</div><div class="lbl">Factory Health Check</div></div>
+        <div class="stat-box"><div class="num">∞</div><div class="lbl">Drill-Down Depth</div></div>
+        <div class="stat-box"><div class="num">3×</div><div class="lbl">Redundant Hosting</div></div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(6,182,212,.1);color:var(--cyan);">📊</div>
           <h3>The Command Center Dashboard</h3>
-          <p>Nine live metric cards at a glance — Live Users, Active Tests, Empty Silos, Stopped Machines, Carton Waste, Laminate Waste, QC Sachet Checks, Procurement, Production. Click any card to drill down into details. Know the health of your factory in under five seconds.</p>
+          <p>Nine live metric cards at a glance: <strong>Live Users</strong> (green pulse, clickable for super_admin → Active Users), <strong>Level 9 Tests</strong> (clickable → Level 9 Exec), <strong>BOT Tests</strong> (clickable → BOT Exec), <strong>Empty Silos</strong> (cross-shift count, red pulse if >0, clickable → Empty Silos Report), <strong>Stopped Issues</strong> (cross-shift count, red pulse, clickable → Stopped Machines Report), <strong>Carton Waste</strong> (this shift wasted + waste%, color-coded, clickable → Carton Waste Report), <strong>Laminate Waste</strong> (this shift waste kg + waste%, color-coded, clickable → Laminate Waste Report), <strong>Pallet Transfer</strong> (this shift cartons, clickable → Pallet Transfer Report), <strong>QC Sachet Checks</strong> (SW/BI/CI/Total counts, clickable for super_admin/qc_manager → QC Sachet Report). Welcome banner with user name, email, systemRole, department categories. Quick Actions filtered by roles. Categories derived from <code>config.departmentRoles</code> (not hardcoded).</p>
+          <div class="feature-tags"><span class="feature-tag">Dashboard</span><span class="feature-tag">9 Cards</span><span class="feature-tag">Role-Based</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-1" style="--accent:#00BCD4;">
-          <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">📈</div>
-          <h3>Executive Dashboards</h3>
-          <p>Beautiful trend charts and density distribution grids for both Level 9 and BOT production lines. See shift performance at a glance, spot problems before they escalate, and track every metric that matters to management.</p>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(6,182,212,.1);color:var(--cyan);">📈</div>
+          <h3>Executive Dashboards — Level 9 &amp; BOT</h3>
+          <p>Header badges: Mode, Shift, Date, Tests count, QC Staff, Team, Last Test time. Large current density display with status indicator (normal/low/high). <strong>Level 9:</strong> MachineGrid showing machine status for latest test's density. 5 approval buttons (Buggy Supervisor, PLC Operator, Production Manager, QC Manager, QC Supervisor) — each checks user's <code>actionRoles</before> allowing click. Approved buttons show approver name + green styling. Density Trend Chart (line chart, last 10 tests via Chart.js). Recent Tests Table. Approval confirmation modal shows <code>userFullName</code> (no manual input). Broadcast on approval success. <strong>BOT:</strong> 4 approval buttons (no Buggy Supervisor). Table shows Flow instead of Fragrance. Floating switch buttons between modes.</p>
+          <div class="feature-tags"><span class="feature-tag">Executive</span><span class="feature-tag">Charts</span><span class="feature-tag">Approval</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-2" style="--accent:#00BCD4;">
-          <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">✍️</div>
-          <h3>Digital Shift Sign-Off</h3>
-          <p>No more paper sign-off sheets. Every shift requires digital approval from both a QC Supervisor and a Line Leader. Approvals are timestamped, recorded, broadcast to the Command Center, and visible to management.</p>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(16,185,129,.1);color:var(--emerald);">✍️</div>
+          <h3>Digital Shift Sign-Off — No More Paper</h3>
+          <p>Every shift requires digital approval from both a QC Supervisor and a Line Leader. Approvals are timestamped, recorded in <code>shift_approvals</code>, broadcast to the Command Center, and visible to management. Doc ID pattern: <code>{mode}_{SHIFT}_{DATE}</code> (e.g., <code>level9_DAY_2026-06-09</code>). Approver keys are camelCase (<code>buggySupervisor</code>, <code>plcOperator</code>, …). Shift boundaries: Day 07:00–18:59, Night 19:00–06:59 (configurable). Night shift dates roll back: tests at 2AM belong to previous day's shift.</p>
+          <div class="feature-tags"><span class="feature-tag">Compliance</span><span class="feature-tag">Digital Sign-Off</span><span class="feature-tag">Broadcast</span></div>
         </div>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card reveal reveal-delay-3" style="--accent:#00BCD4;">
-          <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">📋</div>
-          <h3>QC Density Report</h3>
-          <p>Filter by date, shift, and team. View pass/fail rates with visual line charts and doughnut charts. Print professional reports or export to CSV for external audits and management reviews.</p>
-        </div>
-        <div class="feature-card reveal reveal-delay-4" style="--accent:#00BCD4;">
-          <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">🛢️</div>
-          <h3>Empty Silos &amp; Stopped Machines Reports</h3>
-          <p>Dedicated manager reports for empty silos and stopped machines. Color-coded machine grids, refill counters with buggy numbers, 4-color machine state tracking, and complete shift history for root cause analysis.</p>
-        </div>
-        <div class="feature-card reveal" style="--accent:#00BCD4;">
-          <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">📊</div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(124,77,255,.1);color:#7C4DFF;">📊</div>
           <h3>Production Variance Dashboard</h3>
-          <p>Real-time cost vs actual, yield variance, margin analysis. Ingredient-level and SKU-level breakdowns. Charts and summary cards. Export to CSV/PDF for Monday meetings.</p>
+          <p>Real-time cost vs actual, yield variance, margin analysis. Ingredient-level and SKU-level breakdowns. Charts and summary cards. Export to CSV/PDF for Monday meetings. Accessible from Command Center quick actions and <code>/production-variance</code> route. Filter by date, BOM, status. Variance modal also available from Production Orders list (📊 Variance button on completed orders) — same charts, tables, exports without leaving the list.</p>
+          <div class="feature-tags"><span class="feature-tag">Variance</span><span class="feature-tag">Export</span><span class="feature-tag">Modal Access</span></div>
         </div>
-        <div class="feature-card reveal reveal-delay-1" style="--accent:#00BCD4;">
-          <div class="feature-icon" style="background:rgba(0,188,212,0.1);color:#00BCD4;">📉</div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(6,182,212,.1);color:var(--cyan);">📉</div>
           <h3>Cost Trend Dashboard</h3>
-          <p>Historical cost tracking per BOM, ingredient, and SKU. Time range filters, sortable tables. See how your margins and yields trend over weeks and months. Data-driven decisions for continuous improvement.</p>
+          <p>Historical cost tracking per BOM, ingredient, and SKU. Time range filters (7/30/90/all days). Three views: By BOM (runs, avg cost/kg, avg margin%, avg yield%, total revenue, total profit), By Ingredient (runs, avg cost/kg, avg planned/actual cost, avg variance%, total qty used), By SKU (runs, total cartons, avg cost/carton, avg revenue/carton, avg margin%, total revenue, total profit). Sortable tables. On-the-fly variance calculation from completed orders. For Production Manager, QC Manager, Finance Manager, Packaging Manager roles.</p>
+          <div class="feature-tags"><span class="feature-tag">Trends</span><span class="feature-tag">Decision Support</span><span class="feature-tag">3 Views</span></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(245,158,11,.1);color:var(--amber);">📋</div>
+          <h3>QC Density &amp; Operational Reports</h3>
+          <p><strong>QC Density Report:</strong> Filter by date, shift, team. Density trend line chart, High/Low distribution doughnut chart, full data table. Print (landscape A4) / Export CSV. <strong>Empty Silos Report:</strong> Color-coded machine grid, refill counters with buggy numbers, human-readable empty duration. <strong>Stopped Machines Report:</strong> 4-color state grid, complete issue resolution history. <strong>Carton/Laminate/Pallet Transfer Reports:</strong> Cross-shift comparison, charts, CSV export, print styles with white chart backgrounds.</p>
+          <div class="feature-tags"><span class="feature-tag">Reports</span><span class="feature-tag">Print/CSV</span><span class="feature-tag">Cross-Shift</span></div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Architecture Deep Dive -->
-  <section class="section" id="why">
-    <div class="section-inner">
-      <div class="reveal"><span class="section-label">Why It's Built the Way It Is</span></div>
-      <h2 class="section-title reveal reveal-delay-1">Not a Demo. Not a Prototype.<br/>A Production System That Works.</h2>
-      <p class="section-desc reveal reveal-delay-2">
-        This is not outsourced. Not assembled from off-the-shelf parts. A single architect built<br/>
-        this from the ground up — and can maintain, evolve, and scale it without a team of developers.
-      </p>
-      <div class="arch-container">
-        <div class="arch-item reveal"><div class="icon">⚛️</div><h4>Modern, Fast Technology</h4><p>The latest version of React and a build system optimized for speed. Pages load instantly, updates happen without refresh.</p></div>
-        <div class="arch-item reveal reveal-delay-1"><div class="icon">🔒</div><h4>Enterprise-Grade Security</h4><p>Firebase authentication with configurable access controls. Data is encrypted in transit and at rest. Only authorized users see what they should.</p></div>
-        <div class="arch-item reveal reveal-delay-2"><div class="icon">🎨</div><h4>Premium Look and Feel</h4><p>Dark-themed professional interface that looks as good in the boardroom as it does on the factory floor. Print-ready reports for meetings.</p></div>
-        <div class="arch-item reveal reveal-delay-3"><div class="icon">📈</div><h4>Beautiful Visual Reports</h4><p>Bar charts, line charts, and donut charts that make data easy to understand. No training required — executives can read them instantly.</p></div>
-        <div class="arch-item reveal reveal-delay-4"><div class="icon">☁️</div><h4>Cloud-Hosted, Zero Maintenance</h4><p>No servers to manage. No software to install. Push updates automatically. The system runs on Firebase, GitHub Pages, AND Cloudflare Workers Pages — three redundant platforms at once. If any network blocks one, another still loads: enterprise infrastructure at a fraction of the cost.</p></div>
-        <div class="arch-item reveal reveal-delay-4"><div class="icon">📱</div><h4>Works on Any Device, Anywhere</h4><p>Designed for desktop, tablet, and mobile. Staff enter data from the factory floor. Managers monitor from home, a hotel, or another continent. Open a browser and you're connected — no VPN, no special setup.</p></div>
+      <div class="callout co-info">
+        <span class="ic">🌍</span>
+        <div class="bd">
+          <div class="ct">Your Factory Travels With You</div>
+          <p>Three redundant hosting platforms: Firebase Hosting (primary), GitHub Pages (Actions), Cloudflare Workers Pages (tertiary — bypasses Nigerian carrier blocks). Cloudflare's edge network uses IP ranges that MTN, Airtel, Glo, 9mobile do not block, keeping the app reachable on ordinary local networks with no VPN workarounds. Open a browser and you're connected.</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Complete Module List -->
-  <section class="section" id="inventory">
-    <div class="section-inner">
-      <div class="reveal"><span class="section-label">Everything Included</span></div>
-      <h2 class="section-title reveal reveal-delay-1">The Complete Package —<br/>No Gaps, No Missing Pieces</h2>
-      <p class="section-desc reveal reveal-delay-2">
-        Every module listed here is already built, tested, and running. Nothing is "coming soon."<br/>
-        This is the full system — deployed and ready for your factory.<br/>
-        <span style="color:#00BCD4;font-weight:600;font-size:1rem;">And here's the best part: anything else you need, just ask. Payroll, sales, finance, custom reports — whatever your team dreams up, your in-house architect will build it.</span>
-      </p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;">
-        <div class="diff-item reveal"><div class="check">✓</div><div><strong>Command Center Dashboard</strong><span>9 live metric cards, each clickable. Real-time factory health in under 5 seconds. QC Sachet Command Center card shows live record counts per check type (SW/BI/CI) for all users; managers can link to reports.</span></div></div>
-        <div class="diff-item reveal reveal-delay-1"><div class="check">✓</div><div><strong>Powder Density Testing</strong><span>Dual-mode (Level 9 / BOT) with color-coded machine grid, buggy assignment, and 5-level validation.</span></div></div>
-        <div class="diff-item reveal reveal-delay-2"><div class="check">✓</div><div><strong>Level 9 Executive Dashboard</strong><span>Live density trends, shift approval flow, and machine grid matching.</span></div></div>
-        <div class="diff-item reveal reveal-delay-3"><div class="check">✓</div><div><strong>BOT Executive Dashboard</strong><span>Live BOT density trends, shift approval flow, and machine grid matching.</span></div></div>
-        <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>QC Sachet Production Checks</strong><span>3 check types per machine — String Weight, Bag Inspection, Carton Inspection. Configurable cooldowns, offline queues, round history. Quick Actions bar with machine selector and per-check-type shortcut buttons.</span></div></div>
-        <div class="diff-item reveal"><div class="check">✓</div><div><strong>QC Sachet Report</strong><span>Printable report with filters, 3-section tables, approver badges, and CSV export.</span></div></div>
-        <div class="diff-item reveal reveal-delay-1"><div class="check">✓</div><div><strong>Carton Waste Tracking</strong><span>Per-machine allocated/used/wasted, smart validation, 3-status grid, high-waste alerts.</span></div></div>
-        <div class="diff-item reveal reveal-delay-2"><div class="check">✓</div><div><strong>Laminate Waste Tracking</strong><span>Weight-based tracking with sac types, auto-calculated usage, offline queue.</span></div></div>
-        <div class="diff-item reveal reveal-delay-3"><div class="check">✓</div><div><strong>Carton Waste Report</strong><span>Bar/Line charts, per-machine breakdown, cross-shift comparison, CSV export, print.</span></div></div>
-        <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>Laminate Waste Report</strong><span>Full waste analytics with charts, per-machine tables, and boardroom-ready print layout.</span></div></div>
-        <div class="diff-item reveal"><div class="check">✓</div><div><strong>Empty Silos System</strong><span>Cross-shift live tracking, auto-refill detection, buggy assignment, broadcast alerts.</span></div></div>
-        <div class="diff-item reveal reveal-delay-1"><div class="check">✓</div><div><strong>Stopped Machines System</strong><span>Issue definitions, click-solve, start machine, 4-color state grid, append issues.</span></div></div>
-        <div class="diff-item reveal reveal-delay-2"><div class="check">✓</div><div><strong>Pallet Transfer</strong><span>Per-shift pallet tracking with gram/SKU selection, pallet count stepper, auto-calculated total cartons, per-gram summaries, and offline queue.</span></div></div>
-        <div class="diff-item reveal reveal-delay-3"><div class="check">✓</div><div><strong>Pallet Transfer Report</strong><span>7-day data with date/shift/gram/team filters, bar chart, doughnut chart, per-gram summary, detailed log, and Day vs Night comparison chart.</span></div></div>
-        <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>Machine Downtime Log</strong><span>Query downtime by date, shift, and machine — root cause analysis made simple.</span></div></div>
-        <div class="diff-item reveal reveal-delay-1"><div class="check">✓</div><div><strong>Empty Silos Report</strong><span>Manager report with color-coded grid, refill counters, and buggy numbers.</span></div></div>
-        <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>Stopped Machines Report</strong><span>Manager report with 4-color state grid and complete issue resolution history.</span></div></div>
-        <div class="diff-item reveal"><div class="check">✓</div><div><strong>QC Density Report</strong><span>Filter by date/shift/team. Line charts, doughnut charts, pass/fail rates, print/export.</span></div></div>
-        <div class="diff-item reveal reveal-delay-1"><div class="check">✓</div><div><strong>Targeted Broadcast Alerts</strong><span>3 alert levels, page-targeted, color-coded, auto-dismiss. Instant factory-wide communication.</span></div></div>
-        <div class="diff-item reveal reveal-delay-2"><div class="check">✓</div><div><strong>Live Presence Tracking</strong><span>Real-time online/offline status, current page tracking, heartbeat system.</span></div></div>
-        <div class="diff-item reveal reveal-delay-3"><div class="check">✓</div><div><strong>Shift-Wide Approval Workflow</strong><span>Dual approver (QC Supervisor + Line Leader), timestamped, broadcasted, badge display.</span></div></div>
-        <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>User Management</strong><span>Full CRUD, Firebase Auth, system roles, department access, approval powers, name management.</span></div></div>
-        <div class="diff-item reveal"><div class="check">✓</div><div><strong>Active Users Page</strong><span>Live table of all logged-in users with role, status, and current page.</span></div></div>
-        <div class="diff-item reveal reveal-delay-1"><div class="check">✓</div><div><strong>Employee Onboarding & Leave Management</strong><span>Complete digitization of paper Leave Request Form — Employee Roster, My Leave self-service, 3-stage approval chain (Supervisor → HOD → Head of HR), printable form fits one A4, Recall from leave, HR Lodge Leave, email notifications (7 events via Cloudflare Worker + Gmail SMTP). No leave purpose in emails.</span></div></div>
-        <div class="diff-item reveal reveal-delay-1" style="opacity:0.55;"><div class="check" style="background:rgba(255,255,255,0.1);color:#888;">🔄</div><div><strong>Employee Roster & Payroll</strong><span>Staff directory with role filtering and integrated payroll module. <em style="color:#aaa;">(Ready when you need it — your architect adds it on your timeline.)</em></span></div></div>
-        <div class="diff-item reveal reveal-delay-2"><div class="check">✓</div><div><strong>System Configuration Panel</strong><span>15-tab admin panel — machines, lines, gram specs, roles, global settings, QC, carton, laminate, pallet, approval chains, item master, warehouse master, vendor master, packaging costs, import/export/reset.</span></div></div>
-        <div class="diff-item reveal reveal-delay-3"><div class="check">✓</div><div><strong>Offline-First Architecture</strong><span>16+ independent queues, auto-sync on reconnect, zero data loss guarantee.</span></div></div>
-        <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>3-Tier Security (RBAC)</strong><span>System role, department roles, action roles. Emergency kiosk failover if auth goes down.</span></div></div>
-        <div class="diff-item reveal"><div class="check">✓</div><div><strong>Purchase Orders</strong><span>Multi-line PO creation, 3-step configurable approval, PDF generation, email notifications.</span></div></div>
-        <div class="diff-item reveal reveal-delay-1"><div class="check">✓</div><div><strong>Goods Receipt (GRN)</strong><span>Receive against PO, auto lot numbers, bin dropdown with live stock, 3-way match, credit note auto-draft.</span></div></div>
-        <div class="diff-item reveal reveal-delay-2"><div class="check">✓</div><div><strong>Credit Notes</strong><span>Auto-draft from shortfall, lifecycle (Draft→Sent→Accepted→Applied), Finance accept on behalf of vendor, PDF.</span></div></div>
-        <div class="diff-item reveal reveal-delay-3"><div class="check">✓</div><div><strong>Stock Transfers</strong><span>Any warehouse → any warehouse, two-step confirm (issue + receive), lot/bin selection, immutable ledger.</span></div></div>
-        <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>Bin View</strong><span>Real-time stock per bin, adaptive fetching, queries both incoming &amp; outgoing ledger entries.</span></div></div>
-        <div class="diff-item reveal"><div class="check">✓</div><div><strong>BOMs / Recipes</strong><span>Versioned, ingredients with kg/batch, yield%, 2-step approval, clone, activate, live batch calc, view recipe modal.</span></div></div>
-        <div class="diff-item reveal reveal-delay-1"><div class="check">✓</div><div><strong>Production Orders</strong><span>Create from BOM, per-ingredient bin selection, live batch calc, output lot auto-gen, packing plan sliders (7 SKUs), live revenue/profit/margin.</span></div></div>
-        <div class="diff-item reveal reveal-delay-2"><div class="check">✓</div><div><strong>Record Actuals</strong><span>Live yield display (ingredients, output, losses, vs BOM yield, status badges), lot auto-gen per ingredient.</span></div></div>
-        <div class="diff-item reveal reveal-delay-3"><div class="check">✓</div><div><strong>Packing Actuals</strong><span>Per shift/team/SKU, auto-calculated planned sachets/cartons, variance %, save for variance analysis.</span></div></div>
-        <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>Production Variance</strong><span>Raw material + packing variance tables, charts (bar, doughnut), summary cards, CSV/PDF export.</span></div></div>
-        <div class="diff-item reveal"><div class="check">✓</div><div><strong>Cost Trend Dashboard</strong><span>Time filters, 3 view modes (BOM/Ingredient/SKU), sortable tables, on-the-fly variance calculation.</span></div></div>
-        <div class="diff-item reveal reveal-delay-1"><div class="check">✓</div><div><strong>Configurable Approval Engine</strong><span>Generic engine, per flow type (PO/GRN/Transfer/BOM/ProdOrder/Packing), toggle ON/OFF, add/remove/reorder steps.</span></div></div>
-        <div class="diff-item reveal reveal-delay-2"><div class="check">✓</div><div><strong>Master Data</strong><span>Items, Warehouses, Bins, Vendors — separate Firestore collections with CRUD + auto bin grid (~1,500 bins).</span></div></div>
-        <div class="diff-item reveal reveal-delay-3"><div class="check">✓</div><div><strong>Packaging Costs + Selling Prices</strong><span>Per SKU: carton cost, pieces per carton, selling price per carton. Used in production cost summary &amp; variance.</span></div></div>
-        <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>Dashboard Variance Widgets</strong><span>4 cards: Cost Variance, Yield Variance, Margin Variance, Alerts — for production managers on Command Center.</span></div></div>
+    <!-- 11 ARCHITECTURE -->
+    <section id="arch">
+      <h2><span class="num">11</span>Architecture — Why It's Built This Way</h2>
+      <p class="lede">This is not outsourced. Not assembled from off-the-shelf parts. A single architect built this from the ground up — and can maintain, evolve, and scale it without a team of developers.</p>
+
+      <div class="arch-grid">
+        <div class="arch-item"><div class="icon">⚛️</div><h4>Modern Stack</h4><p>React 19 + Vite + Tailwind + Firebase Firestore V9 + Chart.js + Three.js. Build system optimised for speed. Pages load instantly.</p></div>
+        <div class="arch-item"><div class="icon">🔒</div><h4>3-Tier RBAC</h4><p>System Role (super_admin bypass) → Department Roles (page access) → Action Roles (button powers). All runtime-configurable in System Config. Ghost Admin failover.</p></div>
+        <div class="arch-item"><div class="icon">📡</div><h4>Offline-First Engine</h4><p>16+ independent localStorage queues. Registry-driven auto-sync (<code>offlineModules.js</code>). IndexedDB persistence keeps <code>onSnapshot</code> working offline. Zero data loss by design.</p></div>
+        <div class="arch-item"><div class="icon">🔄</div><h4>Real-Time Everywhere</h4><p>All data fetching uses <code>onSnapshot</code> for live updates. Components return unsubscribe functions in cleanup. No manual refresh buttons needed.</p></div>
+        <div class="arch-item"><div class="icon">☁️</div><h4>Triple-Redundant Deploy</h4><p>Push to main → GitHub Actions builds → deploys to Firebase + GitHub Pages + Cloudflare Workers Pages simultaneously. Three platforms, one codebase.</p></div>
+        <div class="arch-item"><div class="icon">🧪</div><h4>Test-Driven</h4><p>307 unit tests (Vitest + jsdom). Covers: shift boundaries, validation math, approval engine (17 tests), stock ledger, variance calculations, BOM versioning, queue mechanics, Firestore rules guard. New pure logic must ship with tests.</p></div>
+        <div class="arch-item"><div class="icon">📱</div><h4>Any Device, Anywhere</h4><p>Responsive dark theme. Works on desktop, tablet, mobile. Staff enter data from factory floor. Managers monitor from anywhere. No VPN needed — Cloudflare route stays open on Nigerian networks.</p></div>
       </div>
-    </div>
-  </section>
 
-  <!-- Why Hire the Architect -->
-  <section class="section" id="reasons">
-    <div class="section-inner">
-      <div class="reveal"><span class="section-label">Why Hire the Architect</span></div>
-      <h2 class="section-title reveal reveal-delay-1">What Makes This<br/>a Strategic Investment</h2>
-      <p class="section-desc reveal reveal-delay-2">
-        This isn't about software. It's about business continuity, operational efficiency,<br/>
-        and having a single person who owns your entire digital factory operation.<br/><br/>
-        <strong style="color:#00E676;">Getting actionable data that helps you make important decisions doesn't have to be hard.</strong><br/>
-        <span style="color:#aaa;">This app does the hard work so you don't have to. And the architect behind it is the person who makes sure it keeps delivering.</span><br/><br/>
-        <strong style="color:#00BCD4;">This architect is on your team. On your side. Together, you win — every single day.</strong>
-      </p>
-      <p class="reveal reveal-delay-3" style="text-align:center;margin-bottom:40px;">
-        <a href="https://wa.me/2347053331253" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:10px 24px;background:rgba(0,230,118,0.1);border:1px solid rgba(0,230,118,0.3);border-radius:100px;color:#00E676;text-decoration:none;font-weight:600;font-size:14px;">💬 Reach Dammie (Optimus) Ayodele on WhatsApp →</a>
-        <span style="margin:0 12px;color:#444;">or</span>
-        <a href="tel:+2347053331253" style="display:inline-flex;align-items:center;gap:8px;padding:10px 24px;background:rgba(124,77,255,0.1);border:1px solid rgba(124,77,255,0.3);border-radius:100px;color:#7C4DFF;text-decoration:none;font-weight:600;font-size:14px;">📞 Call +234 705 333 1253</a>
-      </p>
-      <div class="diff-grid">
-        <div class="diff-item reveal"><div class="check">✓</div><div><strong>Zero Data Loss, Even Offline</strong><span>Factory internet goes down. Work never stops. The system saves everything locally and syncs when the connection returns. No lost production data, no duplicate entry, no frustrated staff.</span></div></div>
-        <div class="diff-item reveal reveal-delay-1"><div class="check">✓</div><div><strong>Boardroom-Ready Reports</strong><span>Walk into any meeting with printed, verified data. PDF and CSV exports for every report. Charts that look professional, not like a spreadsheet screenshot.</span></div></div>
-        <div class="diff-item reveal reveal-delay-2"><div class="check">✓</div><div><strong>Complete Ownership — No Licensing Fees</strong><span>No per-user fees, no surprise price increases, no vendor lock-in. You own the code, the data, and the architecture. Your architect maintains it for you.</span></div></div>
-        <div class="diff-item reveal reveal-delay-3"><div class="check">✓</div><div><strong>Built for Scale</strong><span>Add machines, lines, users, warehouses, SKUs instantly. The system grows with your factory — no re-platforming needed.</span></div></div>
-        <div class="diff-item reveal reveal-delay-4"><div class="check">✓</div><div><strong>Nigeria-Network Ready</strong><span>Cloudflare Workers deployment means the app loads on MTN, Airtel, Glo, 9mobile — no VPN needed. Your team connects from anywhere.</span></div></div>
-        <div class="diff-item reveal"><div class="check">✓</div><div><strong>Single Point of Accountability</strong><span>One architect. One codebase. One person who understands every layer — from Firestore rules to Three.js animations to the approval chain logic. No finger-pointing.</span></div></div>
+      <div class="highlight-box">
+        <div class="hb-title">Single Source of Truth for Configuration</div>
+        <div class="hb-text">All runtime configuration lives in <code>config/settings</code> (single Firestore document) — machines, lines, gram specs, roles, approval chains, packaging costs, waste thresholds, pallet defaults. The <code>ConfigContext</code> provides a live subscription with <code>DEFAULT_CONFIG</code> fallback. System Config UI has 15 tabs (Machines, Lines, Gram Specs, Roles, Global Settings, QC Settings, Carton Waste, Laminate Waste, Pallet Transfer, Approval Chains, Item Master, Warehouse Master, Vendor Master, Packaging Costs, Import/Export). Export/Import JSON backup. Reset to 30-machine factory defaults. No code changes for day-to-day config.</div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Contact CTA -->
-  <section class="cta-section" id="contact">
-    <div class="section-inner">
-      <div class="reveal"><span class="section-label">Ready to Start</span></div>
-      <h2 class="reveal reveal-delay-1">Your Factory Deserves<br/>Its Own Operating System</h2>
-      <p class="reveal reveal-delay-2" style="max-width:700px;margin:0 auto 40px;">
-        Not a generic ERP. Not a consultant's template. A system built around <strong>your</strong> machines,<br/>
-        <strong>your</strong> shifts, <strong>your</strong> people, <strong>your</strong> decisions.
-      </p>
-      <div class="reveal reveal-delay-3" style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;">
-        <a href="https://wa.me/2347053331253" target="_blank" class="btn btn-primary" style="font-size:1.1rem;padding:18px 40px;">💬 Start the Conversation on WhatsApp</a>
-        <a href="tel:+2347053331253" class="btn btn-outline" style="font-size:1.1rem;padding:18px 40px;">📞 Call +234 705 333 1253</a>
+    <!-- 12 COMPLETE MODULE LIST -->
+    <section id="complete">
+      <h2><span class="num">12</span>The Complete Package — 22 Modules, Zero Gaps</h2>
+      <p class="lede">Every module listed here is already built, tested, and running. Nothing is "coming soon." This is the full system — deployed and ready for your factory.</p>
+
+      <div class="module-list">
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Command Center Dashboard</strong><span>9 live metric cards, each clickable. Real-time factory health in under 5 seconds.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Powder Density Testing</strong><span>Dual-mode (Level 9 / BOT) with color-coded machine grid, buggy assignment, 5-level validation.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Level 9 Executive Dashboard</strong><span>Live density trends, shift approval flow, machine grid matching.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>BOT Executive Dashboard</strong><span>Live BOT density trends, shift approval flow, machine grid matching.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>QC Sachet Production Checks</strong><span>3 check types per machine — String Weight, Bag Inspection, Carton Inspection. Configurable cooldowns, offline queues, round history. Quick Actions bar.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>QC Sachet Report</strong><span>Printable report with filters, 3-section tables, approver badges, CSV export.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Carton Waste Tracking</strong><span>Per-machine allocated/used/wasted, smart validation, 3-status grid, high-waste alerts.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Laminate Waste Tracking</strong><span>Weight-based with sac types, auto-calculated usage, offline queue.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Carton Waste Report</strong><span>Bar/Line charts, per-machine breakdown, cross-shift comparison, CSV export, print.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Laminate Waste Report</strong><span>Full waste analytics with charts, per-machine tables, boardroom-ready print.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Empty Silos System</strong><span>Cross-shift live tracking, auto-refill detection, buggy assignment, broadcast alerts.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Stopped Machines System</strong><span>Issue definitions, click-solve, start machine, 4-color state grid, append issues.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Pallet Transfer</strong><span>Per-shift tracking, gram/SKU selection, pallet count stepper, auto-calculated cartons, offline queue.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Pallet Transfer Report</strong><span>7-day data, Day vs Night chart, per-gram summaries, detailed log.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Machine Downtime Log</strong><span>Query downtime by date, shift, machine — root cause analysis.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Purchase Orders</strong><span>Multi-line PO creation, 3-step configurable approval, PDF generation, email notifications.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Goods Receipt (GRN)</strong><span>Receive against PO, auto lot numbers, bin dropdown with live stock, 3-way match, credit note auto-draft.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Credit Notes</strong><span>Auto-draft from shortfall, lifecycle (Draft→Sent→Accepted→Applied), Finance accept on behalf of vendor, PDF.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Stock Transfers</strong><span>Any warehouse → any warehouse, two-step confirm (issue + receive), lot/bin selection, immutable ledger.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Bin View</strong><span>Real-time stock per bin, adaptive fetching, queries both incoming &amp; outgoing ledger entries.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>BOMs / Recipes</strong><span>Versioned, ingredients with kg/batch, yield%, 2-step approval, clone, activate, live batch calc, view recipe modal.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Production Orders</strong><span>Create from BOM, per-ingredient bin selection, live batch calc, output lot auto-gen, packing plan sliders (7 SKUs), live revenue/profit/margin.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Record Actuals</strong><span>Live yield display (ingredients, output, losses, vs BOM yield, status badges), lot auto-gen per ingredient.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Packing Actuals</strong><span>Per shift/team/SKU, auto-calculated planned sachets/cartons, variance %, save for variance analysis.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Production Variance</strong><span>Raw material + packing variance tables, charts (bar, doughnut), summary cards, CSV/PDF export.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Cost Trend Dashboard</strong><span>Time filters, 3 view modes (BOM/Ingredient/SKU), sortable tables, on-the-fly variance calculation.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Configurable Approval Engine</strong><span>Generic engine, per flow type (PO/GRN/Transfer/BOM/ProdOrder/Packing), toggle ON/OFF, add/remove/reorder steps.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Master Data</strong><span>Items, Warehouses, Bins, Vendors — separate Firestore collections with CRUD + auto bin grid (~1,500 bins).</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Packaging Costs + Selling Prices</strong><span>Per SKU: carton cost, pieces per carton, selling price per carton. Used in production cost summary &amp; variance.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Dashboard Variance Widgets</strong><span>4 cards: Cost Variance, Yield Variance, Margin Variance, Alerts — for production managers on Command Center.</span></div></div>
+        <div class="module-item"><div class="module-check">✓</div><div class="content"><strong>Employee Onboarding & Leave</strong><span>Employee Roster, My Leave self-service, 3-stage approval chain, printable A4 form, Recall, HR Lodge, 7 email events.</span></div></div>
       </div>
-      <p class="reveal reveal-delay-4" style="margin-top:40px;color:#666;font-size:0.9rem;">Engr. Damilare Paul Ayodele (Dammie Optimus Solutions) · Lagos, Nigeria</p>
-    </div>
-  </section>
 
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js"}}</script>
-  <script type="module">
-  import * as THREE from 'three';
+      <div class="callout co-good">
+        <span class="ic">🎯</span>
+        <div class="bd">
+          <div class="ct">And Here's the Best Part</div>
+          <p>Anything else you need — just ask. Payroll, sales, finance, custom reports, maintenance scheduling, inventory forecasting — whatever your team dreams up, your in-house architect will build it. The list above is what's <em>already done</em>; the roadmap is whatever you decide next.</p>
+        </div>
+      </div>
+    </section>
 
-  // ── Three.js Factory Scene ──
-  const canvas = document.getElementById('three-canvas');
-  const w = window.innerWidth, h = window.innerHeight;
-  const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x0a0a0f, 0.0015);
-  const camera = new THREE.PerspectiveCamera(55, w/h, 0.1, 500);
-  camera.position.set(0, 18, 42);
-  camera.lookAt(0, 0, 0);
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setSize(w, h);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.2;
-  canvas.appendChild(renderer.domElement);
+    <!-- 13 WHY HIRE THE ARCHITECT -->
+    <section id="why-hire">
+      <h2><span class="num">13</span>Why Hire the Architect</h2>
+      <p class="lede">This isn't about software. It's about business continuity, operational efficiency, and having a single person who owns your entire digital factory operation.</p>
 
-  // Lights
-  const ambient = new THREE.AmbientLight(0x112244, 0.4);
-  scene.add(ambient);
-  const dir = new THREE.DirectionalLight(0xffffff, 1.2);
-  dir.position.set(10, 30, 20);
-  scene.add(dir);
-  const fill = new THREE.DirectionalLight(0x00BCD4, 0.3);
-  fill.position.set(-15, 10, -10);
-  scene.add(fill);
-  const rim = new THREE.DirectionalLight(0x00E676, 0.2);
-  rim.position.set(0, -20, 10);
-  scene.add(rim);
+      <div class="highlight-box">
+        <div class="hb-title">Getting Actionable Data Doesn't Have to Be Hard</div>
+        <div class="hb-text">This app does the hard work so you don't have to. And the architect behind it is the person who makes sure it keeps delivering. This architect is on your team. On your side. Together, you win — every single day.</div>
+      </div>
 
-  // Ground
-  const groundGeo = new THREE.PlaneGeometry(120, 120);
-  const groundMat = new THREE.MeshStandardMaterial({
-    color: 0x080810,
-    roughness: 0.9,
-    metalness: 0.1,
-    transparent: true,
-    opacity: 0.6
-  });
-  const ground = new THREE.Mesh(groundGeo, groundMat);
-  ground.rotation.x = -Math.PI/2;
-  ground.position.y = -2;
-  scene.add(ground);
+      <div class="reason-grid">
+        <div class="reason-item"><div class="check">✓</div><div class="content"><strong>Zero Data Loss, Even Offline</strong><span>Factory internet goes down. Work never stops. The system saves everything locally and syncs when the connection returns. No lost production data, no duplicate entry, no frustrated staff.</span></div></div>
+        <div class="reason-item"><div class="check">✓</div><div class="content"><strong>Boardroom-Ready Reports</strong><span>Walk into any meeting with printed, verified data. PDF and CSV exports for every report. Charts that look professional, not like a spreadsheet screenshot.</span></div></div>
+        <div class="reason-item"><div class="check">✓</div><div class="content"><strong>Complete Ownership — No Licensing Fees</strong><span>No per-user fees, no surprise price increases, no vendor lock-in. You own the code, the data, and the architecture. Your architect maintains it for you.</span></div></div>
+        <div class="reason-item"><div class="check">✓</div><div class="content"><strong>Built for Scale</strong><span>Add machines, lines, users, warehouses, SKUs instantly. The system grows with your factory — no re-platforming needed.</span></div></div>
+        <div class="reason-item"><div class="check">✓</div><div class="content"><strong>Nigeria-Network Ready</strong><span>Cloudflare Workers deployment means the app loads on MTN, Airtel, Glo, 9mobile — no VPN needed. Your team connects from anywhere.</span></div></div>
+        <div class="reason-item"><div class="check">✓</div><div class="content"><strong>Single Point of Accountability</strong><span>One architect. One codebase. One person who understands every layer — from Firestore rules to Three.js animations to the approval chain logic. No finger-pointing.</span></div></div>
+        <div class="reason-item"><div class="check">✓</div><div class="content"><strong>Delivered in 9 Weeks</strong><span>22 modules, 307 tests, zero software cost, built alongside full QC duties. Proof of capability and ownership mindset, not just promises.</span></div></div>
+        <div class="reason-item"><div class="check">✓</div><div class="content"><strong>Financial Core Architected</strong><span>GL, AP/AR, Cost Accounting, Reporting, Nigerian Compliance — spec'd, data-modelled, ready to begin. 25-week roadmap, 2 engineers.</span></div></div>
+      </div>
+    </section>
 
-  // Grid
-  const grid = new THREE.GridHelper(80, 40, 0x00BCD4, 0x00E676);
-  grid.position.y = -1.9;
-  grid.material.transparent = true;
-  grid.material.opacity = 0.15;
-  scene.add(grid);
+    <!-- 14 CONTACT -->
+    <section id="contact">
+      <div class="contact-cta">
+        <h2>Your Factory Deserves<br>Its Own Operating System</h2>
+        <p>Not a generic ERP. Not a consultant's template. A system built around <strong>your</strong> machines, <strong>your</strong> shifts, <strong>your</strong> people, <strong>your</strong> decisions.</p>
+        <div class="contact-row">
+          <a class="btn-primary" href="https://wa.me/2347053331253" target="_blank" rel="noopener">💬 Start the Conversation on WhatsApp</a>
+          <a class="btn-secondary" href="tel:+2347053331253">📞 Call +234 705 333 1253</a>
+        </div>
+        <p style="margin-top: 24px; color: var(--text-3); font-size: 13px;">Engr. Damilare Paul Ayodele (Dammie Optimus Solutions) · Lagos, Nigeria</p>
+        <p style="margin-top: 8px; color: var(--text-3); font-size: 12px;">Live System: <a href="https://starium-app.dammieoptimus.workers.dev/" target="_blank" rel="noopener">starium-app.dammieoptimus.workers.dev</a> · GitHub: <a href="https://github.com/EngrDammie/starium-app" target="_blank" rel="noopener">github.com/EngrDammie/starium-app</a></p>
+      </div>
+    </section>
 
-  // Factory Buildings
-  const buildings = [];
-  function createBuilding(x, z, w, d, h, color, emissiveIntensity = 0.08) {
-    const geo = new THREE.BoxGeometry(w, h, d);
-    const mat = new THREE.MeshStandardMaterial({
-      color, roughness: 0.6, metalness: 0.3,
-      emissive: color, emissiveIntensity,
-      transparent: true, opacity: 0.7
-    });
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.set(x, h/2-2, z);
-    scene.add(mesh);
-    const edges = new THREE.EdgesGeometry(geo);
-    const edgeMat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.12 });
-    const line = new THREE.LineSegments(edges, edgeMat);
-    line.position.copy(mesh.position);
-    scene.add(line);
-    buildings.push({ mesh, line, baseY: h/2-2 });
-    return mesh;
-  }
+  </main>
+</div>
+</div>
 
-  const layout = [
-    [-16, -10, 5, 5, 6, 0x00BCD4],
-    [-6, -10, 5, 5, 5, 0x00BCD4],
-    [4, -10, 5, 5, 7, 0x00BCD4],
-    [14, -10, 5, 5, 5, 0x00BCD4],
-    [-16, 4, 5, 5, 7, 0x00E676],
-    [-6, 4, 5, 5, 5, 0x00E676],
-    [4, 4, 5, 5, 6, 0x00E676],
-    [14, 4, 5, 5, 5, 0x00E676],
-    [-16, -2, 8, 3, 4, 0x7C4DFF],
-    [12, -2, 8, 3, 4, 0x7C4DFF],
-  ];
-  layout.forEach(([x, z, w, d, h, c]) => createBuilding(x, z, w, d, h, c));
+<footer>
+  <div class="fgrid">
+    <span class="fnote">Built the way everything here is built — carefully, and to be used.</span>
+    <span class="fnote"><strong>Engr. Damilare Paul Ayodele</strong> · Dammie Optimus Solutions · Dec 2026</span>
+  </div>
+</footer>
 
-  // Silo towers
-  [-16, 0, 16].forEach((x, i) => {
-    const geo = new THREE.CylinderGeometry(1.8, 2.2, 8, 12);
-    const mat = new THREE.MeshStandardMaterial({ color: 0x00BCD4, roughness: 0.5, metalness: 0.4, emissive: 0x00BCD4, emissiveIntensity: 0.06, transparent: true, opacity: 0.5 });
-    const m = new THREE.Mesh(geo, mat);
-    m.position.set(x, 2, -18+i*7);
-    scene.add(m);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.08, 8, 16), new THREE.MeshStandardMaterial({ color: 0x00BCD4, emissive: 0x00BCD4, emissiveIntensity: 0.2, transparent: true, opacity: 0.4 }));
-    ring.position.set(x, 5.8, -18+i*7);
-    ring.rotation.x = Math.PI/2;
-    scene.add(ring);
-  });
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="dosGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+  </defs>
+</svg>
 
-  // Conveyor belts
-  function createConveyor(x, z, length) {
-    const beltGeo = new THREE.BoxGeometry(length, 0.15, 0.8);
-    const beltMat = new THREE.MeshStandardMaterial({ color: 0x222233, roughness: 0.8, metalness: 0.2 });
-    const belt = new THREE.Mesh(beltGeo, beltMat);
-    belt.position.set(x, -1.6, z);
-    scene.add(belt);
-    for (let i = -length/2+0.5; i < length/2; i += 0.8) {
-      const seg = new THREE.Mesh(
-        new THREE.BoxGeometry(0.05, 0.08, 0.6),
-        new THREE.MeshStandardMaterial({ color: 0x00BCD4, emissive: 0x00BCD4, emissiveIntensity: 0.15, transparent: true, opacity: 0.3 })
-      );
-      seg.position.set(x+i, -1.5, z);
-      scene.add(seg);
+<script>
+// Theme toggle
+const themeBtn = document.getElementById('themeBtn');
+const themeIcon = document.getElementById('themeIcon');
+const themeLabel = document.getElementById('themeLabel');
+themeBtn?.addEventListener('click', () => {
+  const isLight = document.documentElement.dataset.theme === 'light';
+  document.documentElement.dataset.theme = isLight ? '' : 'light';
+  themeIcon.textContent = isLight ? '◐' : '☀';
+  themeLabel.textContent = isLight ? 'Light' : 'Dark';
+});
+
+// Print button
+document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+
+// Scroll progress
+const progress = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = (scrollTop / docHeight) * 100 + '%';
+});
+
+// TOC active link highlighting
+const tocLinks = document.querySelectorAll('.toc a:not(.back)');
+const sections = document.querySelectorAll('main section[id]');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      tocLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
     }
-  }
-  createConveyor(-10, -8, 12);
-  createConveyor(6, -8, 12);
-  createConveyor(-10, 0, 12);
-  createConveyor(6, 0, 12);
-
-  // Floating hexagons
-  const hexColors = [0x00E676, 0x00BCD4, 0x7C4DFF, 0xFF9800];
-  const hexes = [];
-  for (let i = 0; i < 30; i++) {
-    const size = 0.3 + Math.random() * 0.8;
-    const geo = new THREE.CylinderGeometry(size, size, size*0.15, 6);
-    const col = hexColors[i % hexColors.length];
-    const mat = new THREE.MeshStandardMaterial({
-      color: col, emissive: col, emissiveIntensity: 0.2,
-      transparent: true, opacity: 0.15 + Math.random() * 0.15,
-      roughness: 0.3, metalness: 0.5
-    });
-    const m = new THREE.Mesh(geo, mat);
-    const angle = Math.random() * Math.PI * 2;
-    const rad = 12 + Math.random() * 20;
-    m.position.set(Math.cos(angle) * rad, -2 + Math.random() * 8, Math.sin(angle) * rad);
-    m.rotation.x = Math.random() * Math.PI;
-    m.rotation.y = Math.random() * Math.PI;
-    scene.add(m);
-    hexes.push({ mesh: m, angle, rad, speed: 0.002 + Math.random() * 0.004, phase: Math.random() * Math.PI * 2, rotX: Math.random() * 0.005, rotY: Math.random() * 0.005, floatA: Math.random() * 0.5 + 0.2, floatF: 0.3 + Math.random() * 0.4 });
-  }
-
-  // Particles
-  const pc = 3000;
-  const pos = new Float32Array(pc * 3);
-  const cols = new Float32Array(pc * 3);
-  const sizes = new Float32Array(pc);
-  const pal = [new THREE.Color(0x00E676), new THREE.Color(0x00BCD4), new THREE.Color(0x7C4DFF), new THREE.Color(0x00E676).multiplyScalar(0.5)];
-  for (let i = 0; i < pc; i++) {
-    const r = 15 + Math.random() * 45;
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-    pos[i*3] = r * Math.sin(phi) * Math.cos(theta);
-    pos[i*3+1] = r * Math.sin(phi) * Math.sin(theta) - 2;
-    pos[i*3+2] = r * Math.cos(phi);
-    const c = pal[Math.floor(Math.random() * pal.length)];
-    cols[i*3] = c.r; cols[i*3+1] = c.g; cols[i*3+2] = c.b;
-    sizes[i] = 0.5 + Math.random() * 2;
-  }
-  const pGeo = new THREE.BufferGeometry();
-  pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  pGeo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
-  pGeo.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
-  const pTex = (() => {
-    const c = document.createElement('canvas'); c.width = 64; c.height = 64;
-    const ctx = c.getContext('2d');
-    const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    g.addColorStop(0, 'rgba(255,255,255,1)');
-    g.addColorStop(0.15, 'rgba(255,255,255,0.8)');
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 64, 64);
-    return new THREE.CanvasTexture(c);
-  })();
-  const pMat = new THREE.PointsMaterial({ size: 0.25, map: pTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, vertexColors: true, opacity: 0.4 });
-  const particles = new THREE.Points(pGeo, pMat);
-  scene.add(particles);
-
-  // Data nodes
-  const nodeMat = new THREE.MeshStandardMaterial({ color: 0x00E676, emissive: 0x00E676, emissiveIntensity: 0.3, transparent: true, opacity: 0.15, roughness: 0.2, metalness: 0.8 });
-  const nodes = [];
-  for (let i = 0; i < 12; i++) {
-    const geo = new THREE.OctahedronGeometry(0.2 + Math.random() * 0.2);
-    const m = new THREE.Mesh(geo, nodeMat);
-    const a = Math.random() * Math.PI * 2;
-    const rad = 10 + Math.random() * 15;
-    m.position.set(Math.cos(a) * rad, 1 + Math.random() * 6, Math.sin(a) * rad);
-    scene.add(m);
-    nodes.push({ mesh: m, angle: a, rad, speed: 0.001 + Math.random() * 0.003, phase: Math.random() * Math.PI * 2 });
-  }
-
-  // Mouse interaction
-  let mx = 0, my = 0;
-  document.addEventListener('mousemove', e => { mx = (e.clientX/w)*2-1; my = -(e.clientY/h)*2+1; });
-  document.addEventListener('touchmove', e => { const t = e.touches[0]; mx = (t.clientX/w)*2-1; my = -(t.clientY/h)*2+1; }, { passive: true });
-  window.addEventListener('resize', () => {
-    const w2 = window.innerWidth, h2 = window.innerHeight;
-    camera.aspect = w2/h2; camera.updateProjectionMatrix();
-    renderer.setSize(w2, h2);
   });
+}, { rootMargin: '-100px 0px -66%' });
+sections.forEach(sec => observer.observe(sec));
 
-  // Scroll reveal
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-  // Animate
-  let clock = new THREE.Clock();
-  function animate() {
-    const t = clock.getElapsedTime();
-    const orbitAngle = t * 0.04;
-    const orbitRadius = 42;
-    const baseX = Math.sin(orbitAngle) * orbitRadius * 0.3;
-    const baseZ = 42 - Math.abs(Math.sin(orbitAngle)) * 10 + Math.cos(orbitAngle) * 5;
-    camera.position.x += ((baseX + mx * 2) - camera.position.x) * 0.008;
-    camera.position.y += ((16 + my * 2) - camera.position.y) * 0.008;
-    camera.position.z += ((baseZ) - camera.position.z) * 0.008;
-    camera.lookAt(0, 0, 0);
-    particles.rotation.y = t * 0.012;
-    particles.rotation.x = Math.sin(t * 0.003) * 0.03;
-    hexes.forEach(h => {
-      h.angle += h.speed;
-      const yOff = Math.sin(t * h.floatF + h.phase) * h.floatA;
-      h.mesh.position.x = Math.cos(h.angle + t*0.001) * h.rad;
-      h.mesh.position.z = Math.sin(h.angle + t*0.001) * h.rad;
-      h.mesh.position.y = yOff;
-      h.mesh.rotation.x += h.rotX;
-      h.mesh.rotation.y += h.rotY;
-    });
-    nodes.forEach(n => {
-      n.angle += n.speed;
-      n.mesh.position.x = Math.cos(n.angle + t*0.002) * n.rad;
-      n.mesh.position.z = Math.sin(n.angle + t*0.002) * n.rad;
-      n.mesh.position.y = 6 + Math.sin(t*0.5 + n.phase) * 2;
-      n.mesh.rotation.x += 0.01;
-      n.mesh.rotation.y += 0.01;
-    });
-    renderer.render(scene, camera);
-    requestAnimationFrame(animate);
-  }
-  animate();
-  </script>
+// Toast demo (remove in production)
+setTimeout(() => {
+  const toast = document.createElement('div');
+  toast.className = 'toast show';
+  toast.textContent = 'Welcome to Starium Rafa ERP Platform Overview';
+  document.body.appendChild(toast);
+  setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 4000);
+}, 1000);
+</script>
 </body>
 </html>
