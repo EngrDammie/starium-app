@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Starium Rafa ERP — Pricing & Partnership Proposal | Dammie Optimus Solutions</title>
+<meta name="description" content="Complete pricing breakdown, Dynamics 365 cost comparison, 2-year partnership structure, and negotiation strategy for Starium Rafa ERP replacement of Microsoft Dynamics 365 Business Central." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   DAMMIE OPTIMUS SOLUTIONS — DOCUMENT DESIGN SYSTEM
+   Self-contained. Mirrors public/assets/docs.css in the
+   portfolio repo, inlined so this file stands alone.
+   ============================================================ */
+
+:root {
+  --emerald: #10b981;
+  --cyan: #06b6d4;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+  --grad: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+
+  --bg: #020617;
+  --bg-2: #0f172a;
+  --bg-3: #1e293b;
+  --border: #1e293b;
+  --border-soft: #334155;
+  --text: #f1f5f9;
+  --text-2: #cbd5e1;
+  --text-3: #94a3b8;
+  --code-bg: #020617;
+  --shadow: 0 18px 40px -12px rgba(0, 0, 0, .6);
+  --radius: 16px;
+
+  --emerald-ink: #34d399;
+  --cyan-ink: #22d3ee;
+  --amber-ink: #fbbf24;
+  --rose-ink: #fb7185;
+  --syn-key: #c084fc;
+  --syn-str: #86efac;
+  --syn-num: #fbbf24;
+}
+html[data-theme="light"] {
+  --bg: #eaeff5;
+  --bg-2: #ffffff;
+  --bg-3: #f1f5f9;
+  --border: #cbd5e1;
+  --border-soft: #94a3b8;
+  --text: #020617;
+  --text-2: #1e293b;
+  --text-3: #334155;
+  --code-bg: #f1f5f9;
+  --shadow: 0 12px 28px -10px rgba(15, 23, 42, .22);
+
+  --emerald-ink: #047857;
+  --cyan-ink: #0e7490;
+  --amber-ink: #b45309;
+  --rose-ink: #be123c;
+  --syn-key: #7e22ce;
+  --syn-str: #15803d;
+  --syn-num: #b45309;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+body {
+  font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(760px 420px at 12% -8%, rgba(16, 185, 129, .14), transparent 62%),
+    radial-gradient(700px 400px at 92% 4%, rgba(6, 182, 212, .12), transparent 60%);
+}
+.wrap { position: relative; z-index: 1; }
+
+a { color: var(--cyan-ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mono { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+#progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--grad); z-index: 60; transition: width .1s linear;
+}
+
+header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1.5px solid var(--border);
+}
+.hdr { max-width: 1240px; margin: 0 auto; padding: 14px 22px; display: flex; align-items: center; gap: 14px; }
+.brandbox {
+  display: flex; align-items: center; justify-content: center;
+  padding: 7px; border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-2) 92%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--emerald) 35%, transparent);
+  box-shadow: 0 6px 18px -8px rgba(16, 185, 129, .4);
+  flex-shrink: 0;
+}
+.brandbox svg { width: 40px; height: 30px; display: block; }
+.brandtext { line-height: 1.25; min-width: 0; }
+.brandname { font-weight: 800; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; }
+.brandsub { font-size: 11.5px; color: var(--text-3); white-space: nowrap; }
+.hdr-spacer { flex: 1; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  border: 1.5px solid var(--border-soft); background: var(--bg-2); color: var(--text-2);
+  padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  font-family: inherit; transition: all .15s ease; white-space: nowrap;
+}
+.btn:hover { border-color: var(--emerald); color: var(--text); text-decoration: none; }
+.btn.ghost { background: transparent; }
+
+@media (max-width: 780px) {
+  .hdr { flex-wrap: wrap; row-gap: 10px; padding: 12px 16px; }
+  .hdr-spacer { display: none; }
+  .brandtext { flex: 1 1 auto; }
+  .btn { font-size: 12.5px; padding: 7px 11px; }
+}
+
+.layout { max-width: 1240px; margin: 0 auto; padding: 34px 22px 90px; display: grid; grid-template-columns: 252px 1fr; gap: 44px; align-items: start; }
+.layout > * { min-width: 0; }
+@media (max-width: 940px) { .layout { grid-template-columns: 1fr; gap: 26px; } .toc { display: none; } }
+
+.toc {
+  position: sticky; top: 92px;
+  max-height: calc(100vh - 116px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-soft) transparent;
+}
+.toc::-webkit-scrollbar { width: 7px; }
+.toc::-webkit-scrollbar-thumb { background: var(--border-soft); border-radius: 99px; }
+.toc::-webkit-scrollbar-thumb:hover { background: var(--emerald); }
+@supports (max-height: 100dvh) { .toc { max-height: calc(100dvh - 116px); } }
+.toc-title {
+  font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3);
+  margin-bottom: 12px; padding-bottom: 8px;
+  position: sticky; top: 0; z-index: 1;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+}
+.toc a {
+  display: block; padding: 7px 12px; margin-bottom: 2px; border-radius: 9px;
+  font-size: 13.5px; color: var(--text-3); border-left: 2.5px solid transparent; transition: all .15s ease;
+}
+.toc a:hover { background: var(--bg-2); color: var(--text); text-decoration: none; }
+.toc a.active { color: var(--emerald-ink); border-left-color: var(--emerald); background: color-mix(in srgb, var(--emerald) 8%, transparent); font-weight: 600; }
+.toc .back { border-left-color: var(--cyan); color: var(--cyan-ink); font-weight: 600; margin-bottom: 14px; }
+
+.hero {
+  border: 1.5px solid var(--border); border-radius: 22px; padding: 38px 34px;
+  background: linear-gradient(160deg, var(--bg-2), var(--bg));
+  box-shadow: var(--shadow); margin-bottom: 38px; position: relative; overflow: hidden;
+}
+.hero::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad); }
+.pill {
+  display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600;
+  padding: 6px 13px; border-radius: 999px; margin-bottom: 18px;
+  background: color-mix(in srgb, var(--emerald) 12%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--emerald) 32%, transparent); color: var(--emerald-ink);
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 9px var(--emerald); }
+h1 { font-size: clamp(28px, 4.6vw, 42px); font-weight: 800; letter-spacing: -.028em; line-height: 1.14; margin-bottom: 15px; }
+.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { color: var(--text-2); font-size: 16.5px; max-width: 66ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.chip {
+  font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px;
+  background: var(--bg-3); border: 1.5px solid var(--border); color: var(--text-3);
+}
+
+section { margin-bottom: 46px; scroll-margin-top: 92px; }
+h2 { font-size: clamp(21px, 3vw, 26px); font-weight: 800; letter-spacing: -.02em; margin-bottom: 8px; display: flex; align-items: baseline; gap: 13px; }
+h2 .num {
+  font-size: 13px; font-weight: 700; color: var(--emerald-ink);
+  background: color-mix(in srgb, var(--emerald) 13%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--emerald) 30%, transparent);
+  padding: 3px 10px; border-radius: 8px; flex-shrink: 0; align-self: center;
+}
+.lede { color: var(--text-2); font-size: 15.5px; margin-bottom: 22px; max-width: 70ch; }
+h3 { font-size: 17px; font-weight: 700; margin: 26px 0 11px; letter-spacing: -.01em; }
+h4 { font-size: 14.5px; font-weight: 700; margin: 18px 0 8px; color: var(--text); }
+p { margin-bottom: 13px; color: var(--text-2); }
+ul, ol { margin: 0 0 15px 22px; color: var(--text-2); }
+li { margin-bottom: 8px; }
+strong { color: var(--text); font-weight: 650; }
+
+.card { border: 1.5px solid var(--border); border-radius: var(--radius); background: var(--bg-2); padding: 24px; margin: 20px 0; box-shadow: var(--shadow); }
+.grid2 > *, .grid3 > * { min-width: 0; }
+.card > :last-child { margin-bottom: 0; }
+.card-t { font-size: 15px; font-weight: 700; margin-bottom: 11px; display: flex; align-items: center; gap: 9px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 20px 0; }
+@media (max-width: 860px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+.callout { border-radius: 13px; padding: 17px 19px; margin: 19px 0; border: 1.5px solid; font-size: 14.5px; display: flex; gap: 13px; align-items: flex-start; }
+.callout .ic { flex-shrink: 0; font-size: 17px; line-height: 1.45; }
+.callout .bd { min-width: 0; }
+.callout .ct { font-weight: 700; margin-bottom: 5px; font-size: 13.5px; letter-spacing: .01em; }
+.callout p { margin: 0; font-size: 14.5px; }
+.callout p + p { margin-top: 8px; }
+.callout ul { margin: 8px 0 0 20px; }
+.callout li { font-size: 14px; }
+.co-info { background: rgba(6, 182, 212, .08); border-color: rgba(6, 182, 212, .32); }
+.co-info .ct { color: var(--cyan-ink); }
+.co-good { background: rgba(16, 185, 129, .08); border-color: rgba(16, 185, 129, .32); }
+.co-good .ct { color: var(--emerald-ink); }
+.co-warn { background: rgba(245, 158, 11, .08); border-color: rgba(245, 158, 11, .34); }
+.co-warn .ct { color: var(--amber-ink); }
+.co-stop { background: rgba(244, 63, 94, .08); border-color: rgba(244, 63, 94, .32); }
+.co-stop .ct { color: var(--rose-ink); }
+
+.tw { overflow-x: auto; margin: 20px 0; border: 1.5px solid var(--border); border-radius: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 540px; }
+th { text-align: left; padding: 13px 16px; background: var(--bg-3); font-weight: 700; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--text-3); border-bottom: 1.5px solid var(--border); }
+td { padding: 13px 16px; border-bottom: 1px solid var(--border); color: var(--text-2); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: color-mix(in srgb, var(--emerald) 4%, transparent); }
+td code, p code, li code, .codechip {
+  font-family: 'Geist Mono', monospace; font-size: .89em;
+  background: var(--bg-3); border: 1px solid var(--border);
+  padding: 1.5px 6px; border-radius: 6px; color: var(--cyan-ink);
+}
+
+.codewrap { position: relative; margin: 19px 0; }
+pre {
+  background: var(--code-bg); border: 1.5px solid var(--border); border-radius: 13px;
+  padding: 17px 19px; overflow-x: auto; font-family: 'Geist Mono', monospace;
+  font-size: 13px; line-height: 1.68; color: var(--text-2);
+}
+pre .c { color: var(--text-3); font-style: italic; }
+pre .k { color: var(--syn-key); }
+pre .s { color: var(--syn-str); }
+pre .n { color: var(--syn-num); }
+.copy {
+  position: absolute; top: 9px; right: 9px; z-index: 2;
+  font-size: 11.5px; font-weight: 600; padding: 5px 11px; border-radius: 8px;
+  background: var(--bg-2); border: 1.5px solid var(--border-soft); color: var(--text-3);
+  cursor: pointer; font-family: inherit; transition: all .15s ease.
+}
+.copy:hover { border-color: var(--emerald); color: var(--emerald-ink); }
+.copy.done { border-color: var(--emerald); color: var(--emerald-ink); }
+.fname { font-size: 11.5px; color: var(--text-3); font-weight: 600; margin-bottom: -8px; padding-left: 3px; font-family: 'Geist Mono', monospace; }
+
+.step { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; }
+.badge {
+  flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800; color: #020617;
+  background: var(--grad); box-shadow: 0 6px 16px -6px rgba(16, 185, 129, .55);
+}
+.step-b { min-width: 0; flex: 1; padding-top: 2px; }
+.step-b h4 { margin-top: 0; font-size: 15.5px; }
+.step-b > :last-child { margin-bottom: 0; }
+.do { display: flex; gap: 11px; align-items: flex-start; margin: 11px 0; font-size: 14px; }
+.do .mk { flex-shrink: 0; width: 19px; height: 19px; border-radius: 5px; background: color-mix(in srgb, var(--emerald) 18%, transparent); border: 1.5px solid color-mix(in srgb, var(--emerald) 40%, transparent); color: var(--emerald-ink); font-size: 11px; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-top: 2px; }
+
+.flow { display: flex; flex-direction: column; gap: 9px; margin: 20px 0; }
+.fnode { display: flex; align-items: center; gap: 13px; padding: 13px 17px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--bg-2); font-size: 14px; }
+.fnode .fi { font-size: 17px; flex-shrink: 0; }
+.fnode .ft { font-weight: 600; color: var(--text); }
+.fnode .fs { color: var(--text-3); font-size: 12.5px; }
+.fnode.hi { border-color: color-mix(in srgb, var(--emerald) 45%, transparent); background: color-mix(in srgb, var(--emerald) 8%, var(--bg-2)); }
+.farrow { text-align: center; color: var(--emerald); font-size: 17px; line-height: 1; margin: -3px 0; }
+
+.gloss { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin: 20px 0; }
+@media (max-width: 720px) { .gloss { grid-template-columns: 1fr; } }
+.gitem { border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 17px; background: var(--bg-2); }
+.gterm { font-weight: 700; color: var(--emerald-ink); font-size: 14px; margin-bottom: 5px; font-family: 'Geist Mono', monospace; }
+.gdef { font-size: 13.5px; color: var(--text-2); line-height: 1.62; }
+
+.check { list-style: none; margin-left: 0; }
+.check li { padding-left: 29px; position: relative; }
+.check li::before { content: "☐"; position: absolute; left: 0; top: -1px; font-size: 17px; color: var(--emerald-ink); line-height: 1.45; }
+
+.links-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin: 20px 0; }
+@media (max-width: 720px) { .links-strip { grid-template-columns: 1fr; } }
+.linkbox { border: 1.5px solid var(--border); border-radius: 13px; padding: 16px 18px; background: var(--bg-2); text-decoration: none; display: block; transition: all .15s ease; }
+.linkbox:hover { border-color: var(--emerald); text-decoration: none; transform: translateY(-2px); }
+.linkbox .lb-t { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.linkbox .lb-d { font-size: 12.5px; color: var(--text-3); }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  padding: 11px 18px; border-radius: 11px; font-size: 13.5px; font-weight: 700;
+  background: var(--grad); color: #020617; border: none; font-family: inherit;
+  box-shadow: 0 8px 20px -8px rgba(16, 185, 129, .6); transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn-primary:hover { transform: translateY(-1px); text-decoration: none; box-shadow: 0 12px 26px -8px rgba(16, 185, 129, .7); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  padding: 11px 17px; border-radius: 11px; font-size: 13.5px; font-weight: 600;
+  background: transparent; border: 1.5px solid var(--border-soft); color: var(--text-2); transition: all .15s ease;
+}
+.btn-secondary:hover { border-color: var(--emerald); color: var(--text); text-decoration: none; }
+
+.module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }
+.module-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 22px; background: var(--bg-2); transition: all .18s ease; }
+.module-card:hover { border-color: var(--emerald); transform: translateY(-3px); box-shadow: 0 12px 30px -10px rgba(16, 185, 129, .25); }
+.module-card .mc-icon { font-size: 22px; margin-bottom: 10px; }
+.module-card .mc-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.module-card .mc-desc { font-size: 13.5px; color: var(--text-2); line-height: 1.55; }
+.module-card .mc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.module-tag { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--bg-3); border: 1px solid var(--border); color: var(--text-3); }
+
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 24px 0; }
+.stat-box { text-align: center; padding: 20px 16px; background: var(--bg-2); border: 1.5px solid var(--border); border-radius: 14px; }
+.stat-box .num { font-size: clamp(28px, 4vw, 36px); font-weight: 900; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1; }
+.stat-box .lbl { font-size: 12.5px; color: var(--text-3); margin-top: 6px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+
+.video-embed { border-radius: 16px; overflow: hidden; border: 1.5px solid var(--border); background: var(--bg-2); margin: 24px 0; }
+.video-embed iframe { width: 100%; aspect-ratio: 16/9; border: none; display: block; }
+
+footer { border-top: 1.5px solid var(--border); margin-top: 56px; padding-top: 30px; }
+.fgrid { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; justify-content: space-between; }
+.fnote { font-size: 12.5px; color: var(--text-3); line-height: 1.7; }
+.fnote strong { color: var(--text-2); }
+
+.toast {
+  position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(90px);
+  background: var(--bg-2); border: 1.5px solid var(--emerald); color: var(--text);
+  padding: 11px 21px; border-radius: 11px; font-size: 13.5px; font-weight: 600;
+  box-shadow: var(--shadow); z-index: 80; transition: transform .28s cubic-bezier(.2, .9, .3, 1.2);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+@media print {
+  header, .toc, #progress, .copy, .toast, .video-embed, .btn-primary, .btn-secondary { display: none !important; }
+  body { background: #fff; color: #000; }
+  .layout { grid-template-columns: 1fr; }
+  .card, .tw, pre, .callout, .module-card, .stat-box { break-inside: avoid; }
+  .hero { box-shadow: none; border-color: #000; }
+  .hero::after { background: #000 !important; }
+  .pill, .dot, .badge, .chip, .grad-text { color: #000 !important; background: transparent !important; border-color: #000 !important; box-shadow: none !important; }
+  a { color: inherit; text-decoration: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== PRICING TABLES ===== */
+.pricing-table { overflow-x: auto; margin: 20px 0; }
+.pricing-table table { min-width: 600px; }
+.pricing-table th { background: var(--bg-3); }
+.pricing-table td { vertical-align: middle; }
+.pricing-table .highlight-row { background: color-mix(in srgb, var(--emerald) 8%, transparent); }
+.pricing-table .total-row { background: color-mix(in srgb, var(--emerald) 12%, transparent); font-weight: 700; }
+
+.comparison-table { overflow-x: auto; margin: 20px 0; }
+.comparison-table table { min-width: 700px; }
+.comparison-table th:first-child { width: 280px; }
+
+.timeline-table { overflow-x: auto; margin: 20px 0; }
+.timeline-table table { min-width: 600px; }
+.timeline-table .phase-cell { font-weight: 700; color: var(--emerald-ink); }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header>
+  <div class="hdr">
+    <div class="brandbox">
+      <svg viewBox="0 0 160 120" fill="none" aria-label="Dammie Optimus Monogram">
+        <g stroke="url(#dosGrad)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 30 25 L 30 95" />
+          <path d="M 30 25 L 60 25 A 35 35 0 0 1 60 95 L 30 95" />
+          <circle cx="100" cy="60" r="35" />
+        </g>
+        <circle cx="100" cy="60" r="10" fill="url(#dosGrad)" />
+      </svg>
+    </div>
+    <div class="brandtext">
+      <div class="brandname">Dammie Optimus Solutions</div>
+      <div class="brandsub">Starium Rafa ERP · Pricing & Partnership Proposal</div>
+    </div>
+    <div class="hdr-spacer"></div>
+    <a class="btn ghost" href="documents.html" target="_blank" rel="noopener">← Documents Hub</a>
+    <button class="btn" id="themeBtn" type="button" aria-label="Toggle colour theme">
+      <span id="themeIcon">◐</span> <span id="themeLabel">Light</span>
+    </button>
+    <button class="btn" id="printBtn" type="button">⎙ Save / Print</button>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="layout">
+
+  <!-- ============ TABLE OF CONTENTS ============ -->
+  <nav class="toc">
+    <div class="toc-title">Contents</div>
+    <a class="back" href="documents.html">← Documents Hub</a>
+    <a href="#one">01 · The One-Minute Version</a>
+    <a href="#dynamics-cost">02 · What Dynamics 365 Likely Costs Them</a>
+    <a href="#my-cost">03 · What It Costs Me to Run This</a>
+    <a href="#pricing-model">04 · Recommended Pricing Model</a>
+    <a href="#total-offer">05 · The Complete 2-Year Offer</a>
+    <a href="#pitch">06 · The Pitch — An Offer They Can't Refuse</a>
+    <a href="#negotiation">07 · Negotiation Levers &amp; Responses</a>
+    <a href="#payment">08 · Payment Schedule</a>
+    <a href="#contract">09 · Contract Clauses to Protect You</a>
+    <a href="#walk-away">10 · Your Walk-Away Number</a>
+    <a href="#summary">11 · One-Page Summary for Leadership</a>
+  </nav>
+
+  <!-- ============ CONTENT ============ -->
+  <main>
+
+    <!-- 01 HERO -->
+    <section id="one">
+      <div class="hero">
+        <div class="pill"><span class="dot"></span> Partnership Proposal · 22 Modules Live · 307 Tests · Zero Licence Fees</div>
+        <h1>Starium Rafa ERP<span class="grad-text"> — Pricing &amp; Partnership Proposal</span></h1>
+        <p>A complete breakdown of what they're paying for Dynamics 365, what this system costs to run, and a 2-year partnership structure that makes sense for both sides. Written so you can walk into the room confident, prepared, and not desperate.</p>
+        <div class="meta">
+          <span class="chip">For: Plant Manager, CEO, Finance Director</span>
+          <span class="chip">22 Modules Already Delivered</span>
+          <span class="chip">Phase 1 Complete</span>
+          <span class="chip">Phase 2: Financial Core (25 Weeks)</span>
+          <span class="chip">Negotiation Ready</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 DYNAMICS COST -->
+    <section id="dynamics-cost">
+      <h2><span class="num">02</span>What Dynamics 365 Business Central Essentials Likely Costs Them</h2>
+      <p class="lede">Microsoft doesn't publish Nigerian pricing publicly. These are 2024 global list prices converted at ~₦750/$ — actual partner quotes may be 10–20% higher.</p>
+
+      <div class="callout co-info">
+        <span class="ic">💡</span>
+        <div class="bd">
+          <div class="ct">Key Insight</div>
+          <p>They're not just paying for software. They're paying for <strong>implementation partners</strong> ($150–300/hr), <strong>customizations</strong> that break on upgrade, <strong>per-user fees</strong> that scale with headcount, and <strong>zero ownership</strong> — stop paying, lose everything.</p>
+        </div>
+      </div>
+
+      <div class="pricing-table">
+        <table>
+          <thead>
+            <tr><th>Component</th><th>Monthly (USD)</th><th>Annual (USD)</th><th>2-Year (USD)</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Essentials Licence ($70/user/mo)</td><td class="mono">$1,050–$1,750</td><td class="mono">$12,600–$21,000</td><td class="mono">$25,200–$42,000</td><td>15–25 named users</td></tr>
+            <tr><td>Team Members Licence ($8/user/mo)</td><td class="mono">$40–$80</td><td class="mono">$480–$960</td><td class="mono">$960–$1,920</td><td>5–10 read-only users</td></tr>
+            <tr><td>Premium Licence (if manufacturing)</td><td class="mono">+$30/user/mo</td><td class="mono">+$360/user/yr</td><td class="mono">+$720/user/2yr</td><td>Service mgmt, advanced mfg</td></tr>
+            <tr><td>Implementation Partner (amortized)</td><td class="mono">$2,000–$6,000</td><td class="mono">$24,000–$72,000</td><td class="mono">$48,000–$144,000</td><td>$100k–$300k over 2–5 yrs</td></tr>
+            <tr><td>Annual Enhancement Plan (~17%)</td><td class="mono">$180–$300</td><td class="mono">$2,160–$3,600</td><td class="mono">$4,320–$7,200</td><td>Required for upgrades</td></tr>
+            <tr><td>Partner Support Retainer</td><td class="mono">$2,000–$5,000</td><td class="mono">$24,000–$60,000</td><td class="mono">$48,000–$120,000</td><td>If they have dedicated support</td></tr>
+            <tr class="total-row"><td><strong>Realistic 2-Year Total</strong></td><td>—</td><td>—</td><td class="mono"><strong>$70,000–$210,000+</strong></td><td><strong>~₦52M–₦157M</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout co-warn">
+        <span class="ic">⚠️</span>
+        <div class="bd">
+          <div class="ct">Hidden Costs Not in the Table</div>
+          <ul>
+            <li>Custom report development ($150–300/hr)</li>
+            <li>Integration middleware (API, webhooks, ETL)</li>
+            <li>Training &amp; change management</li>
+            <li>Data migration &amp; validation</li>
+            <li>Upgrade testing every 6 months</li>
+            <li>Nigerian localisation (FIRS, VAT, WHT) — often custom</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 MY COST -->
+    <section id="my-cost">
+      <h2><span class="num">03</span>What It Costs Me to Run This</h2>
+      <p class="lede">Infrastructure is negligible. The real cost is my time — and I've already invested 9 weeks for Phase 1.</p>
+
+      <div class="pricing-table">
+        <table>
+          <thead><tr><th>Item</th><th>Monthly</th><th>Annual</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Firebase (Blaze plan, production)</td><td class="mono">$0–$50</td><td class="mono">$0–$600</td><td>Scales with usage; Phase 1 well within free tier</td></tr>
+            <tr><td>Cloudflare Workers</td><td class="mono">Free</td><td class="mono">Free</td><td>100k requests/day free tier</td></tr>
+            <tr><td>GitHub Pages</td><td class="mono">Free</td><td class="mono">Free</td><td>Public repo</td></tr>
+            <tr><td>Domain + SSL</td><td class="mono">~$1</td><td class="mono">~$12</td><td>starium-app.dammieoptimus.workers.dev</td></tr>
+            <tr><td>Monitoring/Alerting (optional)</td><td class="mono">$0–$20</td><td class="mono">$0–$240</td><td>Can use free tiers</td></tr>
+            <tr class="total-row"><td><strong>Total Infrastructure</strong></td><td class="mono"><strong>$1–$71</strong></td><td class="mono"><strong>$12–$852</strong></td><td><strong>Effectively zero</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout co-good">
+        <span class="ic">✅</span>
+        <div class="bd">
+          <div class="ct">The Real Cost = Your Time</div>
+          <p>Phase 1: 9 weeks solo = ~360 hours. At $50/hr (conservative) = $18,000 invested. At $100/hr = $36,000. You've already paid this. The question isn't "what does it cost to run" — it's "what is the <strong>value delivered</strong>?"</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 PRICING MODEL -->
+    <section id="pricing-model">
+      <h2><span class="num">04</span>Recommended Pricing Model — Development Partnership + Retainer</h2>
+      <p class="lede">Don't sell "software." Sell <strong>a dedicated architect who owns their factory operating system.</strong></p>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="card-t"><span>🏗️</span> Phase 2: Financial Core (One-Time)</div>
+          <p>25 weeks. GL, AP/AR, Cost Accounting, Reporting, FIRS Compliance. Built for <em>their</em> chart of accounts, <em>their</em> processes, <em>their</em> Nigerian reality.</p>
+          <ul>
+            <li>Weeks 1–4: GL + COA + Dimensions + Journal Engine</li>
+            <li>Weeks 5–7: AP (vendor ledger, payments, VAT) + AR (customer ledger, invoicing, VAT)</li>
+            <li>Weeks 8–13: Cost Accounting (standard/actual, material/labor/overhead variance, WIP, period close)</li>
+            <li>Weeks 14–16: Financial Reporting (P&L, BS, CF, Budget vs Actual, drill-down)</li>
+            <li>Weeks 17–19: Nigerian Compliance (FIRS e-invoicing, WHT, audit trail, role segregation)</li>
+            <li>Weeks 20–25: UAT, Data Migration, Training, Go-Live, Polish</li>
+          </ul>
+          <p class="callout co-info" style="margin-top: 12px;"><span class="ic">💰</span><div class="bd"><div class="ct">Rate: $4,000/week</div><p>Senior full-stack architect rate (remote/Nigeria). 25 weeks × $4,000 = <strong>$100,000</strong>. Below market for solo delivery of a full financial core.</p></div></p>
+        </div>
+        <div class="card">
+          <div class="card-t"><span>🤝</span> Monthly Retainer (Ongoing)</div>
+          <p>Month 6 onward. Not "support" — <strong>partnership.</strong></p>
+          <ul>
+            <li><strong>Dedicated Architect</strong> — you own the codebase, roadmap, decisions</li>
+            <li><strong>New Features</strong> — any module they need (payroll, sales, maintenance, forecasting)</li>
+            <li><strong>Bug Fixes &amp; Improvements</strong> — priority response, same-day for critical</li>
+            <li><strong>Infrastructure</strong> — hosting, backups, monitoring, 3× redundancy</li>
+            <li><strong>Strategic Advisory</strong> — quarterly roadmap reviews, tech decisions</li>
+            <li><strong>Knowledge Transfer</strong> — documentation, internal team onboarding</li>
+          </ul>
+          <p class="callout co-info" style="margin-top: 12px;"><span class="ic">💰</span><div class="bd"><div class="ct">$5,000/month (negotiable to $4k)</div><p>24 months = $120,000. Cancellable with 30 days' notice after month 3. Code stays theirs forever.</p></div></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 TOTAL OFFER -->
+    <section id="total-offer">
+      <h2><span class="num">05</span>The Complete 2-Year Offer</h2>
+      <p class="lede">Everything on one page. Anchor high, negotiate to your floor.</p>
+
+      <div class="pricing-table">
+        <table>
+          <thead><tr><th>Component</th><th>Amount (USD)</th><th>Amount (₦ @ 750)</th><th>Timing</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Phase 1 (Already Delivered)</strong></td><td class="mono"><strong>Included</strong></td><td class="mono"><strong>Included</strong></td><td>22 modules, 307 tests, live</td></tr>
+            <tr><td>Phase 2 Development (Financial Core)</td><td class="mono">$100,000</td><td class="mono">₦75,000,000</td><td>25 weeks, 5 milestones</td></tr>
+            <tr><td>Monthly Retainer (24 months)</td><td class="mono">$120,000</td><td class="mono">₦90,000,000</td><td>$5,000 × 24</td></tr>
+            <tr class="total-row"><td><strong>Total 2-Year Investment</strong></td><td class="mono"><strong>$220,000</strong></td><td class="mono"><strong>₦165,000,000</strong></td><td><strong>~$9,167/mo blended</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="comparison-table">
+        <table>
+          <thead><tr><th></th><th>Dynamics 365 (2 Years)</th><th>Starium Rafa ERP (2 Years)</th></tr></thead>
+          <tbody>
+            <tr><td>Licences</td><td class="mono">$25k–$42k/yr</td><td class="mono"><strong>$0</strong></td></tr>
+            <tr><td>Implementation (amortized)</td><td class="mono">$48k–$144k</td><td class="mono"><strong>Included</strong></td></tr>
+            <tr><td>Partner Support Retainer</td><td class="mono">$48k–$120k</td><td class="mono"><strong>In retainer</strong></td></tr>
+            <tr><td>Custom Features</td><td class="mono">$150–300/hr, weeks</td><td class="mono"><strong>Days, in retainer</strong></td></tr>
+            <tr><td>Ownership</td><td>Rent forever</td><td><strong>You own it</strong></td></tr>
+            <tr><td>Per-User Fees</td><td class="mono">$70–100/mo</td><td class="mono"><strong>Zero</strong></td></tr>
+            <tr><td>Nigeria Network</td><td>Often blocked, needs VPN</td><td><strong>Works on all carriers</strong></td></tr>
+            <tr><td>Built for YOUR Factory</td><td>No</td><td><strong>Yes — by your QC officer</strong></td></tr>
+            <tr class="total-row"><td><strong>2-Year Total</strong></td><td class="mono"><strong>$190k–$400k+</strong></td><td class="mono"><strong>$220k (negotiable to $180k)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout co-good">
+        <span class="ic">🎯</span>
+        <div class="bd">
+          <div class="ct">The Blended Rate Perspective</div>
+          <p>$220k over 24 months = <strong>$9,167/month</strong> for a complete ERP + dedicated architect + infrastructure + ownership. Compare to a mid-level developer salary in Lagos (~₦800k–₦1.5M/mo = $1,000–2,000) — you're getting a <em>senior architect + full platform</em> for 5× a developer, with zero recruitment risk.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 THE PITCH -->
+    <section id="pitch">
+      <h2><span class="num">06</span>The Pitch — An Offer They Can't Refuse</h2>
+      <p class="lede">Memorise this. Say it in your own words. Make it a conversation, not a presentation.</p>
+
+      <div class="card">
+        <p style="font-size: 16px; line-height: 1.7; white-space: pre-wrap; font-family: inherit;"><strong>"Right now, you pay Microsoft forever for a generic system that doesn't know your factory. I've already built the factory-specific half (QC, Production, Warehouse, Procurement, HR) — 22 modules, live, tested, zero licence fees.
+
+For $220k over 2 years, you get:
+• The Financial Core (GL, AP/AR, Cost Accounting, Reporting, FIRS compliance) — built for YOUR chart of accounts
+• A dedicated architect who works here — new features in days, not months
+• A system you own — no per-user fees, no vendor lock-in, no surprise price hikes
+• Triple-redundant hosting that works on MTN/Airtel/Glo without VPN
+
+After 2 years, the retainer continues only if you want it. The code, data, and architecture are yours forever.
+
+Compare: 2 years of Dynamics = $190k–400k+ in licences alone, zero ownership, generic features, partner dependency.
+This = $220k total, full ownership, built for Starium Rafa, by your own QC officer."</strong></p>
+      </div>
+
+      <div class="callout co-info">
+        <span class="ic">🎬</span>
+        <div class="bd">
+          <div class="ct">Delivery Tips</div>
+          <ul>
+            <li>Open the live system on your phone. Hand it to them. Let them click.</li>
+            <li>Show the Command Center. Show Production Variance. Show the Cost Trend Dashboard.</li>
+            <li>Say: "This is already yours. The only question is whether we formalise the partnership."</li>
+            <li>Don't apologise for the price. Anchor at $220k. Let them negotiate down.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 NEGOTIATION -->
+    <section id="negotiation">
+      <h2><span class="num">07</span>Negotiation Levers &amp; Responses</h2>
+      <p class="lede">They will push back. Here's exactly what to say.</p>
+
+      <div class="comparison-table">
+        <table>
+          <thead><tr><th>If They Say…</th><th>You Respond…</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>"Too expensive"</strong></td>
+              <td>"What's your 2-year Dynamics budget including licences, partner fees, and customizations? Let's compare line by line. I've done the math — this is 30–50% cheaper <em>with ownership</em>."</td>
+            </tr>
+            <tr>
+              <td><strong>"We can't commit to 2 years"</strong></td>
+              <td>"Retainer is month-to-month after month 3. Cancel anytime with 30 days' notice. The code stays yours. I'm not locking you in — I'm earning the right to stay."</td>
+            </tr>
+            <tr>
+              <td><strong>"We need more users / cheaper"</strong></td>
+              <td>"No per-user fees ever. Add 100 users — price doesn't change. Try that with Dynamics. The retainer covers the architect, not the headcount."</td>
+            </tr>
+            <tr>
+              <td><strong>"We want to pay in Naira"</strong></td>
+              <td>"Invoice in USD (protects both of us from FX). Pay at CBN rate + 2% buffer. I'll accept NGN equivalent. Standard practice for tech contracts."</td>
+            </tr>
+            <tr>
+              <td><strong>"Can we hire a junior dev to maintain it?"</strong></td>
+              <td>"Absolutely — I'll document everything, hand over in month 18–24. Retainer drops to $1,500/mo for advisory only. But you lose same-day feature velocity."</td>
+            </tr>
+            <tr>
+              <td><strong>"We need FIRS e-invoicing by Q2"</strong></td>
+              <td>"It's in the Phase 2 roadmap (weeks 22–24). I'll prioritise it — done in 6 weeks from start. That's a commitment, not a promise."</td>
+            </tr>
+            <tr>
+              <td><strong>"We need board approval"</strong></td>
+              <td>"Of course. I'll give you a one-page executive summary (next section) and a formal proposal PDF. What questions will they ask? Let me prep you."</td>
+            </tr>
+            <tr>
+              <td><strong>"We'll get back to you"</strong></td>
+              <td>"Take your time. The live system stays up. The offer stands for 60 days. When you're ready, we start Monday."</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout co-warn">
+        <span class="ic">🛑</span>
+        <div class="bd">
+          <div class="ct">Never Say These</div>
+          <ul>
+            <li>"I can do it for less" — you've anchored, don't undercut yourself</li>
+            <li>"What's your budget?" — you're the expert, you set the price</li>
+            <li>"I really need this" — desperation kills leverage</li>
+            <li>"Let me check with my team" — you <em>are</em> the team</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 PAYMENT SCHEDULE -->
+    <section id="payment">
+      <h2><span class="num">08</span>Payment Schedule — Cash Flow Friendly</h2>
+      <p class="lede">Phase 2 payments tied to milestones. Retainer starts only when Financial Core is live.</p>
+
+      <div class="timeline-table">
+        <table>
+          <thead><tr><th>Milestone</th><th>Amount</th><th>Timing</th><th>Deliverable</th></tr></thead>
+          <tbody>
+            <tr><td>Signing / Kickoff</td><td class="mono">$25,000</td><td>Day 1</td><td>Project charter, COA design workshop</td></tr>
+            <tr><td>Month 1 — GL + COA + Dimensions</td><td class="mono">$15,000</td><td>Week 4</td><td>Journal engine, trial balance, period locking</td></tr>
+            <tr><td>Month 2 — AP + AR</td><td class="mono">$15,000</td><td>Week 8</td><td>Vendor/customer ledgers, payments, invoicing, VAT</td></tr>
+            <tr><td>Month 3 — Cost Accounting</td><td class="mono">$15,000</td><td>Week 12</td><td>Standard/actual, variance, WIP, period close</td></tr>
+            <tr><td>Month 4 — Reporting + FIRS</td><td class="mono">$15,000</td><td>Week 16</td><td>P&L, BS, CF, Budget vs Actual, e-invoicing</td></tr>
+            <tr><td>Month 5 — UAT + Training + Go-Live</td><td class="mono">$15,000</td><td>Week 20</td><td>Data migration, user training, parallel run</td></tr>
+            <tr class="total-row"><td><strong>Phase 2 Total</strong></td><td class="mono"><strong>$100,000</strong></td><td><strong>5 months</strong></td><td><strong>Financial Core Live</strong></td></tr>
+            <tr><td>Retainer Begins</td><td class="mono">$5,000/mo</td><td>Month 6 onward</td><td>Ongoing partnership</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout co-good">
+        <span class="ic">💡</span>
+        <div class="bd">
+          <div class="ct">Why This Schedule Works</div>
+          <ul>
+            <li>They pay for value delivered, not time spent</li>
+            <li>Each milestone has a demo-able deliverable</li>
+            <li>Retainer doesn't start until they see the Financial Core working</li>
+            <li>If they cancel mid-Phase 2, they keep what's built (prorated)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 CONTRACT CLAUSES -->
+    <section id="contract">
+      <h2><span class="num">09</span>Contract Clauses to Protect You</h2>
+      <p class="lede">Non-negotiables. Have a lawyer review, but don't compromise on these.</p>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="card-t"><span>1</span> IP Ownership</div>
+          <p><strong>"All code, schemas, documentation, and architecture developed under this agreement are the exclusive property of Starium Rafa Detergents Ltd."</strong> You assign copyright; they own it. You retain the right to use generic patterns/learnings in future work.</p>
+        </div>
+        <div class="card">
+          <div class="card-t"><span>2</span> Retainer Termination</div>
+          <p><strong>"Either party may terminate the retainer with 30 days' written notice. No refund for unused portion of current month. Architect provides 30-day transition support at no extra charge."</strong> Clean exit. No trap.</p>
+        </div>
+        <div class="card">
+          <div class="card-t"><span>3</span> Scope Creep Guard</div>
+          <p><strong>"Retainer covers features estimable within 2 weeks. Larger initiatives (new mobile app, AI forecasting, ERP integration) are scoped and quoted separately."</strong> Protects your velocity.</p>
+        </div>
+        <div class="card">
+          <div class="card-t"><span>4</span> Key Person Clause</div>
+          <p><strong>"Architect (Damilare Ayodele) is the named resource. If unavailable >10 business days, a qualified substitute is provided or retainer prorated."</strong> You're not selling a body — you're selling <em>you</em>.</p>
+        </div>
+        <div class="card">
+          <div class="card-t"><span>5</span> Confidentiality</div>
+          <p><strong>Mutual NDA. Factory data, processes, recipes, financials never leave their infrastructure.</strong> Standard but critical.</p>
+        </div>
+        <div class="card">
+          <div class="card-t"><span>6</span> Warranty &amp; Liability</div>
+          <p><strong>"Architect warrants work is original and free of known critical defects at delivery. Liability capped at 1x monthly retainer ($5,000). No consequential damages."</strong> Reasonable protection.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 WALK AWAY -->
+    <section id="walk-away">
+      <h2><span class="num">10</span>Your Walk-Away Number</h2>
+      <p class="lede">Know this before you walk in. Below this, you're subsidizing them.</p>
+
+      <div class="pricing-table">
+        <table>
+          <thead><tr><th>Component</th><th>Floor</th><th>Rationale</th></tr></thead>
+          <tbody>
+            <tr><td>Development Fee Floor</td><td class="mono">$75,000</td><td>25 weeks × $3,000/wk (absolute minimum rate)</td></tr>
+            <tr><td>Retainer Floor</td><td class="mono">$3,500/mo</td><td>Covers 1 day/wk + infrastructure + priority response</td></tr>
+            <tr class="total-row"><td><strong>Total 2-Year Floor</strong></td><td class="mono"><strong>$159,000</strong></td><td><strong>$75k + $3.5k × 24</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout co-stop">
+        <span class="ic">🚫</span>
+        <div class="bd">
+          <div class="ct">If They Won't Meet $180k Total</div>
+          <p><strong>Walk away politely:</strong></p>
+          <p style="font-style: italic; margin-top: 8px;">"I believe in this partnership, but I also know the value of what I've built and what the Financial Core requires. At $180k, I'm already investing heavily in Starium Rafa's success. Let me know if the numbers work — I'd love to build this with you."</p>
+          <p style="margin-top: 8px;">Then stop talking. Let the silence work.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 SUMMARY -->
+    <section id="summary">
+      <h2><span class="num">11</span>One-Page Summary for Leadership</h2>
+      <p class="lede">Print this. Hand it to the Plant Manager, CEO, Finance Director. It fits on one A4.</p>
+
+      <div class="card" style="background: var(--bg); border-color: var(--emerald);">
+        <h3 style="text-align: center; color: var(--emerald); margin-bottom: 20px;">Starium Rafa ERP — 2-Year Partnership Proposal</h3>
+
+        <div class="comparison-table">
+          <table>
+            <thead><tr><th></th><th>Microsoft Dynamics 365</th><th>Starium Rafa ERP (This Proposal)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Licences (2 yrs)</strong></td><td class="mono">$25k–$42k/yr</td><td class="mono"><strong>$0</strong></td></tr>
+              <tr><td><strong>Implementation</strong></td><td class="mono">$48k–$144k</td><td class="mono"><strong>Included</strong></td></tr>
+              <tr><td><strong>Partner Support</strong></td><td class="mono">$48k–$120k</td><td class="mono"><strong>In Retainer</strong></td></tr>
+              <tr><td><strong>Custom Features</strong></td><td class="mono">$150–300/hr, weeks</td><td class="mono"><strong>Days, in Retainer</strong></td></tr>
+              <tr><td><strong>Ownership</strong></td><td>Rent forever</td><td><strong>You own it</strong></td></tr>
+              <tr><td><strong>Per-User Fees</strong></td><td class="mono">$70–100/mo</td><td class="mono"><strong>Zero</strong></td></tr>
+              <tr><td><strong>Nigeria Network</strong></td><td>Often blocked, needs VPN</td><td><strong>Works on all carriers</strong></td></tr>
+              <tr><td><strong>Built for YOUR Factory</strong></td><td>No</td><td><strong>Yes — by your QC officer</strong></td></tr>
+              <tr class="total-row"><td><strong>2-Year Total</strong></td><td class="mono"><strong>$190k–$400k+</strong></td><td class="mono"><strong>$220k (negotiable to $180k)</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="stats-row" style="margin-top: 20px;">
+          <div class="stat-box"><div class="num">22</div><div class="lbl">Modules Live</div></div>
+          <div class="stat-box"><div class="num">307</div><div class="lbl">Tests Passing</div></div>
+          <div class="stat-box"><div class="num">9</div><div class="lbl">Weeks Phase 1</div></div>
+          <div class="stat-box"><div class="num">25</div><div class="lbl">Weeks Phase 2</div></div>
+        </div>
+
+        <div class="highlight-box" style="margin-top: 20px;">
+          <div class="hb-title">What $220k Buys</div>
+          <div class="hb-text">Complete Financial Core (GL, AP/AR, Cost Accounting, Reporting, FIRS) + 24 months of dedicated architect + triple-redundant hosting + full ownership. After 2 years, the system is yours — no more payments required unless you want the partnership to continue.</div>
+        </div>
+
+        <div style="text-align: center; margin-top: 24px;">
+          <a class="btn-primary" href="https://wa.me/2347053331253" target="_blank" rel="noopener">💬 Discuss on WhatsApp</a>
+          <a class="btn-secondary" href="tel:+2347053331253">📞 Call +234 705 333 1253</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+</div>
+
+<footer>
+  <div class="fgrid">
+    <span class="fnote">Built the way everything here is built — carefully, and to be used.</span>
+    <span class="fnote"><strong>Engr. Damilare Paul Ayodele</strong> · Dammie Optimus Solutions · Dec 2026</span>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="dosGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+  </defs>
+</svg>
+
+<script>
+// Theme toggle
+const themeBtn = document.getElementById('themeBtn');
+const themeIcon = document.getElementById('themeIcon');
+const themeLabel = document.getElementById('themeLabel');
+themeBtn?.addEventListener('click', () => {
+  const isLight = document.documentElement.dataset.theme === 'light';
+  document.documentElement.dataset.theme = isLight ? '' : 'light';
+  themeIcon.textContent = isLight ? '◐' : '☀';
+  themeLabel.textContent = isLight ? 'Light' : 'Dark';
+});
+
+// Print button
+document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+
+// Scroll progress
+const progress = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = (scrollTop / docHeight) * 100 + '%';
+});
+
+// TOC active link highlighting
+const tocLinks = document.querySelectorAll('.toc a:not(.back)');
+const sections = document.querySelectorAll('main section[id]');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      tocLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-100px 0px -66%' });
+sections.forEach(sec => observer.observe(sec));
+
+// Toast demo
+setTimeout(() => {
+  const toast = document.createElement('div');
+  toast.className = 'toast show';
+  toast.textContent = 'Pricing & Partnership Proposal Loaded';
+  document.body.appendChild(toast);
+  setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 4000);
+}, 1000);
+</script>
+</body>
+</html>

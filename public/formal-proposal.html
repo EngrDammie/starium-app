@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formal Proposal — Starium Rafa ERP Partnership | Dammie Optimus Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest: #0B3D26;
+  --green: #176B3A;
+  --leaf: #4F9D58;
+  --gold: #D9A441;
+  --earth: #C87532;
+  --cream: #F7F3E8;
+  --paper: #FCFCF8;
+  --ink: #1D2922;
+  --muted: #637269;
+  --hairline: #E2DFD1;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  background: #EEEBDF;
+  color: var(--ink);
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.sheet {
+  max-width: 880px;
+  margin: 0 auto;
+  background: var(--paper);
+  box-shadow: 0 1px 4px rgba(29,41,34,.08), 0 18px 50px rgba(29,41,34,.13);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+/* Masthead */
+.masthead {
+  background: linear-gradient(135deg, var(--forest) 0%, var(--green) 80%, #1E7A44 100%);
+  padding: 40px 48px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.masthead::after {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 90% 12%, rgba(217,164,65,.18) 0, transparent 38%),
+    radial-gradient(circle at 5% 100%, rgba(255,255,255,.07) 0, transparent 42%);
+  pointer-events: none;
+}
+.eyebrow {
+  font-family: 'Manrope', sans-serif;
+  color: var(--gold);
+  font-size: 10px; font-weight: 800;
+  letter-spacing: .32em; text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.masthead h1 {
+  font-family: 'Manrope', sans-serif;
+  color: #fff; font-size: 30px; font-weight: 800;
+  letter-spacing: -.018em; line-height: 1.2;
+  max-width: 640px; margin-bottom: 10px;
+}
+.mast-sub { color: rgba(255,255,255,.87); font-size: 15px; max-width: 620px; font-weight: 500; }
+.mast-rule { width: 64px; height: 3px; background: var(--gold); border-radius: 2px; margin-top: 20px; }
+
+/* Content */
+.content { padding: 36px 48px 32px; }
+
+.section-head { display: flex; align-items: baseline; gap: 12px; margin: 32px 0 16px; }
+.section-head:first-child { margin-top: 0; }
+.section-num { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 12px; color: var(--gold); letter-spacing: .08em; }
+.section-title { font-family: 'Manrope', sans-serif; font-size: 19px; font-weight: 800; color: var(--forest); letter-spacing: -.01em; white-space: nowrap; }
+.section-line { flex: 1; height: 1px; background: var(--hairline); transform: translateY(-3px); }
+.section-desc { font-size: 13px; color: var(--muted); margin: -6px 0 14px; max-width: 720px; }
+
+/* Tables */
+.tw { overflow-x: auto; margin: 18px 0; border: 1.5px solid var(--hairline); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 540px; }
+th { text-align: left; padding: 11px 14px; background: var(--forest); font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #fff; border-bottom: 1.5px solid var(--gold); }
+td { padding: 11px 14px; border-bottom: 1px solid var(--hairline); color: var(--ink); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: rgba(217,164,65,.05); }
+td:first-child { font-weight: 600; color: var(--forest); }
+.total-row td { background: rgba(217,164,65,.12); font-weight: 700; color: var(--forest); }
+
+/* Callout boxes */
+.callout { border-radius: 10px; padding: 14px 16px; margin: 16px 0; border: 1.5px solid; font-size: 13.5px; display: flex; gap: 11px; align-items: flex-start; }
+.callout .ic { flex-shrink: 0; font-size: 15px; line-height: 1.4; }
+.callout .bd { min-width: 0; }
+.callout .ct { font-weight: 700; margin-bottom: 4px; font-size: 12.5px; letter-spacing: .01em; }
+.callout p { margin: 0; font-size: 13.5px; line-height: 1.6; }
+.callout p + p { margin-top: 6px; }
+.co-info { background: rgba(6, 182, 212, .08); border-color: rgba(6, 182, 212, .28); }
+.co-info .ct { color: #0e7490; }
+.co-good { background: rgba(16, 185, 129, .08); border-color: rgba(16, 185, 129, .28); }
+.co-good .ct { color: #047857; }
+.co-warn { background: rgba(245, 158, 11, .08); border-color: rgba(245, 158, 11, .3); }
+.co-warn .ct { color: #b45309; }
+.co-stop { background: rgba(244, 63, 94, .08); border-color: rgba(244, 63, 94, .28); }
+.co-stop .ct { color: #be123c; }
+
+/* Highlight box */
+.highlight-box { margin: 18px 0; padding: 18px 22px; border-radius: 12px; background: linear-gradient(135deg, rgba(16,185,129,.06) 0%, rgba(6,182,212,.06) 100%); border: 1.5px solid rgba(16,185,129,.15); display: flex; flex-direction: column; gap: 8px; }
+.highlight-box .hb-title { font-size: 16px; font-weight: 800; color: #047857; letter-spacing: -.01em; }
+.highlight-box .hb-text { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+
+/* Stats row */
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 18px 0; }
+.stat-box { text-align: center; padding: 14px 12px; background: #fff; border: 1.5px solid var(--hairline); border-radius: 10px; }
+.stat-box .num { font-family: 'Manrope', sans-serif; font-size: 22px; font-weight: 800; background: linear-gradient(135deg, var(--gold), var(--forest)); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1; }
+.stat-box .lbl { font-size: 11px; color: var(--muted); margin-top: 4px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+
+/* Footer band */
+.foot-band {
+  border-top: 2.5px solid var(--forest);
+  background: var(--cream);
+  padding: 14px 48px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.foot-left { font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 12px; color: var(--muted); }
+.foot-right { font-family: 'Manrope', sans-serif; font-size: 9.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--green); white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .masthead, .content, .foot-band { padding-left: 24px; padding-right: 24px; }
+  .masthead h1 { font-size: 24px; }
+  .section-title { white-space: normal; }
+}
+
+@media print {
+  *, *::before, *::after { color: #000 !important; background: transparent !important; box-shadow: none !important; }
+  body { background: #fff; padding: 0; }
+  .sheet { box-shadow: none; border-radius: 0; max-width: none; }
+  @page { size: A4; margin: 12mm; }
+  .callout { border: 1px solid #000; }
+  .masthead { background: #000 !important; }
+  .mast-rule, .masthead::after { background: #000 !important; }
+  .stat-box { border-color: #000; }
+  .stat-box .num { color: #000 !important; background: #000 !important; }
+  .highlight-box { border-color: #000; background: transparent !important; }
+  .section-line { background: #000; }
+  th { background: #000 !important; color: #fff !important; border-color: #000; }
+  .total-row td { background: #f0f0f0 !important; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- Masthead -->
+  <div class="masthead">
+    <div class="eyebrow">Formal Proposal · Confidential</div>
+    <h1>Starium Rafa Enterprise ERP<br>Two-Year Development Partnership Proposal</h1>
+    <p class="mast-sub">Prepared for Starium Rafa Detergents Leadership · December 2026</p>
+    <div class="mast-rule"></div>
+  </div>
+
+  <div class="content">
+
+    <!-- 01 EXECUTIVE SUMMARY -->
+    <div class="section-head"><span class="section-num">01</span><span class="section-title">Executive Summary</span><span class="section-line"></span></div>
+    <p class="section-desc">This proposal outlines a two-year partnership to replace Microsoft Dynamics 365 Business Central with a factory-specific ERP — built by your own QC officer, already 50% complete, at a fraction of the 2-year Dynamics cost.</p>
+
+    <p>Starium Rafa Detergents currently operates on Microsoft Dynamics 365 Business Central Essentials. Based on global list pricing (15–25 named users), the 2-year cost of Dynamics — including licences, implementation amortization, partner support, and enhancement plans — falls between <strong>$190,000 and $400,000+</strong> (₦142M–₦300M). At the end of those two years, the company owns nothing; stop paying, lose access.</p>
+
+    <p>Over the past 9 weeks, working alongside full QC duties, I have single-handedly designed, built, and deployed <strong>22 modules</strong> of a factory-specific ERP: Quality Control, Production, Warehouse, Procurement, HR/Leave, and Executive Analytics. All 307 unit tests pass. The system runs live on triple-redundant hosting (Firebase, GitHub Pages, Cloudflare Workers) — accessible on MTN, Airtel, Glo, 9mobile without VPN. Zero licence fees. Zero per-user fees.</p>
+
+    <div class="highlight-box">
+      <div class="hb-title">The Ask</div>
+      <div class="hb-text">Invest <strong>$220,000 over 2 years</strong> (negotiable to $180,000) to complete the Financial Core (GL, AP/AR, Cost Accounting, Reporting, FIRS e-invoicing) and retain a dedicated architect who owns, evolves, and scales your factory operating system. After 2 years, the system is yours — no further payments required unless you choose to continue the partnership.</div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box"><div class="num">22</div><div class="lbl">Modules Live</div></div>
+      <div class="stat-box"><div class="num">307</div><div class="lbl">Tests Passing</div></div>
+      <div class="stat-box"><div class="num">9</div><div class="lbl">Weeks Phase 1</div></div>
+      <div class="stat-box"><div class="num">25</div><div class="lbl">Weeks Phase 2</div></div>
+    </div>
+
+    <!-- 02 DYNAMICS COST BASELINE -->
+    <div class="section-head"><span class="section-num">02</span><span class="section-title">What Dynamics 365 Likely Costs You (2 Years)</span><span class="section-line"></span></div>
+    <p class="section-desc">Estimated from 2024 global list prices at ₦750/$ — actual partner quotes may be 10–20% higher.</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Component</th><th>Monthly (USD)</th><th>Annual (USD)</th><th>2-Year (USD)</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Essentials Licence ($70/user/mo)</td><td class="mono">$1,050–$1,750</td><td class="mono">$12,600–$21,000</td><td class="mono">$25,200–$42,000</td><td>15–25 named users</td></tr>
+          <tr><td>Team Members Licence ($8/user/mo)</td><td class="mono">$40–$80</td><td class="mono">$480–$960</td><td class="mono">$960–$1,920</td><td>5–10 read-only users</td></tr>
+          <tr><td>Implementation Partner (amortized)</td><td class="mono">$2,000–$6,000</td><td class="mono">$24,000–$72,000</td><td class="mono">$48,000–$144,000</td><td>$100k–$300k over 2–5 yrs</td></tr>
+          <tr><td>Annual Enhancement Plan (~17%)</td><td class="mono">$180–$300</td><td class="mono">$2,160–$3,600</td><td class="mono">$4,320–$7,200</td><td>Required for upgrades</td></tr>
+          <tr><td>Partner Support Retainer</td><td class="mono">$2,000–$5,000</td><td class="mono">$24,000–$60,000</td><td class="mono">$48,000–$120,000</td><td>Dedicated support</td></tr>
+          <tr class="total-row"><td colspan="3"><strong>Realistic 2-Year Total</strong></td><td class="mono"><strong>$190,000–$400,000+</strong></td><td><strong>~₦142M–₦300M</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout co-warn">
+      <span class="ic">⚠️</span>
+      <div class="bd">
+        <div class="ct">Hidden Costs Not in the Table</div>
+        <p>Custom reports ($150–300/hr), integration middleware, training, data migration, upgrade testing every 6 months, Nigerian localisation (FIRS, VAT, WHT) — often custom.</p>
+      </div>
+    </div>
+
+    <!-- 03 WHAT'S ALREADY DELIVERED -->
+    <div class="section-head"><span class="section-num">03</span><span class="section-title">What's Already Delivered — Phase 1 Complete</span><span class="section-line"></span></div>
+    <p class="section-desc">Built in 9 weeks alongside full QC duties. Zero software cost. All running live.</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Module Category</th><th>Delivered Modules</th><th>Key Capabilities</th></tr></thead>
+        <tbody>
+          <tr><td>Quality Control</td><td>Powder Density (Level 9/BOT), Sachet Checks (String Weight, Bag Inspection, Carton Inspection), QC Reports</td><td>Dual-mode density, 5-level validation, dual-approval sign-off, CSV/PDF export</td></tr>
+          <tr><td>Production &amp; Waste</td><td>Carton Waste, Laminate Waste, Waste Reports</td><td>Per-machine tracking, auto-calculated usage, cross-shift charts, alerts</td></tr>
+          <tr><td>Factory Floor</td><td>Empty Silos, Stopped Machines, Pallet Transfer, Downtime Log</td><td>Auto-refill detection, 4-color state grid, pallet calculator, root cause analysis</td></tr>
+          <tr><td>Procurement &amp; Warehouse</td><td>Purchase Orders, GRN, Credit Notes, Stock Transfers, Bin View, Master Data</td><td>3-step approval, 3-way match, auto credit notes, any-WH→any-WH, ~1,500 bins</td></tr>
+          <tr><td>Production Planning</td><td>BOMs, Production Orders, Actuals, Packing Actuals, Variance, Cost Trend Dashboard</td><td>Live yield, per-ingredient bins, packing sliders, charts, CSV/PDF export</td></tr>
+          <tr><td>HR &amp; Administration</td><td>Employee Roster, My Leave, Leave Approvals, Leave Report, Printable Form</td><td>3-stage chain, Recall, HR Lodge, 7 email events, A4 print</td></tr>
+          <tr><td>Executive Analytics</td><td>Command Center (9 cards), Level 9/BOT Exec, Variance Dashboard, Cost Trend Dashboard</td><td>Real-time drill-down, on-the-fly variance, sortable tables</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout co-good">
+      <span class="ic">✅</span>
+      <div class="bd">
+        <div class="ct">Technical Foundation</div>
+        <p>React 19, Firebase Firestore, Tailwind, Chart.js, Three.js. 16+ offline queues, IndexedDB persistence, 3× redundant hosting (Firebase + GitHub Pages + Cloudflare Workers). 307 unit tests (Vitest). RBAC: 16 dept roles, 10 action roles. Configurable approval engine (6 flow types).</p>
+      </div>
+    </div>
+
+    <!-- 04 PHASE 2: FINANCIAL CORE -->
+    <div class="section-head"><span class="section-num">04</span><span class="section-title">Phase 2 — Financial Core (25 Weeks)</span><span class="section-line"></span></div>
+    <p class="section-desc">The missing half: General Ledger, AP/AR, Cost Accounting, Reporting, Nigerian Compliance.</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Phase</th><th>Weeks</th><th>Scope</th><th>Deliverable</th></tr></thead>
+        <tbody>
+          <tr><td>1. GL + COA + Dimensions</td><td class="mono">1–4</td><td>Chart of Accounts, Dimensions, Journal Engine, Trial Balance, Period Locking</td><td>Post journals, TB zeros out, period close</td></tr>
+          <tr><td>2. AP + AR</td><td class="mono">5–7</td><td>Vendor/Customer Ledgers, Payments, Invoicing, VAT on Purchases/Sales, WHT</td><td>Vendor payments, customer invoices, VAT returns</td></tr>
+          <tr><td>3. Cost Accounting</td><td class="mono">8–13</td><td>Standard/Actual Costing, Material/Labor/Overhead Variance, WIP Valuation, Period Close</td><td>Month-end close <2 hrs, variances explainable</td></tr>
+          <tr><td>4. Financial Reporting</td><td class="mono">14–16</td><td>P&L, Balance Sheet, Cash Flow, Budget vs Actual, Drill-down, Dimensions</td><td>Board-ready report pack, CSV/PDF export</td></tr>
+          <tr><td>5. Nigerian Compliance</td><td class="mono">17–19</td><td>FIRS E-Invoicing, VAT 002, WHT Form 599, Audit Trail, Role Segregation</td><td>FIRS sandbox pass, audit trail query <1 sec</td></tr>
+          <tr><td>6. UAT + Migration + Go-Live</td><td class="mono">20–25</td><td>Data Migration, Parallel Run, User Training, Cutover, Hypercare</td><td>Zero critical bugs, finance team signs off</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 05 INVESTMENT SUMMARY -->
+    <div class="section-head"><span class="section-num">05</span><span class="section-title">Investment Summary</span><span class="section-line"></span></div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Component</th><th>USD</th><th>NGN (₦750/$)</th><th>Timing</th></tr></thead>
+        <tbody>
+          <tr><td>Phase 1 (Already Delivered)</td><td class="mono">Included</td><td class="mono">Included</td><td>22 modules, 307 tests, live</td></tr>
+          <tr><td>Phase 2 Development (Financial Core)</td><td class="mono">$100,000</td><td class="mono">₦75,000,000</td><td>5 milestones over 25 weeks</td></tr>
+          <tr><td>Monthly Retainer (24 months)</td><td class="mono">$120,000</td><td class="mono">₦90,000,000</td><td>$5,000 × 24 months</td></tr>
+          <tr class="total-row"><td><strong>Total 2-Year Investment</strong></td><td class="mono"><strong>$220,000</strong></td><td class="mono"><strong>₦165,000,000</strong></td><td><strong>~$9,167/mo blended</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout co-info">
+      <span class="ic">💡</span>
+      <div class="bd">
+        <div class="ct">Negotiable to $180,000 Total</div>
+        <p>Floor: $75,000 dev fee + $3,500/mo retainer = $159,000. Recommended landing zone: $180,000–$200,000. Blended rate: $9,167/mo for complete ERP + dedicated architect + infrastructure + ownership.</p>
+      </div>
+    </div>
+
+    <!-- 06 COMPARISON -->
+    <div class="section-head"><span class="section-num">06</span><span class="section-title">Side-by-Side Comparison</span><span class="section-line"></span></div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th></th><th>Microsoft Dynamics 365 (2 Years)</th><th>Starium Rafa ERP (This Proposal)</th></tr></thead>
+        <tbody>
+          <tr><td>Licences</td><td class="mono">$25k–$42k/yr</td><td class="mono"><strong>$0</strong></td></tr>
+          <tr><td>Implementation (amortized)</td><td class="mono">$48k–$144k</td><td class="mono"><strong>Included</strong></td></tr>
+          <tr><td>Partner Support Retainer</td><td class="mono">$48k–$120k</td><td class="mono"><strong>In Retainer</strong></td></tr>
+          <tr><td>Custom Features</td><td class="mono">$150–300/hr, weeks</td><td class="mono"><strong>Days, in Retainer</strong></td></tr>
+          <tr><td>Ownership</td><td>Rent forever</td><td><strong>You own it</strong></td></tr>
+          <tr><td>Per-User Fees</td><td class="mono">$70–100/mo</td><td class="mono"><strong>Zero</strong></td></tr>
+          <tr><td>Nigeria Network</td><td>Often blocked, needs VPN</td><td><strong>Works on all carriers</strong></td></tr>
+          <tr><td>Built for YOUR Factory</td><td>No</td><td><strong>Yes — by your QC officer</strong></td></tr>
+          <tr class="total-row"><td><strong>2-Year Total</strong></td><td class="mono"><strong>$190k–$400k+</strong></td><td class="mono"><strong>$220k (negotiable to $180k)</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 07 PAYMENT SCHEDULE -->
+    <div class="section-head"><span class="section-num">07</span><span class="section-title">Payment Schedule</span><span class="section-line"></span></div>
+    <p class="section-desc">Milestone-based. Retainer starts only when Financial Core is live.</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Milestone</th><th>Amount</th><th>Timing</th><th>Deliverable</th></tr></thead>
+        <tbody>
+          <tr><td>Signing / Kickoff</td><td class="mono">$25,000</td><td>Day 1</td><td>Project charter, COA design workshop</td></tr>
+          <tr><td>Month 1 — GL + COA + Dimensions</td><td class="mono">$15,000</td><td>Week 4</td><td>Journal engine, trial balance, period locking</td></tr>
+          <tr><td>Month 2 — AP + AR</td><td class="mono">$15,000</td><td>Week 8</td><td>Vendor/customer ledgers, payments, invoicing, VAT</td></tr>
+          <tr><td>Month 3 — Cost Accounting</td><td class="mono">$15,000</td><td>Week 12</td><td>Standard/actual, variance, WIP, period close</td></tr>
+          <tr><td>Month 4 — Reporting + FIRS</td><td class="mono">$15,000</td><td>Week 16</td><td>P&L, BS, CF, Budget vs Actual, e-invoicing</td></tr>
+          <tr><td>Month 5 — UAT + Training + Go-Live</td><td class="mono">$15,000</td><td>Week 20</td><td>Data migration, user training, parallel run</td></tr>
+          <tr class="total-row"><td><strong>Phase 2 Total</strong></td><td class="mono"><strong>$100,000</strong></td><td><strong>5 months</strong></td><td><strong>Financial Core Live</strong></td></tr>
+          <tr><td>Retainer Begins</td><td class="mono">$5,000/mo</td><td>Month 6 onward</td><td>Ongoing partnership</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 08 RETANER SCOPE -->
+    <div class="section-head"><span class="section-num">08</span><span class="section-title">Retainer Scope (Month 6 Onward)</span><span class="section-line"></span></div>
+    <p class="section-desc">Cancellable with 30 days' notice after month 3. Code stays yours forever.</p>
+
+    <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;">
+      <div class="card">
+        <div class="card-t"><span>🏗️</span> New Features</div>
+        <p class="card-body">Any module they need: Payroll, Sales, Maintenance, Forecasting, Inventory Optimization — scoped and delivered in days, not months.</p>
+      </div>
+      <div class="card">
+        <div class="card-t"><span>🐛</span> Bug Fixes &amp; Improvements</div>
+        <p class="card-body">Priority response. Same-day for critical production issues. Continuous refactoring and performance optimization.</p>
+      </div>
+      <div class="card">
+        <div class="card-t"><span>☁️</span> Infrastructure</div>
+        <p class="card-body">3× hosting (Firebase, GitHub Pages, Cloudflare), backups, monitoring, SSL, domain, scaling.</p>
+      </div>
+      <div class="card">
+        <div class="card-t"><span>📋</span> Strategic Advisory</div>
+        <p class="card-body">Quarterly roadmap reviews. Technology decisions. Vendor evaluation. Team onboarding.</p>
+      </div>
+      <div class="card">
+        <div class="card-t"><span>📚</span> Knowledge Transfer</div>
+        <p class="card-body">Documentation, architecture walkthroughs, internal developer mentoring. Handover ready by month 18–24.</p>
+      </div>
+      <div class="card">
+        <div class="card-t"><span>🔐</span> Security &amp; Compliance</div>
+        <p class="card-body">RBAC audits, Firestore rules reviews, FIRS updates, data residency, backup testing.</p>
+      </div>
+    </div>
+
+    <!-- 09 KEY TERMS -->
+    <div class="section-head"><span class="section-num">09</span><span class="section-title">Key Contract Terms</span><span class="section-line"></span></div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Term</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>IP Ownership</td><td>All code, schemas, documentation, architecture → exclusive property of Starium Rafa Detergents Ltd.</td></tr>
+          <tr><td>Retainer Termination</td><td>Either party, 30 days' written notice. No refund for current month. 30-day transition support included.</td></tr>
+          <tr><td>Scope Guard</td><td>Retainer covers features ≤2 weeks effort. Larger initiatives scoped and quoted separately.</td></tr>
+          <tr><td>Key Person</td><td>Damilare Ayodele is named resource. Unavailable >10 days → substitute or prorated retainer.</td></tr>
+          <tr><td>Confidentiality</td><td>Mutual NDA. Factory data, processes, recipes, financials never leave your infrastructure.</td></tr>
+          <tr><td>Liability Cap</td><td>1x monthly retainer ($5,000). No consequential damages.</td></tr>
+          <tr><td>Currency</td><td>USD invoiced, payable at CBN rate + 2% buffer. NGN equivalent accepted.</td></tr>
+          <tr><td>Governing Law</td><td>Federal Republic of Nigeria. Lagos State jurisdiction.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 10 NEXT STEPS -->
+    <div class="section-head"><span class="section-num">10</span><span class="section-title">Next Steps</span><span class="section-line"></span></div>
+
+    <div class="step">
+      <div class="badge">1</div>
+      <div class="step-b">
+        <h4>Review This Proposal</h4>
+        <p>Share with Plant Manager, CEO, Finance Director. Questions welcome — I'll clarify anything.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="badge">2</div>
+      <div class="step-b">
+        <h4>Live Demo (20 Minutes)</h4>
+        <p>I'll walk you through Command Center, Production Variance, Cost Trend Dashboard, and the live system on any device.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="badge">3</div>
+      <div class="step-b">
+        <h4>Finalise Terms</h4>
+        <p>Negotiate total ($180k–$220k), confirm payment schedule, sign agreement.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="badge">4</div>
+      <div class="step-b">
+        <h4>Kickoff Monday</h4>
+        <p>COA design workshop, project charter, Phase 2 sprint 1 begins.</p>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="highlight-box" style="margin-top: 28px; text-align: center;">
+      <div class="hb-title">Ready to Discuss</div>
+      <div class="hb-text">This proposal is valid for 60 days. The live system stays up. The offer stands.</div>
+      <div style="margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;">
+        <a href="https://wa.me/2347053331253" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:linear-gradient(135deg,var(--gold),var(--forest));color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:14px;">💬 WhatsApp: +234 705 333 1253</a>
+        <a href="tel:+2347053331253" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:var(--forest);color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:14px;">📞 Call: +234 705 333 1253</a>
+        <a href="mailto:ayodele.damilare@gmail.com" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:var(--green);color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:14px;">✉️ Email: ayodele.damilare@gmail.com</a>
+      </div>
+    </div>
+
+    <p style="margin-top: 20px; text-align: center; color: var(--muted); font-size: 12px;">
+      Engr. Damilare Paul Ayodele (Dammie Optimus Solutions) · 4 Olugbenga Close, Iraye-Oke, Epe, Lagos State<br>
+      Live System: <a href="https://starium-app.dammieoptimus.workers.dev/" style="color:var(--green);">starium-app.dammieoptimus.workers.dev</a> · GitHub: <a href="https://github.com/EngrDammie/starium-app" style="color:var(--green);">github.com/EngrDammie/starium-app</a>
+    </p>
+
+  </div>
+
+  <div class="foot-band">
+    <span class="foot-left">"Every factory runs twice — once through its machines, once through its data. I build the second run."</span>
+    <span class="foot-right">Engr. Damilare Paul Ayodele · Dec 2026</span>
+  </div>
+
+</div>
+</body>
+</html>
