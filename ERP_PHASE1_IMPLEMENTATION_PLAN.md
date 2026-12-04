@@ -921,7 +921,11 @@ Step 3: Plant Manager (role: plant_manager)
 
 **This plan was deliberately incremental. Each phase shipped working software. No "big bang" at the end.**
 
-**Total: 9 weeks. 1 architect. 307 tests passing. 22 modules. Zero data loss. Production ready.**
+**Planned: 9 weeks. Actual: 4 working weeks (2.25× velocity). 1 architect. 307 tests passing. 22 modules. Zero data loss. Production ready.**
+
+**Full project timeline: 13 working weeks across 6.5 calendar months (May–Dec 2026)**
+- Phase 0 (Core Platform): 9 working weeks — QC, Production, HR, Warehouse, Pallet, Leave — 225 tests
+- Phase 1 (ERP Extension): 4 working weeks — Procurement, Warehouse Master, Production, Financial Core foundation — 307 tests
 
 ---
 

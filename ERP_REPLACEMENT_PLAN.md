@@ -60,7 +60,7 @@ This document outlines the complete, phased plan to build the missing modules in
 | **Financial Reporting** | P&L, Balance Sheet, Cash Flow, Trial Balance, Budget vs Actual | ❌ **NOT STARTED** |
 | **Compliance** | Audit trails, Change logs, SOX, GDPR, Local GAAP/IFRS | ⚠️ **PARTIAL** — Audit trails on stock/leave/approvals; no GL audit trail |
 
-**Dynamics 365 BC = ~30 years of ERP development. Starium Phase 1 = 9 weeks of focused manufacturing ERP.**
+**Dynamics 365 BC = ~30 years of ERP development. Starium Phase 1 = 4 working weeks of focused manufacturing ERP (original plan: 9 weeks; delivered in 4 = 2.25× velocity).**
 
 ---
 
@@ -154,7 +154,7 @@ This is **core manufacturing ERP**. Phase 1 delivers it completely.
 
 ## 4. Detailed "Bit by Bit" 9-Phase Implementation Plan {#detailed-bit-by-bit-plan}
 
-### ✅ Phase 1: Procurement & Production (COMPLETED — 9 weeks)
+### ✅ Phase 1: Procurement & Production (COMPLETED — 4 working weeks; original plan: 9 weeks)
 
 | Deliverable | Status |
 |-------------|--------|

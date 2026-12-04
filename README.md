@@ -572,6 +572,10 @@ If any single platform goes down or becomes unreachable on a given network, the 
 **Git**: All changes committed and pushed to `main`. Cloudflare auto-deploys on push.
 **Tests**: 307/307 passing.
 **Build**: ✅ Success.
+**Timeline**: 13 working weeks across 6.5 calendar months (May–Dec 2026)
+- Phase 0 (Core Platform): 9 working weeks — QC, Production, HR, Warehouse, Pallet, Leave — 225 tests
+- Phase 1 (ERP Extension): 4 working weeks — Procurement, Warehouse Master, Production, Financial Core foundation — 307 tests
+- Original Phase 1 plan: 9 weeks; delivered in 4 (2.25× velocity)
 
 ---
 
