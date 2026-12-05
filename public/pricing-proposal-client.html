@@ -337,13 +337,54 @@ footer { border-top: 1.5px solid var(--border); margin-top: 56px; padding-top: 3
 
 @media print {
   header, .toc, #progress, .copy, .toast, .video-embed, .btn-primary, .btn-secondary { display: none !important; }
-  body { background: #fff; color: #000; }
-  .layout { grid-template-columns: 1fr; }
-  .card, .tw, pre, .callout, .module-card, .stat-box { break-inside: avoid; }
-  .hero { box-shadow: none; border-color: #000; }
-  .hero::after { background: #000 !important; }
-  .pill, .dot, .badge, .chip, .grad-text { color: #000 !important; background: transparent !important; border-color: #000 !important; box-shadow: none !important; }
-  a { color: inherit; text-decoration: none; }
+  body { background: #fff !important; color: #000 !important; }
+  .layout { grid-template-columns: 1fr !important; }
+
+  /* Force all backgrounds to white/transparent — no dark blocks */
+  * { background: transparent !important; }
+  .hero, .card, .callout, .tw, .module-card, .stat-box, .comparison-table table, .timeline-table table,
+  .pricing-table table, .highlight-box, .linkbox, .feature-card, .arch-item, .module-item, .reason-item,
+  .gitem, .step, .fnode, .video-card, .contact-cta, .badge, .pill, .dot, .chip { background: #fff !important; }
+
+  /* Force all text to black — no white-on-dark */
+  * { color: #000 !important; }
+  .text-2, .text-3, .muted { color: #333 !important; }
+
+  /* Remove all gradients */
+  .grad-text, .stat-box .num { -webkit-background-clip: initial !important; background-clip: initial !important; color: #000 !important; background: #fff !important; }
+
+  /* Remove shadows */
+  .card, .callout, .hero, .module-card, .stat-box, .feature-card, .arch-item, .video-card,
+  .gitem, .step, .fnode, .linkbox, .contact-cta { box-shadow: none !important; }
+
+  /* Borders to light gray */
+  .card, .callout, .tw, .module-card, .stat-box, .comparison-table table, .timeline-table table,
+  .pricing-table table, .feature-card, .arch-item, .gitem, .step, .fnode, .linkbox,
+  .module-item, .reason-item, .hero { border-color: #999 !important; border: 1px solid #999 !important; }
+
+  .hero { border-color: #000 !important; }
+  .hero::after { display: none !important; }
+
+  /* Table headers — white background, black text */
+  th { background: #fff !important; color: #000 !important; border-color: #999 !important; }
+  td { border-color: #ccc !important; }
+
+  /* Stat boxes — no gradient blocks */
+  .stat-box { background: #fff !important; border: 1px solid #999 !important; padding: 12px 8px; }
+  .stat-box .num { font-size: 24px; color: #000 !important; }
+  .stat-box .lbl { color: #333 !important; }
+
+  /* Callouts — no colored backgrounds */
+  .callout { background: #fff !important; border: 1px solid #999 !important; color: #000 !important; }
+  .callout .ct { color: #000 !important; }
+  .callout p { color: #000 !important; }
+
+  /* Break-inside avoid for key blocks */
+  .card, .tw, pre, .callout, .module-card, .stat-box, .highlight-box, .feature-card { break-inside: avoid; }
+
+  a { color: #000 !important; text-decoration: none; }
+
+  h1, h2, h3, h4 { color: #000 !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

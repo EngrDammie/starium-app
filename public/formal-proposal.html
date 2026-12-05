@@ -143,15 +143,18 @@ td:first-child { font-weight: 600; color: var(--forest); }
   body { background: #fff; padding: 0; }
   .sheet { box-shadow: none; border-radius: 0; max-width: none; }
   @page { size: A4; margin: 12mm; }
-  .callout { border: 1px solid #000; }
-  .masthead { background: #000 !important; }
-  .mast-rule, .masthead::after { background: #000 !important; }
-  .stat-box { border-color: #000; }
-  .stat-box .num { color: #000 !important; background: #000 !important; }
-  .highlight-box { border-color: #000; background: transparent !important; }
+  .callout { border: 1px solid #000; background: #fff !important; }
+  .masthead { background: #fff !important; color: #000 !important; }
+  .mast-rule, .masthead::after { background: #000 !important; height: 2px; }
+  .stat-box { border-color: #000; background: #fff !important; }
+  .stat-box .num { color: #000 !important; background: #fff !important; }
+  .stat-box .lbl { color: #000 !important; }
+  .highlight-box { border-color: #000; background: #fff !important; }
   .section-line { background: #000; }
-  th { background: #000 !important; color: #fff !important; border-color: #000; }
+  th { background: #fff !important; color: #000 !important; border-color: #000; }
+  td { border-color: #000; color: #000 !important; }
   .total-row td { background: #f0f0f0 !important; }
+  .grad-text { color: #000 !important; }
 }
 </style>
 </head>
