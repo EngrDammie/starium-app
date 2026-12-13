@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starium Rafa ERP — Leadership Presentation</title>
+
+    <!-- Fonts from Google Fonts — never system fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black:wght@800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+    /* ===========================================
+       CSS CUSTOM PROPERTIES (THEME)
+       Change these to change the whole look
+       =========================================== */
+    :root {
+        /* Colours — emerald/forest brand palette on dark stage */
+        --stage-bg: #0B3D26;
+        --slide-bg: #0B3D26;
+
+        --text-primary: #F7F3E8;
+        --text-secondary: #C87532;
+        --accent-emerald: #10B981;
+        --accent-gold: #D9A441;
+        --accent-green: #176B3A;
+        --card-bg: rgba(247, 243, 232, 0.06);
+        --card-border: rgba(217, 164, 65, 0.25);
+        --table-border: rgba(217, 164, 65, 0.18);
+        --stat-bg: rgba(16, 185, 129, 0.12);
+
+        /* Typography — authored at 1920×1080 stage size */
+        --font-display: 'Archivo Black', sans-serif;
+        --font-body: 'IBM Plex Sans', sans-serif;
+        --font-mono: 'Space Mono', monospace;
+
+        --title-size: 96px;
+        --section-size: 60px;
+        --body-size: 28px;
+        --small-size: 22px;
+        --tiny-size: 18px;
+
+        /* Spacing — authored at 1920×1080 stage size */
+        --slide-padding: 110px;
+        --content-gap: 48px;
+        --card-padding: 40px;
+
+        /* Animation */
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        --duration-normal: 0.8s;
+    }
+
+    /* ===========================================
+       viewport-base.css — MANDATORY FIXED STAGE
+       Include in full for every presentation.
+       =========================================== */
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: var(--stage-bg, #000);
+    }
+
+    .deck-viewport {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        background: var(--stage-bg, #000);
+    }
+
+    .deck-stage {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        transform-origin: 0 0;
+        background: var(--slide-bg, #fff);
+    }
+
+    .slide {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        display: block;
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        background: var(--slide-bg, #fff);
+    }
+
+    .slide.active,
+    .slide.visible {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+        z-index: 1;
+    }
+
+    img,
+    video,
+    canvas,
+    svg {
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    .deck-controls {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translateX(-50%);
+        z-index: 1000;
+    }
+
+    @media print {
+        html,
+        body {
+            width: 1920px;
+            height: auto;
+            overflow: visible;
+            background: #fff;
+        }
+
+        .deck-viewport {
+            position: static;
+            overflow: visible;
+            background: #fff;
+        }
+
+        .deck-stage {
+            position: static;
+            width: auto;
+            height: auto;
+            transform: none !important;
+            background: none;
+        }
+
+        .slide {
+            position: relative;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            pointer-events: auto !important;
+            width: 1920px;
+            height: 1080px;
+            break-after: page;
+            page-break-after: always;
+        }
+
+        .slide:last-child {
+            break-after: auto;
+            page-break-after: auto;
+        }
+
+        .deck-controls {
+            display: none !important;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.2s !important;
+        }
+    }
+
+    /* ===========================================
+       ANIMATIONS
+       Trigger via .visible class on active slide
+       =========================================== */
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity var(--duration-normal) var(--ease-out-expo),
+                    transform var(--duration-normal) var(--ease-out-expo);
+    }
+
+    .slide.visible .reveal {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .reveal:nth-child(1) { transition-delay: 0.1s; }
+    .reveal:nth-child(2) { transition-delay: 0.2s; }
+    .reveal:nth-child(3) { transition-delay: 0.3s; }
+    .reveal:nth-child(4) { transition-delay: 0.4s; }
+    .reveal:nth-child(5) { transition-delay: 0.5s; }
+    .reveal:nth-child(6) { transition-delay: 0.6s; }
+
+    .reveal-scale {
+        opacity: 0;
+        transform: scale(0.92);
+        transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    }
+
+    .slide.visible .reveal-scale {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    /* ===========================================
+       PRESENTATION LAYOUT — CUSTOM DESIGN
+       Dark forest stage, cream text, emerald/gold accents
+       =========================================== */
+
+    body {
+        font-family: var(--font-body);
+        color: var(--text-primary);
+        background: var(--stage-bg);
+    }
+
+    /* ---- Slide chrome (outside the 16:9 stage) ---- */
+    .deck-eyebrow {
+        position: fixed;
+        top: 34px;
+        left: 110px;
+        font-family: var(--font-mono);
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-gold);
+        z-index: 200;
+        pointer-events: none;
+    }
+
+    .deck-footer {
+        position: fixed;
+        bottom: 34px;
+        left: 110px;
+        font-family: var(--font-mono);
+        font-size: 16px;
+        color: rgba(247, 243, 232, 0.45);
+        z-index: 200;
+        pointer-events: none;
+    }
+
+    .deck-page-number {
+        position: fixed;
+        bottom: 34px;
+        right: 110px;
+        font-family: var(--font-mono);
+        font-size: 16px;
+        font-weight: 700;
+        color: rgba(247, 243, 232, 0.45);
+        z-index: 200;
+        pointer-events: none;
+    }
+
+    /* ---- Slide padding wrapper ---- */
+    .slide-wrap {
+        position: relative;
+        padding: var(--slide-padding);
+        height: 100%;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* ---- Title slide ---- */
+    .title-eyebrow {
+        font-family: var(--font-mono);
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent-gold);
+        margin-bottom: 24px;
+        display: inline-block;
+        padding-left: 4px;
+    }
+
+    .title-main {
+        font-family: var(--font-display);
+        font-size: var(--title-size);
+        font-weight: 900;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        margin: 0 0 32px 0;
+        color: var(--text-primary);
+    }
+
+    .title-accent-line {
+        width: 120px;
+        height: 6px;
+        background: var(--accent-emerald);
+        margin: 24px 0 36px 0;
+        border-radius: 3px;
+    }
+
+    .title-sub {
+        font-size: var(--body-size);
+        font-weight: 400;
+        line-height: 1.5;
+        color: rgba(247, 243, 232, 0.85);
+        max-width: 1100px;
+        margin: 0 0 60px 0;
+    }
+
+    .title-meta {
+        font-family: var(--font-mono);
+        font-size: var(--small-size);
+        font-weight: 500;
+        color: rgba(247, 243, 232, 0.7);
+        line-height: 1.8;
+    }
+
+    .title-meta strong {
+        color: var(--text-primary);
+        font-weight: 700;
+    }
+
+    /* ---- Section header (used on content slides) ---- */
+    .section-kicker {
+        font-family: var(--font-mono);
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent-gold);
+        margin-bottom: 16px;
+    }
+
+    .section-title {
+        font-family: var(--font-display);
+        font-size: var(--section-size);
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin: 0 0 24px 0;
+        color: var(--text-primary);
+    }
+
+    .section-title .highlight {
+        color: var(--accent-emerald);
+    }
+
+    /* ---- Body text ---- */
+    .body-text {
+        font-size: var(--body-size);
+        font-weight: 400;
+        line-height: 1.6;
+        color: rgba(247, 243, 232, 0.9);
+        margin-bottom: 32px;
+        max-width: 1200px;
+    }
+
+    .body-text p {
+        margin-bottom: 24px;
+    }
+
+    .body-text p:last-child {
+        margin-bottom: 0;
+    }
+
+    .body-text strong {
+        color: var(--text-primary);
+        font-weight: 600;
+    }
+
+    /* ---- Stat card ---- */
+    .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 32px;
+        margin-top: 48px;
+    }
+
+    .stat-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        padding: 40px 32px;
+        text-align: center;
+    }
+
+    .stat-number {
+        font-family: var(--font-display);
+        font-size: 56px;
+        font-weight: 900;
+        color: var(--accent-emerald);
+        line-height: 1;
+        margin-bottom: 12px;
+    }
+
+    .stat-label {
+        font-size: var(--small-size);
+        font-weight: 500;
+        color: rgba(247, 243, 232, 0.75);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    /* ---- Callout box ---- */
+    .callout {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-left: 5px solid var(--accent-emerald);
+        border-radius: 20px;
+        padding: 36px 44px;
+        margin-top: 48px;
+        max-width: 1100px;
+    }
+
+    .callout-title {
+        font-family: var(--font-display);
+        font-size: 34px;
+        font-weight: 900;
+        color: var(--text-primary);
+        margin: 0 0 14px 0;
+    }
+
+    .callout-text {
+        font-size: var(--body-size);
+        font-weight: 400;
+        line-height: 1.6;
+        color: rgba(247, 243, 232, 0.85);
+        margin: 0;
+    }
+
+    /* ---- Module cards grid ---- */
+    .module-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        margin-top: 40px;
+    }
+
+    .module-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 18px;
+        padding: 32px 28px;
+        transition: border-color 0.3s ease;
+    }
+
+    .module-card:hover {
+        border-color: var(--accent-emerald);
+    }
+
+    .module-icon {
+        font-size: 32px;
+        margin-bottom: 16px;
+        display: inline-block;
+    }
+
+    .module-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 0 0 10px 0;
+        line-height: 1.3;
+    }
+
+    .module-desc {
+        font-size: 17px;
+        line-height: 1.5;
+        color: rgba(247, 243, 232, 0.7);
+        margin: 0;
+    }
+
+    /* ---- Category label ---- */
+    .category-badge {
+        font-family: var(--font-mono);
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-gold);
+        margin-bottom: 12px;
+        display: inline-block;
+    }
+
+    /* ---- Comparison table ---- */
+    .comp-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 14px;
+        margin-top: 40px;
+    }
+
+    .comp-table th {
+        text-align: left;
+        font-family: var(--font-mono);
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent-gold);
+        padding: 16px 32px 16px 0;
+        border-bottom: none;
+    }
+
+    .comp-table td {
+        font-size: 22px;
+        font-weight: 500;
+        color: var(--text-primary);
+        padding: 16px 32px 16px 0;
+        border-bottom: 1px solid var(--table-border);
+    }
+
+    .comp-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .comp-table .label-col {
+        width: 340px;
+        color: rgba(247, 243, 232, 0.55);
+        font-weight: 400;
+    }
+
+    .comp-table .dynamics-col {
+        color: rgba(247, 243, 232, 0.7);
+    }
+
+    .comp-table .starium-col {
+        color: var(--accent-emerald);
+        font-weight: 700;
+    }
+
+    .comp-table .total-row td {
+        color: var(--text-primary);
+        font-weight: 900;
+        font-size: 26px;
+        border-top: 2px solid var(--card-border);
+        border-bottom: none;
+        padding-top: 24px;
+    }
+
+    .comp-table .total-row .starium-col {
+        color: var(--accent-emerald);
+    }
+
+    /* ---- Feature grid (architecture) ---- */
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px;
+        margin-top: 52px;
+    }
+
+    .feature-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 22px;
+        padding: 44px 40px;
+    }
+
+    .feature-number {
+        font-family: var(--font-display);
+        font-size: 110px;
+        font-weight: 900;
+        color: rgba(217, 164, 65, 0.08);
+        line-height: 1;
+        margin: 0 0 20px 0;
+    }
+
+    .feature-title {
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 900;
+        color: var(--text-primary);
+        margin: 0 0 14px 0;
+        line-height: 1.2;
+    }
+
+    .feature-text {
+        font-size: 21px;
+        line-height: 1.55;
+        color: rgba(247, 243, 232, 0.8);
+        margin: 0;
+    }
+
+    /* ---- Reason cards ---- */
+    .reason-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin-top: 52px;
+    }
+
+    .reason-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 22px;
+        padding: 40px 36px;
+    }
+
+    .reason-icon {
+        font-size: 36px;
+        margin-bottom: 20px;
+        display: inline-block;
+    }
+
+    .reason-title {
+        font-family: var(--font-display);
+        font-size: 26px;
+        font-weight: 900;
+        color: var(--text-primary);
+        margin: 0 0 14px 0;
+        line-height: 1.25;
+    }
+
+    .reason-text {
+        font-size: 19px;
+        line-height: 1.55;
+        color: rgba(247, 243, 232, 0.8);
+        margin: 0;
+    }
+
+    /* ---- Roadmap / timeline ---- */
+    .roadmap {
+        margin-top: 52px;
+    }
+
+    .roadmap-item {
+        display: flex;
+        gap: 40px;
+        margin-bottom: 44px;
+        align-items: flex-start;
+    }
+
+    .roadmap-week {
+        font-family: var(--font-display);
+        font-size: 40px;
+        font-weight: 900;
+        color: var(--accent-gold);
+        line-height: 1;
+        min-width: 120px;
+    }
+
+    .roadmap-content h4 {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 0 0 10px 0;
+    }
+
+    .roadmap-content p {
+        font-size: 20px;
+        line-height: 1.5;
+        color: rgba(247, 243, 232, 0.85);
+        margin: 0;
+    }
+
+    /* ---- Contact / closing ---- */
+    .contact-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-left: 6px solid var(--accent-emerald);
+        border-radius: 24px;
+        padding: 60px 72px;
+        max-width: 1100px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .contact-title {
+        font-family: var(--font-display);
+        font-size: 56px;
+        font-weight: 900;
+        color: var(--text-primary);
+        margin: 0 0 24px 0;
+        line-height: 1.1;
+    }
+
+    .contact-sub {
+        font-size: var(--body-size);
+        line-height: 1.6;
+        color: rgba(247, 243, 232, 0.85);
+        margin: 0 0 48px 0;
+    }
+
+    .contact-info {
+        font-family: var(--font-mono);
+        font-size: 22px;
+        font-weight: 500;
+        color: var(--text-primary);
+        line-height: 2.2;
+    }
+
+    .contact-info a {
+        color: var(--accent-emerald);
+        text-decoration: none;
+    }
+
+    .contact-info a:hover {
+        text-decoration: underline;
+    }
+
+    .next-steps {
+        margin-top: 56px;
+        text-align: left;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .next-steps-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 24px;
+    }
+
+    .next-step-item {
+        display: flex;
+        gap: 24px;
+        margin-bottom: 18px;
+        align-items: flex-start;
+    }
+
+    .next-step-dot {
+        font-size: 20px;
+        color: var(--accent-emerald);
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .next-step-text {
+        font-size: 20px;
+        line-height: 1.5;
+        color: rgba(247, 243, 232, 0.85);
+    }
+
+    /* ---- Live demo slide ---- */
+    .demo-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 24px;
+        padding: 56px 72px;
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+
+    .demo-title {
+        font-family: var(--font-display);
+        font-size: 44px;
+        font-weight: 900;
+        color: var(--text-primary);
+        margin: 0 0 24px 0;
+    }
+
+    .demo-steps {
+        margin-top: 40px;
+    }
+
+    .demo-step {
+        display: flex;
+        gap: 32px;
+        margin-bottom: 30px;
+        align-items: flex-start;
+    }
+
+    .demo-step-num {
+        font-family: var(--font-display);
+        font-size: 48px;
+        font-weight: 900;
+        color: rgba(217, 164, 65, 0.12);
+        min-width: 90px;
+    }
+
+    .demo-step-text {
+        font-size: 22px;
+        line-height: 1.55;
+        color: rgba(247, 243, 232, 0.9);
+    }
+
+    .demo-note {
+        font-size: 20px;
+        font-style: italic;
+        color: var(--accent-gold);
+        margin-top: 40px;
+        text-align: center;
+    }
+
+    /* ---- Controls outside stage ---- */
+    .nav-hint {
+        position: fixed;
+        bottom: 34px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: var(--font-mono);
+        font-size: 14px;
+        color: rgba(247, 243, 232, 0.35);
+        z-index: 200;
+        pointer-events: none;
+    }
+
+    /* ---- Edit mode hotzone (top-left corner) ---- */
+    .edit-hotzone {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 80px;
+        height: 80px;
+        z-index: 10000;
+        cursor: pointer;
+    }
+
+    .edit-toggle {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 10001;
+        background: var(--accent-emerald);
+        color: var(--stage-bg);
+        border: none;
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-family: var(--font-mono);
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .edit-toggle.show,
+    .edit-toggle.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* ===========================================
+       PRESENTATION CONTROLLER
+       =========================================== */
+    </style>
+</head>
+<body>
+
+    <div class="deck-eyebrow">STARIUM RAFA ERP · LEADERSHIP PRESENTATION</div>
+
+    <div class="deck-viewport">
+        <main class="deck-stage" id="deckStage">
+
+            <!-- ===========================================
+                 SLIDE 1 — TITLE
+                 =========================================== -->
+            <section class="slide title-slide active visible">
+                <div class="slide-wrap">
+                    <div class="title-eyebrow">Starium Rafa Detergents Ltd · Lagos, Nigeria</div>
+                    <h1 class="title-main reveal">Starium Rafa<br>Enterprise ERP</h1>
+                    <div class="title-accent-line reveal"></div>
+                    <p class="title-sub reveal">A factory operating system built by your QC officer — already live, already tested, ready to scale.</p>
+                    <div class="title-meta reveal">
+                        <div><strong>Presenter:</strong> Engr. Damilare Paul Ayodele · Dammie Optimus Solutions</div>
+                        <div><strong>Role proposed:</strong> Chief Software Architect / Senior Software Engineer · HOD, IT Department</div>
+                        <div><strong>Date:</strong> December 2026</div>
+                    </div>
+                    <div class="reveal" style="margin-top: 64px;">
+                        <div class="title-meta" style="font-size: 20px;">
+                            <strong>Live system:</strong> <a href="https://starium-app.dammieoptimus.workers.dev" style="color: var(--accent-emerald); text-decoration: none;">starium-app.dammieoptimus.workers.dev</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 2 — THE PROBLEM
+                 =========================================== -->
+            <section class="slide">
+                <div class="slide-wrap">
+                    <div class="section-kicker reveal">01 · THE PROBLEM</div>
+                    <h2 class="section-title reveal">You are paying Microsoft<br><span class="highlight">forever</span> and owning nothing.</h2>
+                    <div class="comp-table reveal">
+                        <thead>
+                            <tr>
+                                <th class="label-col">Component (2 years)</th>
+                                <th class="dynamics-col">Dynamics 365 Essentials</th>
+                                <th class="starium-col">Starium Rafa ERP</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="label-col">Licences (15–25 users)</td>
+                                <td class="dynamics-col">$50k–$84k</td>
+                                <td class="starium-col"><strong>$0</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="label-col">Implementation partner</td>
+                                <td class="dynamics-col">$48k–$144k</td>
+                                <td class="starium-col"><strong>Included</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="label-col">Partner support retainer</td>
+                                <td class="dynamics-col">$48k–$120k</td>
+                                <td class="starium-col"><strong>In retainer</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="label-col">Custom features</td>
+                                <td class="dynamics-col">$150–300/hr, weeks</td>
+                                <td class="starium-col"><strong>Days, in retainer</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="label-col">Per-user fees</td>
+                                <td class="dynamics-col">$70–100/mo per user</td>
+                                <td class="starium-col"><strong>Zero</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="label-col">Ownership</td>
+                                <td class="dynamics-col">Rent forever</td>
+                                <td class="starium-col"><strong>You own it</strong></td>
+                            </tr>
+                            <tr class="total-row">
+                                <td class="label-col">2-year total</td>
+                                <td class="dynamics-col"><strong>$190k–$400k+</strong> (₦313M–₦660M)</td>
+                                <td class="starium-col"><strong>$220,000</strong> (₦363M)</td>
+                            </tr>
+                        </tbody>
+                    </div>
+                    <div class="callout reveal">
+                        <div class="callout-title">The bottom line</div>
+                        <p class="callout-text">At ₦1,650 per dollar (CBN I&E rate), Dynamics 365 costs between ₦313M and ₦660M over two years — and you own nothing. Stop paying, lose access. My system costs ₦363M over two years, and the code, data, and architecture are yours forever.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 3 — WHAT I'VE BUILT
+                 =========================================== -->
+            <section class="slide">
+                <div class="slide-wrap">
+                    <div class="section-kicker reveal">02 · WHAT IS ALREADY LIVE</div>
+                    <h2 class="section-title reveal">22 modules.<br><span class="highlight">307 tests passing.</span> Zero licence fees.</h2>
+                    <div class="category-badge reveal">QC &amp; Production</div>
+                    <div class="module-grid reveal">
+                        <div class="module-card">
+                            <span class="module-icon">📊</span>
+                            <h3 class="module-title">Powder Density Testing</h3>
+                            <p class="module-desc">Level 9 & BOT modes, colour-coded machine grid, buggy number assignment.</p>
+                        </div>
+                        <div class="module-card">
+                            <span class="module-icon">📦</span>
+                            <h3 class="module-title">Sachet Production Checks</h3>
+                            <p class="module-desc">String Weight, Bag Inspection, Carton Inspection per machine per round.</p>
+                        </div>
+                        <div class="module-card">
+                            <span class="module-icon">🗑️</span>
+                            <h3 class="module-title">Carton & Laminate Waste</h3>
+                            <p class="module-desc">Per-machine tracking with smart validation and high-waste alerts.</p>
+                        </div>
+                        <div class="module-card">
+                            <span class="module-icon">🛢️</span>
+                            <h3 class="module-title">Empty Silos System</h3>
+                            <p class="module-desc">Cross-shift tracking, auto-refill detection, broadcast alerts.</p>
+                        </div>
+                        <div class="module-card">
+                            <span class="module-icon">🛑</span>
+                            <h3 class="module-title">Stopped Machines</h3>
+                            <p class="module-desc">Issue definitions, click-solve, four-colour state grid.</p>
+                        </div>
+                        <div class="module-card">
+                            <span class="module-icon">📦</span>
+                            <h3 class="module-title">Pallet Transfer</h3>
+                            <p class="module-desc">Production floor to warehouse, per-shift tracking, offline queue.</p>
+                        </div>
+                    </div>
+                    <div class="category-badge reveal" style="margin-top: 36px;">Warehouse &amp; Procurement</div>
+                    <div class="module-grid reveal">
+                        <div class="module-card">
+                            <span class="module-icon">📋</span>
+                            <h3 class="module-title">Purchase Orders</h3>
+                            <p class="module-desc">Multi-line POs with configurable 3-step approval workflow.</p>
+                        </div>
+                        <div class="module-card">
+                            <span class="module-icon">📥</span>
+                            <h3 class="module-title">Goods Receipt (GRN)</h3>
+                            <p class="module-desc">Receive against PO, auto lot numbers, three-way match.</p>
+                        </div>
+                        <div class="module-card">
+                            <span class="module-icon">🧾</span>
+                            <h3 class="module-title">Credit Notes</h3>
+                            <p class="module-desc">Auto-drafted from shortfalls, full lifecycle tracking.</p>
+                        </div>
+                        <div class="module-card">
+                            <span class="module-icon">📤</span>
+                            <h3 class="module-title">Stock Transfers</h3>
+                            <p class="module-desc">Any warehouse to any warehouse, two-step confirm.</p>
+                        </div>
+                        <div class="module-card">
+                            <span class="module-icon">🏪</span>
+                            <h3 class="module-title">Bin View</h3>
+                            <p class="module-desc">Real-time stock per bin, ~1,500 bins across five warehouses.</p>
+                        </div>
+                        <div class="module-card">
+                            <span class="module-icon">📊</span>
+                            <h3 class="module-title">Master Data</h3>
+                            <p class="module-desc">Items, warehouses, bins, vendors — separate collections with CRUD.</p>
+                        </div>
+                    </div>
+                    <div class="category-badge reveal" style="margin-top: 36px;">HR &amp; Executive</div>
+                    <div class="module-grid reveal">
+                        <div class="module-card">
+                            <span class="module-icon">👤</span>
+                            <h3 class="module-title">Employee Onboarding &amp; Leave</h3>
+                            <p class="module-desc">Zero-paper leave requests, three-stage approval chain, printable A4 form.</p>
+                        </div>
+                        <div class="module-card">
+                            <span class="module-icon">🔐</span>
+                            <h3 class="module-title">User Management (RBAC)</h3>
+                            <p class="module-desc">System, department, and action roles — all configurable at runtime.</p>
+                        </div>
+                        <div class="module-card">
+                            <span class="module-icon">📊</span>
+                            <h3 class="module-title">Command Center Dashboard</h3>
+                            <p class="module-desc">Nine live metric cards, real-time factory health in under five seconds.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 4 — THE PROOF
+                 =========================================== -->
+            <section class="slide">
+                <div class="slide-wrap">
+                    <div class="section-kicker reveal">03 · DELIVERY PROOF</div>
+                    <h2 class="section-title reveal">13 working weeks.<br><span class="highlight">Solo.</span> Verified in git.</h2>
+                    <div class="stat-grid reveal">
+                        <div class="stat-card">
+                            <div class="stat-number">22</div>
+                            <div class="stat-label">Modules Live</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">307</div>
+                            <div class="stat-label">Tests Passing</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">13</div>
+                            <div class="stat-label">Working Weeks</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">80</div>
+                            <div class="stat-label">Commit Days</div>
+                        </div>
+                    </div>
+                    <div class="reveal" style="margin-top: 52px;">
+                        <div class="roadmap">
+                            <div class="roadmap-item">
+                                <div class="roadmap-week">Phase 0</div>
+                                <div class="roadmap-content">
+                                    <h4>Core Platform — 9 working weeks (May–Nov)</h4>
+                                    <p>QC, Production, HR, Warehouse, Pallet, Leave modules. 225 tests passing. Triple-redundant hosting established.</p>
+                                </div>
+                            </div>
+                            <div class="roadmap-item">
+                                <div class="roadmap-week">Phase 1</div>
+                                <div class="roadmap-content">
+                                    <h4>ERP Extension — 4 working weeks (Nov 10–Dec 4)</h4>
+                                    <p>Procurement, Warehouse Master, Production, Financial Core foundation. 307 tests total. Planned: 9 weeks. Actual: 4 weeks — 2.25× plan velocity.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="callout reveal">
+                        <div class="callout-title">Every commit is real</div>
+                        <p class="callout-text">80 commit days across 28 calendar weeks (27 May – 4 December 2026). 22 active weeks. 13 weeks with five or more commits. This is not a prototype — it is production code running on your factory floor today.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 5 — ARCHITECTURE
+                 =========================================== -->
+            <section class="slide">
+                <div class="slide-wrap">
+                    <div class="section-kicker reveal">04 · HOW IT IS BUILT</div>
+                    <h2 class="section-title reveal">One architect.<br><span class="highlight">One codebase.</span> Full ownership.</h2>
+                    <div class="feature-grid reveal">
+                        <div class="feature-card">
+                            <div class="feature-number">01</div>
+                            <h3 class="feature-title">Offline-First Engine</h3>
+                            <p class="feature-text">16+ independent localStorage queues. Auto-syncs when the connection returns. Zero data loss by design.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-number">02</div>
+                            <h3 class="feature-title">3-Tier RBAC</h3>
+                            <p class="feature-text">System Role → Department Roles → Action Roles. All configurable at runtime. Ghost Admin failover if authentication goes down.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-number">03</div>
+                            <h3 class="feature-title">Real-Time Everywhere</h3>
+                            <p class="feature-text">All data uses live subscriptions. No manual refresh. Dashboard updates in under five seconds.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-number">04</div>
+                            <h3 class="feature-title">Triple-Redundant Deploy</h3>
+                            <p class="feature-text">Push to main → builds → deploys to Firebase, GitHub Pages, and Cloudflare Workers. Cloudflare bypasses Nigerian carrier blocks — no VPN needed.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-number">05</div>
+                            <h3 class="feature-title">Test-Driven</h3>
+                            <p class="feature-text">307 unit tests covering approval engine (17 tests), stock ledger, variance calculations, BOM versioning, queue mechanics.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-number">06</div>
+                            <h3 class="feature-title">Nigeria-Network Ready</h3>
+                            <p class="feature-text">Works on MTN, Airtel, Glo, 9mobile. Staff enter data from the factory floor; managers monitor from anywhere.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 6 — BUSINESS CASE
+                 =========================================== -->
+            <section class="slide">
+                <div class="slide-wrap">
+                    <div class="section-kicker reveal">05 · THE BUSINESS CASE</div>
+                    <h2 class="section-title reveal">$220,000 over two years.<br><span class="highlight">And you own it.</span></h2>
+                    <div class="comp-table reveal">
+                        <thead>
+                            <tr>
+                                <th class="label-col">Component</th>
+                                <th class="dynamics-col">Dynamics 365 (2 yrs)</th>
+                                <th class="starium-col">Starium Rafa ERP (2 yrs)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="label-col">Phase 2 Development</td>
+                                <td class="dynamics-col">Not included</td>
+                                <td class="starium-col"><strong>$100,000</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="label-col">Monthly Retainer (24 months)</td>
+                                <td class="dynamics-col">Not included</td>
+                                <td class="starium-col"><strong>$120,000</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="label-col">Licences</td>
+                                <td class="dynamics-col">$50k–$84k</td>
+                                <td class="starium-col"><strong>$0</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="label-col">Per-user fees</td>
+                                <td class="dynamics-col">$70–100/mo/user</td>
+                                <td class="starium-col"><strong>Zero</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="label-col">Custom features</td>
+                                <td class="dynamics-col">Weeks, $150–300/hr</td>
+                                <td class="starium-col"><strong>Days, in retainer</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="label-col">Ownership</td>
+                                <td class="dynamics-col">Rent forever</td>
+                                <td class="starium-col"><strong>Yours — code, data, architecture</strong></td>
+                            </tr>
+                            <tr class="total-row">
+                                <td class="label-col">2-year total</td>
+                                <td class="dynamics-col"><strong>$190k–$400k+</strong></td>
+                                <td class="starium-col"><strong>$220,000</strong> (₦363M)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="callout reveal">
+                        <div class="callout-title">Blended rate: $9,167 per month</div>
+                        <p class="callout-text">₦15.1M per month at ₦1,650 per dollar. Complete ERP + dedicated architect + infrastructure + full ownership. Invoice in USD at CBN I&E rate + 2% buffer. NGN equivalent accepted.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 7 — PHASE 2 ROADMAP
+                 =========================================== -->
+            <section class="slide">
+                <div class="slide-wrap">
+                    <div class="section-kicker reveal">06 · PHASE 2 ROADMAP</div>
+                    <h2 class="section-title reveal">The next 25 weeks —<br><span class="highlight">Financial Core built for your factory.</span></h2>
+                    <div class="roadmap reveal">
+                        <div class="roadmap-item">
+                            <div class="roadmap-week">Weeks 1–4</div>
+                            <div class="roadmap-content">
+                                <h4>GL + Chart of Accounts + Dimensions + Journal Engine</h4>
+                                <p>Trial balance, period locking, double-entry foundation.</p>
+                            </div>
+                        </div>
+                        <div class="roadmap-item">
+                            <div class="roadmap-week">Weeks 5–7</div>
+                            <div class="roadmap-content">
+                                <h4>AP + AR (Vendor & Customer Ledgers)</h4>
+                                <p>Payments, invoicing, VAT handling.</p>
+                            </div>
+                        </div>
+                        <div class="roadmap-item">
+                            <div class="roadmap-week">Weeks 8–13</div>
+                            <div class="roadmap-content">
+                                <h4>Cost Accounting</h4>
+                                <p>Standard vs actual, material/labour/overhead variance, WIP, period close.</p>
+                            </div>
+                        </div>
+                        <div class="roadmap-item">
+                            <div class="roadmap-week">Weeks 14–16</div>
+                            <div class="roadmap-content">
+                                <h4>Financial Reporting</h4>
+                                <p>P&L, Balance Sheet, Cash Flow, Budget vs Actual, drill-down.</p>
+                            </div>
+                        </div>
+                        <div class="roadmap-item">
+                            <div class="roadmap-week">Weeks 17–19</div>
+                            <div class="roadmap-content">
+                                <h4>Nigerian Compliance</h4>
+                                <p>FIRS e-invoicing, WHT, audit trail, role segregation.</p>
+                            </div>
+                        </div>
+                        <div class="roadmap-item">
+                            <div class="roadmap-week">Weeks 20–25</div>
+                            <div class="roadmap-content">
+                                <h4>UAT, Data Migration, Training, Go-Live</h4>
+                                <p>Polish and handover.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="callout reveal" style="max-width: 900px;">
+                        <div class="callout-title">Rate: $4,000 per week × 25 weeks = $100,000</div>
+                        <p class="callout-text">Retainer begins month 6 at $5,000 per month. Cancellable with 30 days' notice. Milestone payments tied to demo-able deliverables — you pay for value, not time.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 8 — WHY HIRE ME
+                 =========================================== -->
+            <section class="slide">
+                <div class="slide-wrap">
+                    <div class="section-kicker reveal">07 · WHY HIRE ME</div>
+                    <h2 class="section-title reveal">One person.<br><span class="highlight">One codebase.</span> Your factory.</h2>
+                    <div class="reason-grid reveal">
+                        <div class="reason-card">
+                            <span class="reason-icon">📡</span>
+                            <h3 class="reason-title">Zero Data Loss, Even Offline</h3>
+                            <p class="reason-text">Factory internet goes down. Work never stops. Everything saves locally and syncs when the connection returns.</p>
+                        </div>
+                        <div class="reason-card">
+                            <span class="reason-icon">🖨️</span>
+                            <h3 class="reason-title">Boardroom-Ready Reports</h3>
+                            <p class="reason-text">PDF and CSV exports for every meeting. Print-ready A4. Charts that look professional, not like spreadsheet screenshots.</p>
+                        </div>
+                        <div class="reason-card">
+                            <span class="reason-icon">🏠</span>
+                            <h3 class="reason-title">Complete Ownership</h3>
+                            <p class="reason-text">No per-user fees. No vendor lock-in. No surprise price hikes. You own the code, the data, and the architecture.</p>
+                        </div>
+                        <div class="reason-card">
+                            <span class="reason-icon">📈</span>
+                            <h3 class="reason-title">Built for Scale</h3>
+                            <p class="reason-text">Add machines, lines, users, warehouses, SKUs instantly. No re-platforming needed.</p>
+                        </div>
+                        <div class="reason-card">
+                            <span class="reason-icon">🇳🇬</span>
+                            <h3 class="reason-title">Nigeria-Network Ready</h3>
+                            <p class="reason-text">Cloudflare Workers deployment means the app loads on all carriers — no VPN needed.</p>
+                        </div>
+                        <div class="reason-card">
+                            <span class="reason-icon">👷</span>
+                            <h3 class="reason-title">Your QC Officer Built This</h3>
+                            <p class="reason-text">I know your machines, your shifts, your people, your waste problems. I built this while doing my full QC job.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 9 — LIVE DEMO
+                 =========================================== -->
+            <section class="slide">
+                <div class="slide-wrap">
+                    <div class="section-kicker reveal">08 · LIVE DEMONSTRATION</div>
+                    <h2 class="section-title reveal">See it running.<br><span class="highlight">On your screen.</span></h2>
+                    <div class="demo-card reveal">
+                        <div class="demo-title">Live Demo — Command Center</h2>
+                        <div class="demo-steps reveal">
+                            <div class="demo-step">
+                                <div class="demo-step-num">01</div>
+                                <div class="demo-step-text">Open <a href="https://starium-app.dammieoptimus.workers.dev" style="color: var(--accent-emerald); text-decoration: none;">starium-app.dammieoptimus.workers.dev</a> on any device.</div>
+                            </div>
+                            <div class="demo-step">
+                                <div class="demo-step-num">02</div>
+                                <div class="demo-step-text">View the Command Center — nine live metric cards showing real-time factory health.</div>
+                            </div>
+                            <div class="demo-step">
+                                <div class="demo-step-num">03</div>
+                                <div class="demo-step-text">Click into Production Variance — charts, tables, export to CSV or PDF.</div>
+                            </div>
+                            <div class="demo-step">
+                                <div class="demo-step-num">04</div>
+                                <div class="demo-step-text">Show Pallet Transfer — calculator, day vs night comparison.</div>
+                            </div>
+                            <div class="demo-step">
+                                <div class="demo-step-num">05</div>
+                                <div class="demo-step-text">Open on a phone — proves mobile responsiveness, no app install needed.</div>
+                            </div>
+                        </div>
+                        <div class="demo-note reveal">"This is already yours. The only question is whether we formalise the partnership."</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 10 — THE ASK
+                 =========================================== -->
+            <section class="slide">
+                <div class="slide-wrap">
+                    <div class="section-kicker reveal">09 · THE ASK</div>
+                    <h2 class="section-title reveal">Employ me to lead<br><span class="highlight">your IT department.</span></h2>
+                    <div class="callout reveal" style="max-width: 1100px;">
+                        <div class="callout-title">Role: Chief Software Architect / Senior Software Engineer · HOD, IT Department</div>
+                        <p class="callout-text">Employer: Starium Rafa Detergents Ltd · Location: Lagos, Nigeria (on-site with remote flexibility)</p>
+                    </div>
+                    <div class="reveal" style="margin-top: 48px;">
+                        <div class="stat-grid" style="grid-template-columns: repeat(3, 1fr);">
+                            <div class="stat-card">
+                                <div class="stat-number">Phase 1</div>
+                                <div class="stat-label">Complete — 22 modules, live</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">Phase 2</div>
+                                <div class="stat-label">Financial Core — 25 weeks, $100,000</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">$220,000</div>
+                                <div class="stat-label">Total 2-year investment (₦363M)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="callout reveal">
+                        <div class="callout-title">Terms</div>
+                        <p class="callout-text">Starium Rafa owns all code, schemas, and documentation. Retainer ($5,000/month from month 6) cancellable with 30 days' notice. Mutual NDA — factory data never leaves your infrastructure.</p>
+                    </div>
+                    <div class="reveal" style="margin-top: 48px; font-size: 34px; font-family: var(--font-display); font-weight: 900; color: var(--text-primary);">
+                        Let us start Monday.
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===========================================
+                 SLIDE 11 — NEXT STEPS & CONTACT
+                 =========================================== -->
+            <section class="slide">
+                <div class="slide-wrap">
+                    <div class="section-kicker reveal">10 · NEXT STEPS</div>
+                    <h2 class="section-title reveal">Let's start Monday.</h2>
+                    <div class="contact-card reveal">
+                        <div class="contact-title">Engr. Damilare Paul Ayodele</div>
+                        <div class="contact-sub">Dammie Optimus Solutions · Lagos, Nigeria</div>
+                        <div class="contact-info">
+                            <div>📞 +234 705 333 1253</div>
+                            <div>💬 WhatsApp: <a href="https://wa.me/2347053331253">wa.me/2347053331253</a></div>
+                            <div>🌐 Live: <a href="https://starium-app.dammieoptimus.workers.dev">starium-app.dammieoptimus.workers.dev</a></div>
+                            <div>📂 GitHub: <a href="https://github.com/EngrDammie/starium-app">github.com/EngrDammie/starium-app</a></div>
+                        </div>
+                    </div>
+                    <div class="next-steps reveal">
+                        <div class="next-steps-title">Immediate next steps:</div>
+                        <div class="next-step-item">
+                            <div class="next-step-dot">1</div>
+                            <div class="next-step-text">Review this proposal with the Plant Manager and Finance Director.</div>
+                        </div>
+                        <div class="next-step-item">
+                            <div class="next-step-dot">2</div>
+                            <div class="next-step-text">Schedule a live demo walkthrough of the running system.</div>
+                        </div>
+                        <div class="next-step-item">
+                            <div class="next-step-dot">3</div>
+                            <div class="next-step-text">Agree on the Phase 2 Financial Core start date.</div>
+                        </div>
+                        <div class="next-step-item">
+                            <div class="next-step-dot">4</div>
+                            <div class="next-step-text">Sign the engagement letter.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div class="deck-controls">
+        <div class="nav-hint reveal">← → · Space · Page Up/Down · Swipe</div>
+    </div>
+
+    <div class="edit-hotzone" id="editHotzone" title="Edit mode (press E)"></div>
+    <button class="edit-toggle" id="editToggle" title="Edit mode (E)">✎ Edit</button>
+
+    <script>
+    /* ===========================================
+       SLIDE PRESENTATION CONTROLLER
+       =========================================== */
+    (function() {
+        'use strict';
+
+        var deckStage = document.getElementById('deckStage');
+        var slides = document.querySelectorAll('.slide');
+        var currentSlide = 0;
+        var totalSlides = slides.length;
+        var editMode = false;
+
+        // ---- Stage scaling (fixed 16:9, uniform scale) ----
+        function setupStageScale() {
+            var factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+            var x = (window.innerWidth - 1920 * factor) / 2;
+            var y = (window.innerHeight - 1080 * factor) / 2;
+            deckStage.style.transform = 'translate(' + x + 'px, ' + y + 'px) scale(' + factor + ')';
+        }
+
+        setupStageScale();
+        window.addEventListener('resize', setupStageScale);
+
+        // ---- Update footer page number ----
+        function updateFooter() {
+            var footer = document.querySelector('.deck-page-number');
+            if (footer) {
+                footer.textContent = String(currentSlide + 1).padStart(2, '0') + ' / ' + String(totalSlides).padStart(2, '0');
+            }
+        }
+
+        // ---- Show a specific slide ----
+        function showSlide(index) {
+            currentSlide = Math.max(0, Math.min(index, totalSlides - 1));
+            slides.forEach(function(slide, i) {
+                slide.classList.toggle('active', i === currentSlide);
+                slide.classList.toggle('visible', i === currentSlide);
+            });
+            updateFooter();
+        }
+
+        // ---- Keyboard navigation ----
+        document.addEventListener('keydown', function(e) {
+            if (e.target.getAttribute('contenteditable')) return;
+
+            if (e.key === 'e' || e.key === 'E') {
+                toggleEditMode();
+                return;
+            }
+
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                e.preventDefault();
+                showSlide(currentSlide + 1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                showSlide(currentSlide - 1);
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                showSlide(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                showSlide(totalSlides - 1);
+            }
+        });
+
+        // ---- Touch / swipe navigation ----
+        var touchStartX = 0;
+        var touchStartY = 0;
+
+        document.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+
+        document.addEventListener('touchend', function(e) {
+            var touchEndX = e.changedTouches[0].screenX;
+            var touchEndY = e.changedTouches[0].screenY;
+            var dx = touchEndX - touchStartX;
+            var dy = touchEndY - touchStartY;
+
+            if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 60) {
+                if (dx > 0) showSlide(currentSlide - 1);
+                else showSlide(currentSlide + 1);
+            }
+        }, { passive: true });
+
+        // ---- Mouse wheel navigation ----
+        var wheelTimeout = null;
+        document.addEventListener('wheel', function(e) {
+            if (editMode) return;
+            clearTimeout(wheelTimeout);
+            wheelTimeout = setTimeout(function() {
+                if (e.deltaY > 0) showSlide(currentSlide + 1);
+                else showSlide(currentSlide - 1);
+            }, 120);
+        }, { passive: true });
+
+        // ---- Initialise ----
+        showSlide(0);
+
+        // ===========================================
+        // INLINE EDITING
+        // ===========================================
+        var editHotzone = document.getElementById('editHotzone');
+        var editToggle = document.getElementById('editToggle');
+        var hideTimeout = null;
+
+        function toggleEditMode() {
+            editMode = !editMode;
+            document.body.classList.toggle('edit-active', editMode);
+            editToggle.classList.toggle('active', editMode);
+
+            if (editMode) {
+                slides.forEach(function(slide) {
+                    slide.querySelectorAll('[contenteditable]').forEach(function(el) {
+                        el.removeAttribute('contenteditable');
+                    });
+                });
+                var editable = document.querySelector('.slide.active').querySelectorAll('h1, h2, h3, p, .stat-number, .stat-label, .feature-title, .feature-text, .reason-title, .reason-text, .callout-text, .callout-title, .title-main, .title-sub, .title-meta, .section-title, .section-kicker, .body-text, .module-title, .module-desc, .contact-title, .contact-sub, .contact-info, .next-step-text, .next-steps-title, .demo-title, .demo-step-text, .demo-note');
+                editable.forEach(function(el) {
+                    el.setAttribute('contenteditable', 'true');
+                    el.style.outline = '2px solid var(--accent-emerald)';
+                    el.style.outlineOffset = '2px';
+                });
+            } else {
+                document.querySelectorAll('[contenteditable]').forEach(function(el) {
+                    el.removeAttribute('contenteditable');
+                    el.style.outline = 'none';
+                });
+            }
+        }
+
+        editToggle.addEventListener('click', function() {
+            toggleEditMode();
+        });
+
+        editHotzone.addEventListener('click', function() {
+            toggleEditMode();
+        });
+
+        editHotzone.addEventListener('mouseenter', function() {
+            clearTimeout(hideTimeout);
+            if (!editMode) editToggle.classList.add('show');
+        });
+
+        editHotzone.addEventListener('mouseleave', function() {
+            if (!editMode) {
+                hideTimeout = setTimeout(function() {
+                    if (!editMode) editToggle.classList.remove('show');
+                }, 400);
+            }
+        });
+
+        editToggle.addEventListener('mouseenter', function() {
+            clearTimeout(hideTimeout);
+        });
+
+        editToggle.addEventListener('mouseleave', function() {
+            if (!editMode) {
+                hideTimeout = setTimeout(function() {
+                    if (!editMode) editToggle.classList.remove('show');
+                }, 400);
+            }
+        });
+
+    })();
+    </script>
+
+</body>
+</html>
