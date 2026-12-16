@@ -254,60 +254,23 @@
     section, .asks li, .vision { break-inside: avoid; }
   }
 
-  /* ===== PURE-BLACK PRINT · MAXIMUM SHARPNESS · SEAMLESS FLOW ===== */
+  /* ===== PRINT-FRIENDLY · BEAUTIFUL LIKE SCREEN · INK-EFFICIENT ===== */
   @media print {
-    *, *::before, *::after {
-      color: #000 !important;
-      background: transparent !important;
-      border-color: #000 !important;
-      box-shadow: none !important;
-      text-shadow: none !important;
-    }
-    html, body { background: #fff !important; }
-    .mast-rule, .title-line .dot { background: #000 !important; }
-    .sheet, .page {
-      max-width: none !important;
-      width: 100% !important;
-      box-shadow: none !important;
-      border-radius: 0 !important;
-      border: none !important;
-    }
-    .masthead, .letter, .content, .resume-band, .signature, .contact-footer,
-    .foot-band, .head, .body-letter, .footnote-band {
+    body { background: #fff !important; padding: 0 !important; font-size: 16px !important; }
+    .page { box-shadow: none !important; border-radius: 0 !important; max-width: none !important; border: none !important; }
+    @page { size: A4; margin: 12mm; }
+    .head, .body-letter, .footnote-band {
       padding-left: 0 !important;
       padding-right: 0 !important;
       margin-left: 0 !important;
       margin-right: 0 !important;
     }
-
-    /* ---- flow: big containers may split, leaves stay intact ---- */
-    .sec, .signature-project, .resume-band, .imagine, .contact-footer,
-    .target-panel, .verdict, .warn-panel, .story-panel, .vision,
-    .module-grid, .options, .uses, .tco-row, .just-list, .roadmap, .faq,
-    .capabilities, .jb, .chips, .impact-row, .money, .resume-grid,
-    .two-col, .side-block, .columns, .main-col, .side-col, .timeline,
-    .checklist, .sp-points, ul.points, .asks, .enc, .skills,
-    .section-head, .sec-head, .contact-strip, .title-line, .meta-row {
-      break-inside: auto !important;
-      page-break-inside: auto !important;
-    }
-    tr, .opt, .use, .faq-item, .money-cell, .module-card, .tco-card,
-    .just-item, .roadmap-item, .asks li, .checklist li, .sp-points li,
-    ul.points li, .xp-item, .edu-item, .ref-item, .skill-group,
-    .data-table tr, .t-item, .impact, .cf-line, .jb tr, .arch-item {
-      break-inside: avoid !important;
-      page-break-inside: avoid !important;
-    }
-    h1, h2, h3, h4, h5, .sec-title, .sb-title, .section-title {
-      break-after: avoid !important;
-      page-break-after: avoid !important;
-    }
+    .vision { background: #fafafa !important; border-left-color: #000 !important; }
+    .cred-panel { display: none !important; }
+    section, .asks li, .vision { break-inside: avoid; }
+    h1, h2, h3, h4, .sec-title { break-after: avoid !important; page-break-after: avoid !important; }
     p, li { orphans: 3; widows: 3; }
-
-    /* ---- fit wide layouts onto A4 ---- */
-    table { width: 100% !important; }
-    td:first-child, .price, .t-date, .cf-value, .xp-org { white-space: normal !important; }
-    .resume-grid { grid-template-columns: 1fr 34% !important; }
+    a { color: inherit; text-decoration: none; }
   }
 
 </style>
@@ -346,7 +309,7 @@
 
     <p>I am writing to you from your own neighbourhood — I live in Iraye-Oke, Epe, minutes from your gates at Alaro City, where you operate the <strong>largest ready-to-use therapeutic food factory in Africa</strong> — to offer myself as your <strong>Chief Software Architect</strong>. What I bring is not a résumé of theories but a rare, concrete proof: while serving as a Quality Control officer at Starium Rafa Detergents, a factory floor I know the way you know yours, I personally designed, built and deployed a complete enterprise ERP for that company — fully functional, offline-resilient, running live in my own test environments today, and awaiting only management approval to enter daily operations, all at zero software cost to my employer.</p>
 
-    <p>That platform was born of the same conditions your plant guards against every day. I did not learn manufacturing's data problems from slides; I learned them holding a clipboard beside running machines. Every shift I watched critical figures — densities, weights, waste, machine stoppages, pallet movements — vanish into paper notebooks, transcribed late, aggregated later, acted upon rarely. In a detergent plant that gap costs money. For a producer of therapeutic food, where UNICEF, WFP and USAID require proof of every lot's moisture, aflatoxin and micronutrient results, that gap can cost a batch — and a batch is a child's recovery. I concluded that the distance between a factory floor and what leadership knows is fundamentally <em class="tint">a software problem</em> — and I solved it. The platform covers QC testing, inspection and batch lineage, waste and yield intelligence, machine and silo health, pallet and stores tracking, governance with three-tier role-based access, and boardroom-grade reporting — all synchronised in real time and hardened against power and connectivity failure through an offline-first architecture.</p>
+    <p>That platform was born of the same conditions your plant guards against every day. I did not learn manufacturing's data problems from slides; I learned them holding a clipboard beside running machines. Every shift I watched critical figures — densities, weights, waste, machine stoppages, pallet movements — vanish into paper notebooks, transcribed late, aggregated later, acted upon rarely. In a detergent plant that gap costs money. For a producer of therapeutic food, where UNICEF, WFP and USAID require proof of every lot's moisture, aflatoxin and micronutrient results, that gap can cost a batch — and a batch is a child's recovery. I concluded that the distance between a factory floor and what leadership knows is fundamentally <em class="tint">a software problem</em> — and I solved it. The platform covers QC testing (powder density, sachet checks), inspection and batch lineage, waste and yield intelligence (carton and laminate), machine and silo health (empty silos, stopped machines), pallet and stores tracking, <strong>Procurement</strong> (purchase orders, goods receipt, credit notes), <strong>Warehouse</strong> (stock transfers, bin view, master data), <strong>Production</strong> (BOMs, production orders, packing actuals, variance analysis, cost trend dashboard), governance with three-tier role-based access, <strong>configurable approval engine</strong>, and boardroom-grade reporting — all synchronised in real time and hardened against power and connectivity failure through an offline-first architecture.</p>
 
     <p>Why does this matter to Ariel Foods, beyond good engineering? Because you are standing at the precise moment where software stops being a convenience and becomes strategy. The <strong>US$2.5 million UNCDF investment</strong> under the UNCDF–UNICEF Nutrition Supplier Finance Facility is putting new equipment on your floor to process more locally grown peanuts, soy and chickpeas — bringing as many as <strong>1,500 smallholder farmers</strong> into your chain and helping partners reach an estimated <strong>25,000 more children every year by 2030</strong>. Imported peanuts arrive with certificates; local peanuts arrive with stories. Turning those stories into audit-grade, traceability-ready supply-chain data is the engineering I practise. Your accession to the <strong>UN Global Compact in May 2026</strong> adds a public commitment to report progress against the Sustainable Development Goals — a system I can make effortless.</p>
 
@@ -360,8 +323,8 @@
 
     <ul class="asks">
       <li><strong>First 30 days</strong> — walk the full Ariel Foods chain (peanut intake, roasting and milling, blending, QC labs, packing, warehousing, dispatch to agencies and ports) and publish a current-state map with its cost in hours and errors per batch.</li>
-      <li><strong>First 60 days</strong> — deliver visible quick wins: digital QC/lab and batch-lot records with offline capture, plus sachet and pallet tracking, adapted from a platform already proven end-to-end in live factory testing.</li>
-      <li><strong>First 100 days</strong> — present the blueprint for Ariel's integrated core (inventory, batch genealogy, procurement, production orders, finance integration) plus executive dashboards for production versus plan, yield, QC pass rates and traceability coverage.</li>
+      <li><strong>First 60 days</strong> — deliver visible quick wins: digital QC/lab and batch-lot records with offline capture, sachet and pallet tracking, plus procurement (purchase orders, goods receipt, credit notes) and warehouse (stock transfers, bin view, master data) modules, adapted from a platform already proven end-to-end in live factory testing.</li>
+      <li><strong>First 100 days</strong> — present the blueprint for Ariel's integrated core (inventory, batch genealogy, procurement, production orders, finance integration) plus production modules (BOMs, production orders, packing actuals, variance analysis, cost trend dashboard), configurable approval engine, and executive dashboards for production versus plan, yield, QC pass rates and traceability coverage.</li>
     </ul>
 
     <p>With over a decade of enterprise engineering — senior .NET development at The GIG Group's transportation management systems, Microsoft Dynamics CRM integrations at First Bank, HR systems at Alliedsoft Xceed365, field hardware at EasyFuel — combined with my current life on a production floor and my leadership of a 900-plus-member telecoms-focused business network, I offer Ariel a builder who speaks both languages fluently: the language of machines, shifts and peanut yields, and the language of databases, dashboards and audit-ready records. My enclosed CV tells the fuller story; my references will confirm the character behind it.</p>

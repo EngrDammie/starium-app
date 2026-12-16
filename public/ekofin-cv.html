@@ -323,60 +323,19 @@
     a { color: inherit; text-decoration: none; }
   }
 
-  /* ===== PURE-BLACK PRINT · MAXIMUM SHARPNESS · SEAMLESS FLOW ===== */
+  /* ===== PRINT-FRIENDLY · BEAUTIFUL LIKE SCREEN · INK-EFFICIENT ===== */
   @media print {
-    *, *::before, *::after {
-      color: #000 !important;
-      background: transparent !important;
-      border-color: #000 !important;
-      box-shadow: none !important;
-      text-shadow: none !important;
-    }
-    html, body { background: #fff !important; }
-    .mast-rule, .title-line .dot, .lh-name::first-line { background: #000 !important; }
-    .sheet, .page {
-      max-width: none !important;
-      width: 100% !important;
-      box-shadow: none !important;
-      border-radius: 0 !important;
-      border: none !important;
-    }
-    .masthead, .letter, .content, .resume-band, .signature, .contact-footer,
-    .foot-band, .head, .body-letter, .footnote-band {
-      padding-left: 0 !important;
-      padding-right: 0 !important;
-      margin-left: 0 !important;
-      margin-right: 0 !important;
-    }
-
-    /* ---- flow: big containers may split, leaves stay intact ---- */
-    .sec, .signature-project, .resume-band, .imagine, .contact-footer,
-    .target-panel, .verdict, .warn-panel, .story-panel, .vision,
-    .module-grid, .options, .uses, .tco-row, .just-list, .roadmap, .faq,
-    .capabilities, .jb, .chips, .impact-row, .money, .resume-grid,
-    .two-col, .side-block, .columns, .main-col, .side-col, .timeline,
-    .checklist, .sp-points, ul.points, .asks, .enc, .skills,
-    .section-head, .sec-head, .contact-strip, .title-line, .meta-row {
-      break-inside: auto !important;
-      page-break-inside: auto !important;
-    }
-    tr, .opt, .use, .faq-item, .money-cell, .module-card, .tco-card,
-    .just-item, .roadmap-item, .asks li, .checklist li, .sp-points li,
-    ul.points li, .xp-item, .edu-item, .ref-item, .skill-group,
-    .data-table tr, .t-item, .impact, .cf-line, .jb tr, .arch-item {
-      break-inside: avoid !important;
-      page-break-inside: avoid !important;
-    }
-    h1, h2, h3, h4, h5, .sec-title, .sb-title, .section-title {
-      break-after: avoid !important;
-      page-break-after: avoid !important;
-    }
+    body { background: #fff !important; padding: 0 !important; font-size: 13.2px !important; }
+    .sheet { box-shadow: none !important; border-radius: 0 !important; max-width: none !important; border: none !important; }
+    @page { size: A4; margin: 10mm 11mm; }
+    .signature-project { background: #fff !important; }
+    .columns { display: block !important; }
+    .main-col, .side-col { border: none !important; padding: 0 !important; margin: 0 !important; }
+    .sec, .t-item, .sp-points li, ul.points li, .sb-block, .impact-row, .edu-item, .ref-item { break-inside: avoid; }
+    .timeline { page-break-inside: auto; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4, .sec-title { break-after: avoid !important; page-break-after: avoid !important; }
     p, li { orphans: 3; widows: 3; }
-
-    /* ---- fit wide layouts onto A4 ---- */
-    table { width: 100% !important; }
-    td:first-child, .price, .t-date, .cf-value, .xp-org { white-space: normal !important; }
-    .resume-grid { grid-template-columns: 1fr 34% !important; }
   }
 
 </style>
@@ -424,6 +383,12 @@
           <span class="chip">Empty-Silo Automation</span>
           <span class="chip">Stopped-Machine Tracking</span>
           <span class="chip">Pallet Transfers</span>
+          <span class="chip">Procurement: PO/GRN/Credit Notes</span>
+          <span class="chip">Warehouse: Stock Transfers/Bin View</span>
+          <span class="chip">Production: BOMs/Orders/Variance</span>
+          <span class="chip">Cost Trend Dashboard</span>
+          <span class="chip">Configurable Approval Engine</span>
+          <span class="chip">Leave Management</span>
           <span class="chip">Broadcast Alerts</span>
           <span class="chip">RBAC Governance</span>
           <span class="chip">Executive Dashboards</span>
@@ -435,10 +400,11 @@
           <li>Deployed <strong>triple redundant hosting</strong> (Firebase Hosting + GitHub Pages + Cloudflare Workers Pages) so operations survive any single platform failure — the third route chosen deliberately because some networks block the first two, keeping the system reachable on ordinary connections with no VPN workarounds.</li>
           <li>Designed three-tier security (system / department / action roles) with named digital sign-off workflows mirroring real plant authority.</li>
           <li>Delivered boardroom-ready cross-shift analytics — trend charts, threshold alerts, CSV export and print-perfect report layouts.</li>
+          <li>Built complete Phase 1 ERP (Procurement → Warehouse → Production) — purchase orders with 3-step approval, goods receipt with 3-way match and auto credit notes, stock transfers any-WH→any-WH, BOMs with versioning, production orders with live variance, packing actuals, cost trend dashboard — <strong>307 unit tests passing</strong>.</li>
           <li>Achieved all of this <strong>outside working hours, alongside full QC duties, at zero cost</strong> to my employer — proof of both capability and ownership mindset.</li>
         </ul>
         <div class="impact-row">
-          <div class="impact"><div class="num">20+</div><div class="lbl">Modules shipped</div></div>
+          <div class="impact"><div class="num">22</div><div class="lbl">Modules shipped</div></div>
           <div class="impact"><div class="num">0 ₦</div><div class="lbl">Software licence cost</div></div>
           <div class="impact"><div class="num">3×</div><div class="lbl">Redundant hosting</div></div>
           <div class="impact"><div class="num">100%</div><div class="lbl">Offline capture</div></div>
