@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employment Terms — Chief Software Architect, Starium Rafa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #0B3D26;
+    --green: #176B3A;
+    --gold: #D9A441;
+    --earth: #C87532;
+    --cream: #F7F3E8;
+    --ink: #1D2922;
+    --muted: #637269;
+    --hairline: #E4E1D2;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: #EEEBDF;
+    color: var(--ink);
+    padding: 28px 20px;
+    font-size: 17.5px;
+    line-height: 1.68;
+  }
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    box-shadow: 0 1px 4px rgba(29,41,34,.08), 0 18px 50px rgba(29,41,34,.12);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  /* Letterhead */
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    padding: 40px 56px 22px;
+    border-bottom: 3px solid var(--green);
+    position: relative;
+  }
+  .head::after {
+    content: "";
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 120px; height: 3px;
+    background: var(--gold);
+  }
+  .overline {
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .34em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .lh-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: var(--forest);
+    line-height: 1.15;
+  }
+  .lh-role {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--earth);
+    margin-top: 5px;
+  }
+  .lh-contact {
+    text-align: right;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.75;
+    white-space: nowrap;
+  }
+  .lh-contact strong { color: var(--ink); font-weight: 600; }
+
+  .body-terms { padding: 36px 56px 44px; }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 26px;
+  }
+  .recipient p { line-height: 1.55; }
+  .date-line { text-align: right; color: var(--muted); white-space: nowrap; }
+
+  .subject {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 19px;
+    color: var(--forest);
+    margin-bottom: 20px;
+    padding-left: 14px;
+    border-left: 4px solid var(--gold);
+  }
+  .salutation { font-weight: 600; margin-bottom: 16px; color: var(--forest); }
+  .body-terms > p { margin-bottom: 15px; }
+  strong { color: var(--forest); }
+
+  .vision {
+    margin: 22px 0;
+    padding: 22px 26px;
+    background: var(--cream);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+  }
+  .vision p {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+    color: #2A362E;
+    margin-bottom: 14px;
+  }
+  .vision p:last-child { margin-bottom: 0; }
+
+  .money-box {
+    margin: 22px 0;
+    padding: 26px 28px;
+    background: var(--forest);
+    color: #fff;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .money-box::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 90% 10%, rgba(217,164,65,.15) 0, transparent 45%);
+    pointer-events: none;
+  }
+  .money-box strong, .money-box b { color: #ffd98a; }
+  .money-amount {
+    font-family: 'Manrope', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fff;
+  }
+  .money-label {
+    font-size: 15px;
+    color: rgba(255,255,255,.85);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  .terms-list { list-style: none; margin: 18px 0 4px; }
+  .terms-list li {
+    padding: 8px 0 8px 30px;
+    position: relative;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .terms-list li:last-child { border-bottom: none; }
+  .terms-list li::before {
+    content: "→";
+    position: absolute; left: 4px;
+    color: var(--gold);
+    font-weight: 800;
+  }
+
+  .why-box {
+    margin: 22px 0;
+    padding: 22px 26px;
+    background: #faf9f5;
+    border: 1.5px solid var(--hairline);
+    border-radius: 10px;
+  }
+  .why-box h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin-bottom: 10px;
+  }
+  .why-box p { margin-bottom: 8px; color: #33403A; }
+  .why-box p:last-child { margin-bottom: 0; }
+
+  .signoff { margin-top: 28px; }
+  .sig-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--forest);
+    margin-top: 2px;
+  }
+
+  .doc-hub-link {
+    margin-top: 30px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .doc-hub-link a {
+    color: var(--forest);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color .18s ease;
+  }
+  .doc-hub-link a:hover { border-bottom-color: var(--forest); }
+
+  .footnote-band {
+    background: var(--cream);
+    padding: 15px 56px;
+    font-size: 14px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footnote-band strong { color: var(--green); }
+
+  @media (max-width: 640px) {
+    .head, .body-terms, .footnote-band { padding-left: 26px; padding-right: 26px; }
+    .head { flex-direction: column; align-items: flex-start; }
+    .lh-contact { text-align: left; white-space: normal; }
+    .meta-row { flex-direction: column; }
+    .date-line { text-align: left; }
+    .money-amount { font-size: 26px; }
+  }
+
+  @media print {
+    body { background: #fff !important; padding: 0 !important; font-size: 16px !important; }
+    .page { box-shadow: none !important; border-radius: 0 !important; max-width: none !important; border: none !important; }
+    @page { size: A4; margin: 12mm; }
+    .head, .body-terms, .footnote-band {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+    .vision { background: #fafafa !important; border-left-color: #000 !important; }
+    .money-box { background: #000 !important; color: #fff !important; }
+    .money-box strong, .money-box b { color: #ffd98a !important; }
+    .why-box { background: #fff !important; border-color: #000 !important; }
+    .cred-panel { display: none !important; }
+    section, .terms-list li, .vision { break-inside: avoid; }
+    h1, h2, h3, h4, .sec-title { break-after: avoid !important; page-break-after: avoid !important; }
+    p, li { orphans: 3; widows: 3; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="head">
+    <div>
+      <div class="overline">Employment Terms · Internal Appointment</div>
+      <div class="lh-name">Engr. Damilare Paul Ayodele</div>
+      <div class="lh-role">Proposed: Chief Software Architect / Senior Software Engineer (Manager Level)</div>
+    </div>
+    <div class="lh-contact">
+      <strong>ayodele.damilare@gmail.com</strong><br>
+      Phone: <strong>0802 897 5816</strong> · WhatsApp: <strong>0705 333 1253</strong><br>
+      4 Olugbenga Close, Iraye-Oke, Epe, Lagos State
+    </div>
+  </div>
+
+  <div class="body-terms">
+
+    <div class="meta-row">
+      <div class="recipient">
+        <p><strong>The Plant Manager &amp; CEO</strong><br>
+        Starium Rafa Detergents<br>
+        Lagos, Nigeria</p>
+      </div>
+      <div class="date-line">18 December 2026</div>
+    </div>
+
+    <div class="subject">Employment Terms &amp; Engagement Proposal — Chief Software Architect</div>
+
+    <p class="salutation">Dear Sir,</p>
+
+    <p>This document sets out my proposed terms for appointment as <strong>Chief Software Architect / Senior Software Engineer (Manager Level)</strong> at Starium Rafa Detergents. It is written plainly so that anyone — Plant Manager, Finance Director, or HR — can read it without needing a technical background, and so that nothing here is open to misunderstanding.</p>
+
+    <p>You already know what I have built: the Starium Rafa Enterprise ERP — 22 modules, 307 unit tests passing, live in test environments, deployed across three platforms, built by one person alongside full QC duties, at zero software cost to the company. This document is about what happens next: how the system goes live, how I am paid for making that happen, and how I am employed to run it afterward.</p>
+
+    <div class="vision">
+      <p>This proposal separates two things that are often confused: <strong>the software</strong> (which Starium Rafa owns outright) and <strong>my employment</strong> (which is a standard job). They are priced separately because they are two different transactions. You are not buying my time twice.</p>
+    </div>
+
+    <h2 style="font-family:'Manrope',sans-serif;font-size:19px;font-weight:800;color:var(--forest);margin:26px 0 14px;">Part 1 — One-Time Deployment &amp; Onboarding Fee</h2>
+
+    <div class="money-box">
+      <div class="money-amount">₦25,000,000</div>
+      <div class="money-label">Twenty-five million Naira · one-time payment</div>
+    </div>
+
+    <p>This fee covers the work required to move the ERP from the test environment into your live factory and make sure your people can use it from day one:</p>
+
+    <ul class="terms-list">
+      <li><strong>Migration from test to live:</strong> moving the system off my test environments and onto Starium Rafa's own production hosting so it runs under your name, on your domain, under your control.</li>
+      <li><strong>System testing &amp; go-live verification:</strong> running every module against real factory conditions before any staff member touches it, so nothing breaks on the first shift.</li>
+      <li><strong>Staff &amp; manager onboarding:</strong> walking every department — QC, production, warehouse, procurement, HR — through the screens they will actually use.</li>
+      <li><strong>User training:</strong> hands-on sessions so operators, supervisors and managers can enter data, read reports and approve transactions without calling me for every click.</li>
+      <li><strong>Initial configuration &amp; quick fixes:</strong> setting up machines, shifts, roles, thresholds and any small changes needed so the first users can start work immediately — we hit the ground running.</li>
+    </ul>
+
+    <p><strong>Important:</strong> This fee is <strong>not</strong> a sale of the software. Starium Rafa retains full ownership of the ERP code, database, architecture and all documentation. This payment covers deployment, testing and training services only — the work of making a finished product usable in your factory.</p>
+
+    <div class="why-box">
+      <h3>Why a one-time fee at all?</h3>
+      <p>The ERP is already complete and tested. If Starium Rafa bought an equivalent system off the shelf (such as Microsoft Dynamics 365), it would cost between $190,000 and $400,000+ over two years — roughly ₦313 million to ₦660 million at ₦1,650/$. You already own this one because I built it here, on your floor.</p>
+      <p>The ₦25 million is therefore <strong>not</strong> payment for "one month of development work." It is payment for the <strong>deployment, migration, testing and training</strong> that turns a finished system into a running factory operation. It is priced as a small fraction of the system's value because Starium Rafa is simultaneously employing me to run it — you are not paying the full software price on top of a salary.</p>
+      <p>If you wish to negotiate, my last price for this one-time fee is <strong>₦20,000,000</strong> (twenty million Naira).</p>
+    </div>
+
+    <h2 style="font-family:'Manrope',sans-serif;font-size:19px;font-weight:800;color:var(--forest);margin:26px 0 14px;">Part 2 — Monthly Salary (Employment)</h2>
+
+    <div class="money-box">
+      <div class="money-amount">₦2,000,000</div>
+      <div class="money-label">Two million Naira per month · starting from month of appointment</div>
+    </div>
+
+    <p>This is my salary for the role of Chief Software Architect / Senior Software Engineer (Manager Level). Standard payroll deductions apply — tax, pension and any other statutory contributions will be deducted in the usual way. You do not need to calculate anything special; I am paid like any other senior employee.</p>
+
+    <p>The role covers:</p>
+    <ul class="terms-list">
+      <li>Owning the ERP platform — development, deployment and system administration.</li>
+      <li>Staff training and ongoing support for all users.</li>
+      <li>Future phases, beginning with the Financial Core (General Ledger, AP/AR, Cost Accounting, Financial Reporting, Nigerian compliance including FIRS e-invoicing).</li>
+      <li>Keeping the system online, secure and updated as the factory grows.</li>
+    </ul>
+
+    <div class="why-box">
+      <h3>Why ₦2 million per month?</h3>
+      <p>This is a market-rate salary for a senior in-house architect and engineering manager in Nigeria. I am not a consultant billing by the hour; I am your employee, on your floor, answerable to you. The figure reflects that I am a single point of accountability — one person who understands every layer of the system, rather than a vendor team that fingers-points when something breaks.</p>
+    </div>
+
+    <h2 style="font-family:'Manrope',sans-serif;font-size:19px;font-weight:800;color:var(--forest);margin:26px 0 14px;">Pay Reviews &amp; Benefits</h2>
+
+    <ul class="terms-list">
+      <li><strong>Pay reviews:</strong> every six months, based on staff satisfaction with the system, whether software needs are being met, and milestones achieved.</li>
+      <li><strong>Benefits:</strong> standard senior-executive benefits, including health insurance, leave allowance, and other benefits consistent with top-level technical leadership roles in the company.</li>
+    </ul>
+
+    <div class="why-box">
+      <h3>Why six-month reviews?</h3>
+      <p>A new ERP takes time to prove its worth. Six months gives the system enough time to bed in, for staff to form a real opinion, and for milestones (such as the Financial Core) to be delivered or well underway. It is fair to you — you are not locked into a rising salary without evidence of value — and fair to me, because my pay grows with the results I produce.</p>
+    </div>
+
+    <h2 style="font-family:'Manrope',sans-serif;font-size:19px;font-weight:800;color:var(--forest);margin:26px 0 14px;">What Starium Rafa Owns</h2>
+
+    <ul class="terms-list">
+      <li><strong>All code, schemas, data and documentation</strong> for the Starium Rafa ERP — now and in every future phase.</li>
+      <li><strong>The live system</strong>, running on your infrastructure, under your domain, controlled by you.</li>
+      <li><strong>Full freedom</strong> to modify, extend, or replace any part of the system without asking me or anyone else.</li>
+    </ul>
+
+    <p>This document is an offer to discuss terms. It is not a contract, and nothing here is binding until both parties sign a formal engagement letter.</p>
+
+    <div class="signoff">
+      <p>Yours faithfully,</p>
+      <p class="sig-name">Engr. Damilare Paul Ayodele</p>
+      <p style="font-size:14px;color:var(--muted);margin-top:6px;">Dammie Optimus Solutions · Lagos, Nigeria</p>
+    </div>
+
+    <div class="doc-hub-link">
+      <p>Part of the Starium Rafa application pack. View all documents: <a href="documents.html" target="_blank">Documents Hub →</a></p>
+    </div>
+
+  </div>
+
+  <div class="footnote-band">
+    <span><strong>"Built on your floor, for your floor."</strong></span>
+    <span>Your QC officer, ready to serve at a higher level.</span>
+  </div>
+
+</div>
+</body>
+</html>
