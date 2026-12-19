@@ -676,26 +676,16 @@ const [stringWeightAverages, setStringWeightAverages] = useState({
 
         {/* Metric 10: String Weight Averages */}
         {isAdminOrQcManager ? (
-          <div className="bg-gradient-to-br from-[#1E1E1E] to-[#252525] border border-[#333] p-6 rounded-2xl shadow-lg relative overflow-hidden group hover:border-primary/50 transition-colors animate-[fadeIn_1s_ease-out]">
+          <Link to="/string-weight-averages-report" className="bg-gradient-to-br from-[#1E1E1E] to-[#252525] border border-[#333] p-6 rounded-2xl shadow-lg relative overflow-hidden group hover:border-primary/50 transition-colors animate-[fadeIn_1s_ease-out] block cursor-pointer">
             <div className="absolute top-0 right-0 p-4 opacity-10 text-5xl">⚖️</div>
             <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2">⚖️ Average String Weights</h3>
             
             {/* Main Number: Total Checks */}
             <div className="text-5xl font-black text-white mb-1">
-              {stringWeightAverages.totalChecks} 
-              <span className="text-xl font-bold text-gray-400">
-                {pluralize(stringWeightAverages.totalChecks, 'check')}
-              </span>
+              {stringWeightAverages.totalChecks} <span className="text-xl font-bold text-gray-400">{pluralize(stringWeightAverages.totalChecks, 'check')}</span>
             </div>
             
-            {/* Overall Average */}
-            {stringWeightAverages.overallAvg !== null && (
-              <div className="text-primary text-sm font-bold mb-3">
-                Overall Avg: {stringWeightAverages.overallAvg}g
-              </div>
-            )}
-            
-            {/* Per-Gram Breakdown — Like Carton Warehouse card */}
+            {/* Per-Gram Breakdown — one pill per SKU/gram, no overall average */}
             <div className="flex flex-wrap gap-1.5 mb-2">
               {stringWeightAverages.gramOrder.map(g => {
                 const data = stringWeightAverages.perGram[g];
@@ -713,9 +703,9 @@ const [stringWeightAverages, setStringWeightAverages] = useState({
             
             <div className="text-primary text-xs font-bold uppercase tracking-wider mt-1">📊 View Report →</div>
             <div className="text-primary text-xs font-bold uppercase tracking-wider">This Shift</div>
-          </div>
+          </Link>
         ) : (
-          <div className="bg-gradient-to-br from-[#1E1E1E] to-[#252525] border border-[#333] p-6 rounded-2xl shadow-lg relative overflow-hidden group hover:border-primary/50 transition-colors animate-[fadeIn_1s_ease-out]">
+          <Link to="/string-weight-averages-report" className="bg-gradient-to-br from-[#1E1E1E] to-[#252525] border border-[#333] p-6 rounded-2xl shadow-lg relative overflow-hidden group hover:border-primary/50 transition-colors animate-[fadeIn_1s_ease-out] block cursor-pointer">
             <div className="absolute top-0 right-0 p-4 opacity-10 text-5xl">⚖️</div>
             <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2">⚖️ Average String Weights</h3>
             <div className="text-5xl font-black text-white mb-1">
@@ -731,7 +721,7 @@ const [stringWeightAverages, setStringWeightAverages] = useState({
               })}
             </div>
             <div className="text-primary text-xs font-bold uppercase tracking-wider mt-1">This Shift</div>
-          </div>
+          </Link>
         )}
 
       </div>
