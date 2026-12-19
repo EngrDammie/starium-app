@@ -87,6 +87,14 @@ export default function StringWeightAveragesReport() {
     return filtered;
   }, [averages.perGram, gramFilter]);
 
+  // SKUs on target (within ±0.02g of their configured target)
+  const onTargetCount = useMemo(() => {
+    return averages.gramOrder.filter(g => {
+      const data = averages.perGram[g];
+      return data && data.target !== null && Math.abs(data.avg - data.target) <= 0.02;
+    }).length;
+  }, [averages]);
+
   if (loadingConfig) return <Layout title="Loading..."><div className="text-center text-white mt-10">Loading…</div></Layout>;
 
   return (
@@ -130,8 +138,9 @@ export default function StringWeightAveragesReport() {
           <div className="text-4xl font-black text-white">{averages.totalChecks}</div>
         </div>
         <div className="bg-gradient-to-br from-[#1E1E1E] to-[#252525] border border-[#333] p-6 rounded-2xl shadow-lg">
-          <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2">Overall Avg Weight</h3>
-          <div className="text-4xl font-black text-white">{averages.overallAvg ?? '--'}g</div>
+          <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2">SKUs On Target</h3>
+          <div className="text-4xl font-black text-white">{onTargetCount}</div>
+          <div className="text-xs text-green-400 font-bold mt-2">{onTargetCount} of {averages.gramOrder.length}</div>
         </div>
         <div className="bg-gradient-to-br from-[#1E1E1E] to-[#252525] border border-[#333] p-6 rounded-2xl shadow-lg">
           <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2">Grams Checked</h3>
