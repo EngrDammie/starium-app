@@ -36,8 +36,8 @@
     overflow: hidden;
   }
 
-  /* Letterhead */
-  .head {
+  /* Header band (replaces letterhead) */
+  .header-band {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -46,7 +46,7 @@
     border-bottom: 3px solid var(--green);
     position: relative;
   }
-  .head::after {
+  .header-band::after {
     content: "";
     position: absolute;
     bottom: -3px; left: 0;
@@ -62,7 +62,7 @@
     color: var(--gold);
     margin-bottom: 10px;
   }
-  .lh-name {
+  .doc-title {
     font-family: 'Manrope', sans-serif;
     font-size: 30px;
     font-weight: 800;
@@ -70,22 +70,19 @@
     color: var(--forest);
     line-height: 1.15;
   }
-  .lh-role {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .26em;
-    text-transform: uppercase;
-    color: var(--earth);
-    margin-top: 5px;
+  .doc-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
   }
-  .lh-contact {
+  .doc-meta {
     text-align: right;
     font-size: 15px;
     color: var(--muted);
     line-height: 1.75;
     white-space: nowrap;
   }
-  .lh-contact strong { color: var(--ink); font-weight: 600; }
+  .doc-meta strong { color: var(--ink); font-weight: 600; }
 
   .body-doc { padding: 36px 56px 44px; }
   .meta-row {
@@ -94,10 +91,10 @@
     gap: 30px;
     margin-bottom: 26px;
   }
-  .recipient p { line-height: 1.55; }
+  .doc-info p { line-height: 1.55; }
   .date-line { text-align: right; color: var(--muted); white-space: nowrap; }
 
-  .subject {
+  .subject-box {
     font-family: 'Manrope', sans-serif;
     font-weight: 800;
     font-size: 19px;
@@ -106,7 +103,6 @@
     padding-left: 14px;
     border-left: 4px solid var(--gold);
   }
-  .salutation { font-weight: 600; margin-bottom: 16px; color: var(--forest); }
   .body-doc > p { margin-bottom: 15px; }
   strong { color: var(--forest); }
 
@@ -255,16 +251,10 @@
   .example-box p { margin-bottom: 8px; color: #33403A; font-size: 15.5px; }
   .example-box p:last-child { margin-bottom: 0; }
 
-  .signoff { margin-top: 28px; }
-  .sig-name {
-    font-family: 'Manrope', sans-serif;
-    font-size: 21px;
-    font-weight: 800;
-    color: var(--forest);
-    margin-top: 2px;
-  }
+  ul.plain { margin: 12px 0 0 24px; list-style: disc; color: #33403A; font-size: 15.5px; }
+  ul.plain li { margin-bottom: 6px; }
 
-  .footnote-band {
+  .footer-band {
     background: var(--cream);
     padding: 15px 56px;
     font-size: 14px;
@@ -273,16 +263,14 @@
     justify-content: space-between;
     gap: 16px;
     flex-wrap: wrap;
+    border-top: 2px solid var(--forest);
   }
-  .footnote-band strong { color: var(--green); }
-
-  ul.plain { margin: 12px 0 0 24px; list-style: disc; color: #33403A; font-size: 15.5px; }
-  ul.plain li { margin-bottom: 6px; }
+  .footer-band strong { color: var(--green); }
 
   @media (max-width: 640px) {
-    .head, .body-doc, .footnote-band { padding-left: 26px; padding-right: 26px; }
-    .head { flex-direction: column; align-items: flex-start; }
-    .lh-contact { text-align: left; white-space: normal; }
+    .header-band, .body-doc, .footer-band { padding-left: 26px; padding-right: 26px; }
+    .header-band { flex-direction: column; align-items: flex-start; }
+    .doc-meta { text-align: left; white-space: normal; }
     .meta-row { flex-direction: column; }
     .date-line { text-align: left; }
     .feature-grid { grid-template-columns: 1fr; }
@@ -292,7 +280,7 @@
     body { background: #fff !important; padding: 0 !important; font-size: 16px !important; }
     .page { box-shadow: none !important; border-radius: 0 !important; max-width: none !important; border: none !important; }
     @page { size: A4; margin: 12mm; }
-    .head, .body-doc, .footnote-band {
+    .header-band, .body-doc, .footer-band {
       padding-left: 0 !important;
       padding-right: 0 !important;
       margin-left: 0 !important;
@@ -313,35 +301,33 @@
 <body>
 <div class="page">
 
-  <div class="head">
+  <div class="header-band">
     <div>
-      <div class="overline">ERP Communication Plan · Internal Proposal</div>
-      <div class="lh-name">Engr. Damilare Paul Ayodele</div>
-      <div class="lh-role">Proposed: Chief Software Architect / Senior Software Engineer</div>
+      <div class="overline">Internal Reference Document</div>
+      <div class="doc-title">In-App Messages &amp; Notifications Plan</div>
+      <div class="doc-subtitle">Starium Rafa ERP · Factory Communication System</div>
     </div>
-    <div class="lh-contact">
-      <strong>ayodele.damilare@gmail.com</strong><br>
-      Phone: <strong>0802 897 5816</strong> · WhatsApp: <strong>0705 333 1253</strong><br>
-      4 Olugbenga Close, Iraye-Oke, Epe, Lagos State
+    <div class="doc-meta">
+      <strong>Version 1.0</strong><br>
+      21 December 2026<br>
+      Prepared by: Engr. Damilare Paul Ayodele
     </div>
   </div>
 
   <div class="body-doc">
 
     <div class="meta-row">
-      <div class="recipient">
-        <p><strong>The Plant Manager &amp; Leadership Team</strong><br>
-        Starium Rafa Detergents<br>
-        Lagos, Nigeria</p>
+      <div class="doc-info">
+        <p><strong>Applies to:</strong> All users of the Starium Rafa ERP</p>
+        <p><strong>Document type:</strong> System specification &amp; implementation reference</p>
+        <p><strong>Audience:</strong> Plant Manager, leadership team, developers, system administrators</p>
       </div>
-      <div class="date-line">21 December 2026</div>
+      <div class="date-line">Status: Draft for review</div>
     </div>
 
-    <div class="subject">In-App Messages &amp; Notifications — A Plain-English Plan</div>
+    <div class="subject-box">In-App Messages &amp; Notifications — System Design Overview</div>
 
-    <p class="salutation">Dear Sir,</p>
-
-    <p>This document explains, in everyday words, how the Starium Rafa ERP can let people inside the factory send messages to one another, keep those messages safely, and get automatic alerts when something important happens. It is written so that anyone — the Plant Manager, a shift supervisor, or a machine operator — can understand it without needing to know anything about computers.</p>
+    <p>This document describes how the Starium Rafa ERP will handle internal messages and notifications. It replaces ephemeral broadcast messages with persistent, reply-capable inbox messages and automatic event-triggered alerts. It is written in plain language so that anyone — the Plant Manager, a shift supervisor, or a machine operator — can understand it without technical knowledge.</p>
 
     <div class="vision">
       <p>Today, when something important happens in the ERP, the only way to tell people is a broadcast message — like someone shouting across the factory floor. Everyone within earshot hears it once, then it is gone forever. This plan replaces shouting with letter trays: every person gets their own inbox, messages stay until they are read, and the factory bell rings automatically when something needs attention.</p>
@@ -367,7 +353,7 @@
       <p>Instead of shouting, every user gets a private <strong>Inbox</strong> — like a letter tray hanging on the wall outside the office. When someone sends you a message, it drops into your tray. It stays there until you open it. You can read it tonight, tomorrow morning, or next week. It does not disappear.</p>
     </div>
 
-    <p>You can also <strong>reply</strong> to any message. Your reply goes back into the other person’s tray, and the original message and all replies stay together as one <strong>conversation thread</strong> — like stapling related letters together so nobody loses the context.</p>
+    <p>You can also <strong>reply</strong> to any message. Your reply goes back to the other person’s tray, and the original message and all replies stay together as one <strong>conversation thread</strong> — like stapling related letters together so nobody loses the context.</p>
 
     <h2>3 — The five parts that make it work</h2>
 
@@ -385,7 +371,7 @@
         <div class="feature-title"><span class="tag">Part 2</span>Compose (writing a new letter)</div>
         <div class="feature-body">
           <p>A simple screen where you write a message:</p>
-          <p><strong>To:</strong> pick one person, a whole team (for example, all QC staff), or everyone at the factory.</p>
+          <p><strong>To:</strong> pick one person, a whole team, or everyone at the factory.</p>
           <p><strong>Subject:</strong> a short title, like <em>"Machine 3 needs a new belt"</em>.</p>
           <p><strong>Body:</strong> your message in everyday words.</p>
           <p><strong>Send:</strong> drops the letter into each recipient’s tray.</p>
@@ -422,7 +408,50 @@
       </div>
     </div>
 
-    <h2>4 — Messages wait if the internet is down</h2>
+    <h2>4 — Choosing recipients: the hybrid approach</h2>
+
+    <p>The app already knows who works at Starium Rafa. Every person who can log in has a user record — name, phone number, role (QC staff, QC manager, warehouse, production, maintenance, finance, etc.), and shift. That record is the address book. You do not need to type names by hand.</p>
+
+    <p>There are three ways to pick recipients:</p>
+
+    <h3>Option A — Pick individuals one by one</h3>
+    <p>You see a list of every employee. You tap Damilare, then Funmi, then Ibrahim. You can pick as many as you want.</p>
+    <p><strong>Good for:</strong> Sending to a specific mix of people (e.g., the Plant Manager, one QC supervisor, and the warehouse clerk).</p>
+    <p><strong>Bad for:</strong> Sending to “all QC staff.” You would tap every QC person one by one, and if a new QC person joins tomorrow, you would have to remember to add them next time.</p>
+
+    <h3>Option B — Pick a role, and the system sends to everyone with that role</h3>
+    <p>You choose “QC Staff” or “Maintenance Team” or “All Supervisors.” The system finds everyone with that role and sends to all of them at once.</p>
+    <p><strong>Good for:</strong> Speed. One tap reaches everyone who does that job.</p>
+    <p><strong>Bad for:</strong> You cannot leave anyone out. If you want to message the whole QC team except one person on leave, you cannot. You also cannot easily add one person from another department.</p>
+
+    <h3>Option C — Hybrid: pick a role, then fine-tune the individuals (recommended)</h3>
+    <p>You start by choosing a role or team (e.g., “QC Staff”). The system lists every person with that role as individual names with checkboxes. You can:</p>
+    <ul class="plain">
+      <li>Tick or untick anyone from that list</li>
+      <li>Search for and add people from other roles too</li>
+      <li>Save the final list as a named group for next time (e.g., “Night Shift QC Team”)</li>
+    </ul>
+    <p><strong>Good for:</strong> Speed and precision. You get the role shortcut, but you are not trapped by it.</p>
+
+    <div class="example-box">
+      <h3>How the hybrid screen works in practice</h3>
+      <p><strong>Step 1 — Choose a starting group:</strong> You see big buttons like “All QC Staff,” “All Maintenance,” “All Supervisors,” “All Production,” “Night Shift Team,” and “Everyone at the Factory.” You tap “All QC Staff.”</p>
+      <p><strong>Step 2 — See and adjust the individuals:</strong> You see a list with checkboxes:</p>
+      <ul class="plain">
+        <li>☑ Damilare Ayodele (QC Staff)</li>
+        <li>☑ Funmi Okafor (QC Staff)</li>
+        <li>☐ Ibrahim Bello (QC Staff) — untick him because he is on leave</li>
+        <li>☑ Chidi Nwachukwu (QC Staff)</li>
+        <li>[+] Add more people — a search box to add anyone from any role</li>
+      </ul>
+      <p><strong>Step 3 — Save for next time (optional):</strong> If you message this same mix often, save it as “Night Shift QC + Maintenance Lead.” Next time, you just tap that saved group.</p>
+    </div>
+
+    <p><strong>Sending to everyone:</strong> There should be one simple button — “Everyone at the Factory.” No roles, no individuals. This is for genuine emergencies (e.g., “Fire alarm — evacuate now”).</p>
+
+    <p><strong>After you pick:</strong> You write your subject and message, then hit Send. Each recipient gets the message in their own Inbox with a red badge on the app icon. They can read it and reply. Replies go back to you, and everyone on the thread can see the whole conversation.</p>
+
+    <h2>5 — Messages wait if the internet is down</h2>
 
     <p>The Starium Rafa ERP already works when the factory internet goes down. Messages should work the same way:</p>
 
@@ -438,7 +467,7 @@
       <p>The factory floor does not always have strong WiFi. A QC operator should not be unable to send a message because the network is down. The message waits, and it goes out the moment the signal returns.</p>
     </div>
 
-    <h2>5 — What it looks like on the screen</h2>
+    <h2>6 — What the screens look like</h2>
 
     <table class="table-wrap">
       <thead>
@@ -472,7 +501,7 @@
       </tbody>
     </table>
 
-    <h2>6 — Real examples from the Starium Rafa floor</h2>
+    <h2>7 — Real examples from the Starium Rafa floor</h2>
 
     <div class="example-box">
       <h3>Example 1: The QC Manager talks to the Line Leader</h3>
@@ -492,7 +521,7 @@
       <p>It is waiting in his Inbox when he arrives the next morning.</p>
     </div>
 
-    <h2>7 — Why we are not adding live chat</h2>
+    <h2>8 — Why we are not adding live chat</h2>
 
     <div class="why-box">
       <h3>Letters, not phone calls</h3>
@@ -501,7 +530,7 @@
       <p>The ERP already shows live numbers on dashboards (machines running, waste recorded, stock levels). That is realtime data. You do not need live chat to see live numbers. You need a good inbox for messages about those numbers.</p>
     </div>
 
-    <h2>8 — How to roll it out (start small)</h2>
+    <h2>9 — How to roll it out (start small)</h2>
 
     <table class="table-wrap">
       <thead>
@@ -537,17 +566,11 @@
 
     <p>If you build it this way, the Plant Manager will not miss a QC alert again. The Line Leader will not have to hunt down the QC officer to ask about a failed test. And everyone will have a single place inside the app where all factory talk lives — not shouted across the room and forgotten.</p>
 
-    <div class="signoff">
-      <p>Yours faithfully,</p>
-      <p class="sig-name">Engr. Damilare Paul Ayodele</p>
-      <p style="font-size:14px;color:var(--muted);margin-top:6px;">Dammie Optimus Solutions · Lagos, Nigeria</p>
-    </div>
-
   </div>
 
-  <div class="footnote-band">
+  <div class="footer-band">
     <span><strong>"Letters in a tray, not shouts across the floor."</strong></span>
-    <span>Your QC officer, ready to serve at a higher level.</span>
+    <span>Internal Reference · Starium Rafa ERP · v1.0 · Dec 2026</span>
   </div>
 
 </div>
