@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notification Events Map — Every App Module That Needs Auto-Messages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #0B3D26;
+    --green: #176B3A;
+    --gold: #D9A441;
+    --earth: #C87532;
+    --cream: #F7F3E8;
+    --ink: #1D2922;
+    --muted: #637269;
+    --hairline: #E4E1D2;
+    --status-danger: #dc2626;
+    --status-success: #16a34a;
+    --status-warning: #ca8a04;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: #EEEBDF;
+    color: var(--ink);
+    padding: 28px 20px;
+    font-size: 17.5px;
+    line-height: 1.68;
+  }
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    box-shadow: 0 1px 4px rgba(29,41,34,.08), 0 18px 50px rgba(29,41,34,.12);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  /* Header band */
+  .header-band {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    padding: 40px 56px 22px;
+    border-bottom: 3px solid var(--green);
+    position: relative;
+  }
+  .header-band::after {
+    content: "";
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 120px; height: 3px;
+    background: var(--gold);
+  }
+  .overline {
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .34em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .doc-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: var(--forest);
+    line-height: 1.15;
+  }
+  .doc-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .doc-meta {
+    text-align: right;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.75;
+    white-space: nowrap;
+  }
+  .doc-meta strong { color: var(--ink); font-weight: 600; }
+
+  .body-doc { padding: 36px 56px 44px; }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 26px;
+  }
+  .doc-info p { line-height: 1.55; }
+  .date-line { text-align: right; color: var(--muted); white-space: nowrap; }
+
+  .subject-box {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 19px;
+    color: var(--forest);
+    margin-bottom: 20px;
+    padding-left: 14px;
+    border-left: 4px solid var(--gold);
+  }
+  .body-doc > p { margin-bottom: 15px; }
+  strong { color: var(--forest); }
+
+  .vision {
+    margin: 22px 0;
+    padding: 22px 26px;
+    background: var(--cream);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+  }
+  .vision p {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+    color: #2A362E;
+    margin-bottom: 14px;
+  }
+  .vision p:last-child { margin-bottom: 0; }
+
+  h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--forest);
+    margin: 26px 0 14px 0;
+    border-left: 4px solid var(--gold);
+    padding-left: 12px;
+  }
+
+  h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--forest);
+    margin: 20px 0 8px 0;
+  }
+
+  .module-card {
+    border: 1.5px solid var(--hairline);
+    border-radius: 12px;
+    padding: 20px 24px;
+    background: #fff;
+    margin-bottom: 16px;
+  }
+  .module-card.done {
+    border-left: 4px solid var(--green);
+  }
+  .module-card.todo {
+    border-left: 4px solid var(--status-warning);
+  }
+  .module-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--forest);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .module-title .tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 1px 7px;
+    border-radius: 4px;
+  }
+  .tag-done { background: #e8efe8; color: var(--green); }
+  .tag-todo { background: #fdf3e3; color: var(--status-warning); }
+
+  .event-row {
+    display: flex;
+    gap: 10px;
+    margin: 6px 0;
+    padding: 6px 10px;
+    background: #faf9f5;
+    border-radius: 8px;
+    font-size: 14.5px;
+  }
+  .event-name {
+    font-weight: 700;
+    color: var(--ink);
+    min-width: 150px;
+  }
+  .event-recipients {
+    color: var(--muted);
+    flex: 1;
+  }
+  .event-type {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #e8efe8;
+    color: var(--forest);
+  }
+  .event-type.broadcast { background: #fdf3e3; color: var(--status-warning); }
+  .event-type.inbox { background: #e8efe8; color: var(--green); }
+
+  .table-wrap { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 15px; }
+  .table-wrap th {
+    text-align: left;
+    padding: 10px 12px;
+    background: var(--forest);
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .table-wrap td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--hairline);
+    color: #33403A;
+  }
+  .table-wrap tr:last-child td { border-bottom: none; }
+  .table-wrap tr:nth-child(even) td { background: #fbfdf8; }
+
+  .why-box {
+    margin: 22px 0;
+    padding: 22px 26px;
+    background: #faf9f5;
+    border: 1.5px solid var(--hairline);
+    border-radius: 10px;
+  }
+  .why-box h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+  .why-box p { margin-bottom: 6px; color: #33403A; font-size: 15.5px; }
+  .why-box p:last-child { margin-bottom: 0; }
+
+  ul.plain { margin: 12px 0 0 24px; list-style: disc; color: #33403A; font-size: 15.5px; }
+  ul.plain li { margin-bottom: 6px; }
+
+  .legend {
+    display: flex;
+    gap: 20px;
+    margin: 16px 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+
+  .footer-band {
+    background: var(--cream);
+    padding: 15px 56px;
+    font-size: 14px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-top: 2px solid var(--forest);
+  }
+  .footer-band strong { color: var(--green); }
+
+  @media (max-width: 640px) {
+    .header-band, .body-doc, .footer-band { padding-left: 26px; padding-right: 26px; }
+    .header-band { flex-direction: column; align-items: flex-start; }
+    .doc-meta { text-align: left; white-space: normal; }
+    .meta-row { flex-direction: column; }
+    .date-line { text-align: left; }
+    .module-card { padding: 16px 20px; }
+  }
+
+  @media print {
+    body { background: #fff !important; padding: 0 !important; font-size: 16px !important; }
+    .page { box-shadow: none !important; border-radius: 0 !important; max-width: none !important; border: none !important; }
+    @page { size: A4; margin: 12mm; }
+    .header-band, .body-doc, .footer-band {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+    .vision { background: #fafafa !important; border-left-color: #000 !important; }
+    .module-card { border-color: #000 !important; background: #fff !important; break-inside: avoid; }
+    .why-box { background: #fff !important; border-color: #000 !important; break-inside: avoid; }
+    h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
+    p, li { orphans: 3; widows: 3; }
+    table { width: 100% !important; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header-band">
+    <div>
+      <div class="overline">Internal Reference Document</div>
+      <div class="doc-title">Notification Events Map</div>
+      <div class="doc-subtitle">Every App Module That Needs Auto-Messages &amp; Broadcasts</div>
+    </div>
+    <div class="doc-meta">
+      <strong>Version 1.0</strong><br>
+      21 December 2026<br>
+      Prepared by: Engr. Damilare Paul Ayodele
+    </div>
+  </div>
+
+  <div class="body-doc">
+
+    <div class="meta-row">
+      <div class="doc-info">
+        <p><strong>Applies to:</strong> Starium Rafa ERP — all modules</p>
+        <p><strong>Document type:</strong> System specification &amp; implementation reference</p>
+        <p><strong>Audience:</strong> Plant Manager, leadership team, developers, system administrators</p>
+      </div>
+      <div class="date-line">Status: Draft for review</div>
+    </div>
+
+    <div class="subject-box">Notification Events Map — Complete Inventory</div>
+
+    <p>This document lists every part of the Starium Rafa ERP where the system should automatically send a message to the appropriate people. It separates events that <strong>already have</strong> notifications working from events that <strong>still need</strong> them built.</p>
+
+    <div class="vision">
+      <p>Every significant event in the factory — a PO submitted, a machine stopped, a QC test failed, a shift approved — should tell the right people automatically. Nobody should have to walk across the factory to say "the GRN is posted" or "Machine 3 is down." The app should tell them.</p>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--green);display:inline-block;"></span>
+        <strong>DONE</strong> — notification already implemented
+      </div>
+      <div class="legend-item">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--status-warning);display:inline-block;"></span>
+        <strong>TODO</strong> — notification needs to be built
+      </div>
+      <div class="legend-item">
+        <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;background:#e8efe8;padding:1px 6px;border-radius:4px;color:var(--green);">inbox</span>
+        <strong>Inbox message</strong> — persistent, reply-capable letter
+      </div>
+      <div class="legend-item">
+        <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;background:#fdf3e3;padding:1px 6px;border-radius:4px;color:var(--status-warning);">broadcast</span>
+        <strong>Broadcast</strong> — ephemeral shout, stays as-is
+      </div>
+    </div>
+
+    <h2>1 — Quality Control (QC)</h2>
+
+    <div class="module-card done">
+      <div class="module-title"><span class="tag tag-done">DONE</span>Powder Density Tests</div>
+      <div class="event-row"><span class="event-name">Density out of spec (Level 9 / BOT)</span><span class="event-recipients">QC Manager, Production Manager, shift supervisors</span><span class="event-type broadcast">broadcast</span></div>
+      <div class="event-row"><span class="event-name">Machine marked no-longer-empty</span><span class="event-recipients">QC team, Production</span><span class="event-type broadcast">broadcast</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/PowderDensity.jsx</code> — <code>broadcastAlert</code> already called when density is outside min/max range.</p>
+    </div>
+
+    <div class="module-card done">
+      <div class="module-title"><span class="tag tag-done">DONE</span>QC Sachet Production Checks</div>
+      <div class="event-row"><span class="event-name">QC Supervisor approves shift</span><span class="event-recipients">All QC staff, Line Leaders</span><span class="event-type broadcast">broadcast</span></div>
+      <div class="event-row"><span class="event-name">Line Leader approves shift</span><span class="event-recipients">All QC staff, QC Supervisors</span><span class="event-type broadcast">broadcast</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/QCSachetProductionChecks.jsx</code> — <code>broadcastAlert</code> already called on approval.</p>
+    </div>
+
+    <div class="module-card done">
+      <div class="module-title"><span class="tag tag-done">DONE</span>Carton Waste Tracking</div>
+      <div class="event-row"><span class="event-name">Waste % exceeds threshold</span><span class="event-recipients">Production Manager, QC Manager</span><span class="event-type broadcast">broadcast</span></div>
+      <div class="event-row"><span class="event-name">Check saved offline</span><span class="event-recipients">Current user</span><span class="event-type broadcast">broadcast</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/CartonWaste.jsx</code> — <code>broadcastAlert</code> already called when wastePct > threshold.</p>
+    </div>
+
+    <div class="module-card done">
+      <div class="module-title"><span class="tag tag-done">DONE</span>Empty Silos</div>
+      <div class="event-row"><span class="event-name">Machine marked empty</span><span class="event-recipients">Production team, warehouse</span><span class="event-type broadcast">broadcast</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/EmptySilos.jsx</code> — <code>broadcastAlert</code> called via <code>markMachineEmpty</code>.</p>
+    </div>
+
+    <div class="module-card todo">
+      <div class="module-title"><span class="tag tag-todo">TODO</span>Laminate Waste</div>
+      <div class="event-row"><span class="event-name">Waste % exceeds threshold</span><span class="event-recipients">Production Manager, QC Manager</span><span class="event-type broadcast">broadcast</span></div>
+      <div class="event-row"><span class="event-name">Check saved offline</span><span class="event-recipients">Current user</span><span class="event-type broadcast">broadcast</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/LaminateWaste.jsx</code> — no broadcast currently implemented.</p>
+    </div>
+
+    <div class="module-card todo">
+      <div class="module-title"><span class="tag tag-todo">TODO</span>Stop Machine / Machine Downtime</div>
+      <div class="event-row"><span class="event-name">Machine stopped</span><span class="event-recipients">Maintenance team, shift supervisor, Production Manager</span><span class="event-type broadcast">broadcast</span></div>
+      <div class="event-row"><span class="event-name">Issue appended to stopped machine</span><span class="event-recipients">Maintenance team</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Issue solved / machine started</span><span class="event-recipients">QC staff, Production Manager</span><span class="event-type inbox">inbox</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/StopMachine.jsx</code>, <code>src/pages/MachineDowntimeLog.jsx</code> — no broadcast currently implemented.</p>
+    </div>
+
+    <div class="module-card todo">
+      <div class="module-title"><span class="tag tag-todo">TODO</span>Pallet Transfer</div>
+      <div class="event-row"><span class="event-name">Pallet transfer saved</span><span class="event-recipients">Warehouse Manager, Production Supervisor</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Transfer saved offline</span><span class="event-recipients">Current user</span><span class="event-type broadcast">broadcast</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/PalletTransfer.jsx</code> — no broadcast currently implemented.</p>
+    </div>
+
+    <h2>2 — Production</h2>
+
+    <div class="module-card todo">
+      <div class="module-title"><span class="tag tag-todo">TODO</span>BOMs / Recipes</div>
+      <div class="event-row"><span class="event-name">BOM submitted for approval</span><span class="event-recipients">Recipe Manager, Plant Manager</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">BOM approved</span><span class="event-recipients">Production Supervisor, requester</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">BOM rejected</span><span class="event-recipients">Requester</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">BOM activated</span><span class="event-recipients">Production Supervisors, Warehouse</span><span class="event-type inbox">inbox</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/Boms.jsx</code> — no notifications currently implemented.</p>
+    </div>
+
+    <div class="module-card todo">
+      <div class="module-title"><span class="tag tag-todo">TODO</span>Production Orders</div>
+      <div class="event-row"><span class="event-name">Production order submitted</span><span class="event-recipients">Production Supervisor, Plant Manager</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Production order approved</span><span class="event-recipients">requester, Warehouse</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Production started</span><span class="event-recipients">Warehouse, shift supervisors</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Production completed</span><span class="event-recipients">Warehouse, Finance, Plant Manager</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Production variance detected</span><span class="event-recipients">Production Manager, QC Manager, Finance</span><span class="event-type broadcast">broadcast</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/ProductionOrders.jsx</code> — <code>erpNotifications</code> service has events defined but they are not called in the UI.</p>
+    </div>
+
+    <div class="module-card todo">
+      <div class="module-title"><span class="tag tag-todo">TODO</span>Packing Actuals</div>
+      <div class="event-row"><span class="event-name">Packing actuals recorded</span><span class="event-recipients">Production Supervisor, QC Manager</span><span class="event-type inbox">inbox</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/PackingActuals.jsx</code> — no notifications currently implemented.</p>
+    </div>
+
+    <div class="module-card todo">
+      <div class="module-title"><span class="tag tag-todo">TODO</span>Production Variance</div>
+      <div class="event-row"><span class="event-name">Variance exceeds threshold</span><span class="event-recipients">Production Manager, Finance Manager</span><span class="event-type broadcast">broadcast</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/ProductionVariance.jsx</code>, <code>src/pages/Dashboard.jsx</code> (Metric 12: Variance Alerts) — dashboard shows variance but no notification sent.</p>
+    </div>
+
+    <h2>3 — Procurement &amp; Warehouse</h2>
+
+    <div class="module-card done">
+      <div class="module-title"><span class="tag tag-done">DONE</span>Purchase Orders</div>
+      <div class="event-row"><span class="event-name">PO submitted</span><span class="event-recipients">Procurement Head, Finance Manager, Plant Manager</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">PO cancelled</span><span class="event-recipients">Procurement Head, Finance Manager</span><span class="event-type inbox">inbox</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/PurchaseOrders.jsx</code> — <code>erpNotifications.poSubmitted()</code> and <code>poCancelled()</code> already called.</p>
+    </div>
+
+    <div class="module-card todo">
+      <div class="module-title"><span class="tag tag-todo">TODO</span>Purchase Orders — missing events</div>
+      <div class="event-row"><span class="event-name">PO approved</span><span class="event-recipients">Warehouse, requester</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">PO rejected</span><span class="event-recipients">requester</span><span class="event-type inbox">inbox</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/PurchaseOrders.jsx</code> — <code>erpNotifications.poApproved()</code> and <code>poRejected()</code> exist in service but are not called in UI.</p>
+    </div>
+
+    <div class="module-card todo">
+      <div class="module-title"><span class="tag tag-todo">TODO</span>Goods Receipt (GRN)</div>
+      <div class="event-row"><span class="event-name">GRN posted</span><span class="event-recipients">Procurement Head, Finance Manager, Warehouse Manager</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">GRN shortfall (received &lt; ordered)</span><span class="event-recipients">Procurement Head, Finance Manager</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Credit note auto-drafted from GRN shortfall</span><span class="event-recipients">Finance Manager</span><span class="event-type inbox">inbox</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/GoodsReceipt.jsx</code> — <code>erpNotifications.grnPosted()</code>, <code>grnShortfall()</code>, <code>cnCreated()</code> exist in service but are not called in UI.</p>
+    </div>
+
+    <div class="module-card todo">
+      <div class="module-title"><span class="tag tag-todo">TODO</span>Credit Notes</div>
+      <div class="event-row"><span class="event-name">Credit note sent to vendor</span><span class="event-recipients">Finance Manager, Procurement Head</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Credit note accepted by vendor</span><span class="event-recipients">Finance Manager, Warehouse</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Credit note rejected by vendor</span><span class="event-recipients">Finance Manager, Procurement Head</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Credit note applied to payment</span><span class="event-recipients">Finance Manager</span><span class="event-type inbox">inbox</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/CreditNotes.jsx</code> — <code>erpNotifications.cnSent()</code>, <code>cnAccepted()</code>, <code>cnRejected()</code>, <code>cnApplied()</code> exist in service but are not called in UI.</p>
+    </div>
+
+    <div class="module-card todo">
+      <div class="module-title"><span class="tag tag-todo">TODO</span>Stock Transfers</div>
+      <div class="event-row"><span class="event-name">Transfer created</span><span class="event-recipients">Warehouse Manager (destination), Production Supervisor</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Transfer submitted for approval</span><span class="event-recipients">Warehouse Manager (approver)</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Transfer approved</span><span class="event-recipients">Warehouse Clerk (origin), requester</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Transfer rejected</span><span class="event-recipients">requester</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Transfer issued (left origin warehouse)</span><span class="event-recipients">Warehouse Manager (destination), Production Supervisor</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Transfer received (arrived at destination)</span><span class="event-recipients">Warehouse Manager (origin), requester, Procurement</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Transfer cancelled</span><span class="event-recipients">all parties involved</span><span class="event-type inbox">inbox</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/StockTransfers.jsx</code> — <code>erpNotifications.transfer*()</code> events exist in service but are not called in UI.</p>
+    </div>
+
+    <div class="module-card todo">
+      <div class="module-title"><span class="tag tag-todo">TODO</span>Bin View</div>
+      <div class="event-row"><span class="event-name">Stock falls below reorder level in a bin</span><span class="event-recipients">Warehouse Manager, Procurement</span><span class="event-type inbox">inbox</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/BinView.jsx</code> — read-only view, no notifications currently implemented.</p>
+    </div>
+
+    <h2>4 — Human Resources (Leave)</h2>
+
+    <div class="module-card done">
+      <div class="module-title"><span class="tag tag-done">DONE</span>Leave Management (all events)</div>
+      <div class="event-row"><span class="event-name">Leave request submitted</span><span class="event-recipients">Leave Supervisor, HOD, HR Head</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Leave stage signed off</span><span class="event-recipients">Next stage approver, employee</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Leave approved</span><span class="event-recipients">employee, HR</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Leave rejected</span><span class="event-recipients">employee</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">Leave lodged / cancelled / recalled / resumed</span><span class="event-recipients">employee, relevant approvers</span><span class="event-type inbox">inbox</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/services/leaveNotifications.js</code> — all <code>leaveNotifications.*()</code> wrappers already implemented and called in <code>LeaveApprovals.jsx</code> and <code>MyLeave.jsx</code>.</p>
+    </div>
+
+    <h2>5 — Administration &amp; System Configuration</h2>
+
+    <div class="module-card todo">
+      <div class="module-title"><span class="tag tag-todo">TODO</span>User Management / Create Complete User</div>
+      <div class="event-row"><span class="event-name">New user created</span><span class="event-recipients">HR Manager, IT Admin, new user</span><span class="event-type inbox">inbox</span></div>
+      <div class="event-row"><span class="event-name">User roles changed</span><span class="event-recipients">affected user, HR Manager</span><span class="event-type inbox">inbox</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/UserManagement.jsx</code>, <code>src/pages/CreateCompleteUser.jsx</code> — no notifications currently implemented.</p>
+    </div>
+
+    <div class="module-card todo">
+      <div class="module-title"><span class="tag tag-todo">TODO</span>System Configuration</div>
+      <div class="event-row"><span class="event-name">Gram specs changed</span><span class="event-recipients">QC Manager, Production Supervisors</span><span class="event-type broadcast">broadcast</span></div>
+      <div class="event-row"><span class="event-name">Approval chain changed</span><span class="event-recipients">all affected approvers, Plant Manager</span><span class="event-type broadcast">broadcast</span></div>
+      <div class="event-row"><span class="event-name">Waste alert threshold changed</span><span class="event-recipients">Production Manager, QC Manager</span><span class="event-type broadcast">broadcast</span></div>
+      <div class="event-row"><span class="event-name">Machine added/removed/deactivated</span><span class="event-recipients">QC staff, Production Supervisors, Maintenance</span><span class="event-type broadcast">broadcast</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/SystemConfig/</code> (GramSpecsTab, ApprovalChainsTab, CartonWasteTab, LaminateWasteTab, MachinesTab, etc.) — settings tabs exist but no notifications fire on change.</p>
+    </div>
+
+    <h2>6 — Dashboard / Command Center</h2>
+
+    <div class="module-card todo">
+      <div class="module-title"><span class="tag tag-todo">TODO</span>Command Center Dashboard</div>
+      <div class="event-row"><span class="event-name">Variance alert threshold exceeded</span><span class="event-recipients">Plant Manager, Production Manager</span><span class="event-type broadcast">broadcast</span></div>
+      <div class="event-row"><span class="event-name">Offline queue backlog growing</span><span class="event-recipients">IT Admin, Plant Manager</span><span class="event-type inbox">inbox</span></div>
+      <p style="margin-top:8px;font-size:14px;color:var(--muted);"><strong>File:</strong> <code>src/pages/Dashboard.jsx</code> — Metric 12 shows "Variance Alerts" stat card but no notification is sent when threshold is breached.</p>
+    </div>
+
+    <h2>7 — Summary Counts</h2>
+
+    <table class="table-wrap">
+      <thead>
+        <tr>
+          <th style="width:25%">Module</th>
+          <th style="width:15%">Events Already Done</th>
+          <th style="width:20%">Events Still Needed</th>
+          <th style="width:20%">Primary Recipients</th>
+          <th style="width:20%">Message Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Powder Density</td><td>2</td><td>0</td><td>QC, Production</td><td>Broadcast</td></tr>
+        <tr><td>QC Sachet Checks</td><td>2</td><td>0</td><td>QC team</td><td>Broadcast</td></tr>
+        <tr><td>Carton Waste</td><td>2</td><td>0</td><td>Production, QC</td><td>Broadcast</td></tr>
+        <tr><td>Empty Silos</td><td>1</td><td>0</td><td>Production, Warehouse</td><td>Broadcast</td></tr>
+        <tr><td>BOT / Level 9 Exec</td><td>1</td><td>0</td><td>QC, Production</td><td>Broadcast</td></tr>
+        <tr><td>Purchase Orders</td><td>2</td><td>2</td><td>Procurement, Finance, Warehouse</td><td>Inbox</td></tr>
+        <tr><td>Goods Receipt</td><td>0</td><td>3</td><td>Procurement, Finance, Warehouse</td><td>Inbox</td></tr>
+        <tr><td>Credit Notes</td><td>0</td><td>4</td><td>Finance, Procurement</td><td>Inbox</td></tr>
+        <tr><td>Stock Transfers</td><td>0</td><td>7</td><td>Warehouse, Production, Procurement</td><td>Inbox</td></tr>
+        <tr><td>BOMs</td><td>0</td><td>4</td><td>Recipe Manager, Production</td><td>Inbox</td></tr>
+        <tr><td>Production Orders</td><td>0</td><td>6</td><td>Production, Warehouse, Finance</td><td>Inbox + Broadcast</td></tr>
+        <tr><td>Packing Actuals</td><td>0</td><td>1</td><td>Production, QC</td><td>Inbox</td></tr>
+        <tr><td>Production Variance</td><td>0</td><td>1</td><td>Production, Finance</td><td>Broadcast</td></tr>
+        <tr><td>Laminate Waste</td><td>0</td><td>2</td><td>Production, QC</td><td>Broadcast</td></tr>
+        <tr><td>Stop Machine</td><td>0</td><td>4</td><td>Maintenance, Production, QC</td><td>Inbox + Broadcast</td></tr>
+        <tr><td>Pallet Transfer</td><td>0</td><td>2</td><td>Warehouse, Production</td><td>Inbox + Broadcast</td></tr>
+        <tr><td>Machine Downtime</td><td>0</td><td>4</td><td>Maintenance, Production, QC</td><td>Inbox + Broadcast</td></tr>
+        <tr><td>Leave Management</td><td>8</td><td>0</td><td>HR, approvers, employees</td><td>Inbox</td></tr>
+        <tr><td>User Management</td><td>0</td><td>2</td><td>HR, IT, affected user</td><td>Inbox</td></tr>
+        <tr><td>System Config</td><td>0</td><td>4</td><td>QC, Production, Plant Manager</td><td>Broadcast</td></tr>
+        <tr><td>Dashboard</td><td>0</td><td>2</td><td>Plant Manager, IT</td><td>Inbox + Broadcast</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>16</strong></td><td><strong>47</strong></td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <div class="why-box">
+      <h3>How to read this map</h3>
+      <p><strong>16 events already have notifications</strong> — mostly broadcast alerts in QC modules and all leave-management events via email.</p>
+      <p><strong>47 events still need notifications</strong> — these are the build list. Start with Procurement and Warehouse (PO approval/rejection, GRN posted/shortfall, credit note status changes, stock transfer lifecycle) because they involve money and suppliers, where delays cost money.</p>
+      <p><strong>Inbox vs Broadcast:</strong> Use inbox messages when someone needs to act or reply (PO approval, transfer received, leave approved). Use broadcast for urgent factory-wide alerts (machine stopped, density out of spec, waste threshold exceeded).</p>
+    </div>
+
+    <div class="footer-band">
+      <span><strong>"Every event tells the right person — automatically."</strong></span>
+      <span>Internal Reference · Starium Rafa ERP · v1.0 · Dec 2026</span>
+    </div>
+
+  </div>
+
+</body>
+</html>
