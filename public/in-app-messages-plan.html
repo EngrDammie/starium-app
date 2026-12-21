@@ -327,10 +327,10 @@
 
     <div class="subject-box">In-App Messages &amp; Notifications — System Design Overview</div>
 
-    <p>This document describes how the Starium Rafa ERP will handle internal messages and notifications. It replaces ephemeral broadcast messages with persistent, reply-capable inbox messages and automatic event-triggered alerts. It is written in plain language so that anyone — the Plant Manager, a shift supervisor, or a machine operator — can understand it without technical knowledge.</p>
+    <p>This document describes how the Starium Rafa ERP will handle internal messages and notifications. It adds persistent, reply-capable inbox messages and automatic event-triggered alerts <strong>alongside</strong> the existing broadcast messages. Broadcast messages are not being removed — they will remain a part of the app. It is written in plain language so that anyone — the Plant Manager, a shift supervisor, or a machine operator — can understand it without technical knowledge.</p>
 
     <div class="vision">
-      <p>Today, when something important happens in the ERP, the only way to tell people is a broadcast message — like someone shouting across the factory floor. Everyone within earshot hears it once, then it is gone forever. This plan replaces shouting with letter trays: every person gets their own inbox, messages stay until they are read, and the factory bell rings automatically when something needs attention.</p>
+      <p>Today, when something important happens in the ERP, one way to tell people is a broadcast message — like someone shouting across the factory floor. Everyone within earshot hears it once, then it is gone forever. Broadcast messages will stay exactly as they are. This plan adds letter trays alongside them: every person also gets their own inbox, messages stay until they are read, and the factory bell rings automatically when something needs attention.</p>
     </div>
 
     <h2>1 — The problem today: messages disappear</h2>
@@ -346,6 +346,38 @@
     </ul>
 
     <p>This is not good enough for a factory where machines stop, QC tests fail, and purchase orders wait for signatures. Messages need to stay put until someone reads them.</p>
+
+    <h2>1.5 — Broadcast messages are staying</h2>
+
+    <div class="why-box">
+      <h3>Broadcast messages are not being removed</h3>
+      <p>The existing broadcast message feature will remain a permanent part of the Starium Rafa ERP. Nothing about this plan deletes, replaces, or disables it.</p>
+      <p>Broadcast messages and inbox messages serve different purposes, and the factory will use both:</p>
+
+      <table class="table-wrap">
+        <thead>
+          <tr>
+            <th style="width:25%">Feature</th>
+            <th style="width:35%">Best for</th>
+            <th style="width:40%">Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Broadcast message</strong> (shout to everyone)</td>
+            <td>Urgent, one-way announcements that everyone needs to hear right now</td>
+            <td>"Fire alarm — evacuate immediately." / "Power outage on Line 2 — all stop."</td>
+          </tr>
+          <tr>
+            <td><strong>Inbox message</strong> (letter to specific people)</td>
+            <td>Conversations that need a reply, or messages for specific people or teams</td>
+            <td>"Can you check why Machine 2 stopped?" / "PO #1023 needs your signature." / "Night shift complete report."</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>You will continue to use broadcast messages for factory-wide emergencies and general announcements. You will use inbox messages for targeted conversations, replies, and records that need to be kept. The two features work side by side.</p>
+    </div>
 
     <h2>2 — The new idea: every person gets a letter tray</h2>
 
