@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style Preview A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black:wght@900&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #0a0a0a; }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: #0a0a0a; }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: radial-gradient(ellipse at 30% 20%, #1a1a1a 0%, #0a0a0a 60%); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; visibility: visible; opacity: 1; pointer-events: auto; background: transparent; }
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+.slide.visible .reveal { opacity: 1; transform: translateY(0); }
+body { font-family: 'Space Grotesk', sans-serif; color: #fff; }
+
+.slide-wrap { position: relative; padding: 140px; box-sizing: border-box; width: 100%; height: 100%; }
+
+.eyebrow { font-family: 'Space Mono', monospace; font-size: 18px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #ff5722; margin-bottom: 32px; }
+
+h1 { font-family: 'Archivo Black', sans-serif; font-size: 120px; font-weight: 900; line-height: 1; margin: 0 0 40px 0; letter-spacing: -0.03em; color: #fff; }
+
+.sub { font-size: 26px; font-weight: 400; color: rgba(255,255,255,0.7); line-height: 1.5; max-width: 1000px; margin-bottom: 60px; }
+
+.meta { font-family: 'Space Mono', monospace; font-size: 18px; color: rgba(255,255,255,0.5); line-height: 1.8; }
+
+.card {
+  position: absolute;
+  top: 340px;
+  right: 140px;
+  width: 420px;
+  padding: 60px;
+  background: #ff5722;
+  color: #0a0a0a;
+  border-radius: 24px;
+  box-shadow: 0 40px 80px rgba(255,87,34,0.4);
+}
+.card .num { font-family: 'Archivo Black', sans-serif; font-size: 200px; font-weight: 900; color: rgba(10,10,10,0.15); line-height: 0.8; margin: 0 0 12px 0; }
+.card .lbl { font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #0a0a0a; margin-bottom: 20px; }
+.card p { font-size: 18px; font-weight: 500; color: #0a0a0a; line-height: 1.5; margin: 0; }
+
+.logo { position: absolute; bottom: 140px; left: 140px; width: 90px; height: auto; }
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+  <main class="deck-stage">
+    <section class="slide active visible">
+      <div class="slide-wrap">
+        <div class="eyebrow reveal">Starium Rafa Detergents Ltd · Lagos, Nigeria</div>
+        <h1 class="reveal">Enterprise ERP<br>Leadership Pitch</h1>
+        <p class="sub reveal">A factory operating system built by your QC officer — already live, already tested, ready to scale.</p>
+        <div class="meta reveal">
+          <div>Engr. Damilare Paul Ayodele · Dammie Optimus Solutions</div>
+          <div>Chief Software Architect / HOD, IT Department</div>
+          <div>December 2026</div>
+        </div>
+        <div class="card reveal">
+          <div class="num">01</div>
+          <div class="lbl">Proposal Overview</div>
+          <p>$220,000 · 2 years · 22 modules</p>
+        </div>
+        <img src="../../public/rafa-logo.svg" alt="Starium Rafa Logo" class="logo reveal" style="transition-delay: 0.5s;">
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+// Stage scaling
+(function(){
+  var stage = document.querySelector('.deck-stage');
+  function scale(){ var f = Math.min(window.innerWidth/1920, window.innerHeight/1080); var x = (window.innerWidth - 1920*f)/2; var y = (window.innerHeight - 1080*f)/2; stage.style.transform = 'translate('+x+'px, '+y+'px) scale('+f+')'; }
+  scale(); window.addEventListener('resize', scale);
+})();
+</script>
+</body>
+</html>

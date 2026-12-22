@@ -14,7 +14,8 @@ export const MENU_CONFIG = [
     title: 'Factory Overview',
     icon: '🏢',
     children: [
-      { path: '/', label: 'Command Center', icon: '📊', allowedRoles: ['qc_staff', 'qc_manager', 'prod_staff', 'prod_manager', 'hr_staff', 'hr_manager'] }
+      { path: '/', label: 'Command Center', icon: '📊', allowedRoles: ['qc_staff', 'qc_manager', 'prod_staff', 'prod_manager', 'hr_staff', 'hr_manager'] },
+      { path: '/messages', label: 'Messages', icon: '✉️', openToAll: true, allowedRoles: [] }
     ]
   },
   {

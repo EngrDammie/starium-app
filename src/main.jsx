@@ -6,6 +6,7 @@ import { AuthProvider } from './context/AuthContext.jsx'
 import { NetworkProvider } from './context/NetworkContext.jsx'
 import { ConfigProvider } from './context/ConfigContext.jsx'
 import { AlertProvider } from './context/AlertContext.jsx' // 🎯 NEW IMPORT
+import { MessageProvider } from './context/MessageContext.jsx'
 import App from './App.jsx'
 import './index.css'
 
@@ -16,7 +17,9 @@ createRoot(document.getElementById('root')).render(
         <NetworkProvider>
           <ConfigProvider>
             <AlertProvider> {/* 🎯 ADD THIS WRAPPER */}
-              <App />
+              <MessageProvider>
+                <App />
+              </MessageProvider>
             </AlertProvider>
           </ConfigProvider>
         </NetworkProvider>

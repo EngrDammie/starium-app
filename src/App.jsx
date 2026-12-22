@@ -55,6 +55,11 @@ import PackingActuals from './pages/PackingActuals';
 import ProductionVariance from './pages/ProductionVariance';
 import CostTrendDashboard from './pages/CostTrendDashboard';
 
+// Phase 1 — Inbox Messaging
+import Inbox from './pages/Inbox';
+import MessageThread from './pages/MessageThread';
+import ComposeMessage from './pages/ComposeMessage';
+
 function App() {
   return (
     <Routes>
@@ -123,6 +128,11 @@ function App() {
       <Route path="/packing-actuals" element={<ProtectedRoute><PackingActuals /></ProtectedRoute>} />
       <Route path="/production-variance" element={<ProtectedRoute><ProductionVariance /></ProtectedRoute>} />
       <Route path="/cost-trend-dashboard" element={<ProtectedRoute><CostTrendDashboard /></ProtectedRoute>} />
+
+      {/* Phase 1 — Inbox Messaging */}
+      <Route path="/messages" element={<ProtectedRoute><Inbox /></ProtectedRoute>} />
+      <Route path="/messages/:threadId" element={<ProtectedRoute><MessageThread /></ProtectedRoute>} />
+      <Route path="/compose-message" element={<ProtectedRoute><ComposeMessage /></ProtectedRoute>} />
     </Routes>
   );
 }

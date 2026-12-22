@@ -1,0 +1,228 @@
+// src/services/messageService.js
+//
+// Phase 1 — Inbox Messaging service layer.
+//
+// Manual messages only (no event-triggered sends yet).
+// Offline-first: messages written while offline go to a localStorage outbox
+// and flush to Firestore automatically when the connection returns.
+// Every message is a letter in someone's tray — it stays until read.
+
+import {
+  doc, getDoc, setDoc, updateDoc, collection,
+  query, where, orderBy, onSnapshot, serverTimestamp, getDocs, writeBatch
+} from 'firebase/firestore';
+import { db } from '../config/firebase';
+import { pushToQueue, readQueue, writeQueue, removeFromQueue, getQueueLength } from './queueStore';
+
+const THREADS_COLLECTION = collection(db, 'message_threads');
+const MESSAGES_COLLECTION = collection(db, 'messages');
+const OUTBOX_KEY = 'starium_messages_outbox';
+
+// ─────────────────────────────────────────────────────────────
+// Offline outbox helpers
+// ─────────────────────────────────────────────────────────────
+
+export function getOutboxLength() {
+  return getQueueLength(OUTBOX_KEY);
+}
+
+export function readOutbox() {
+  return readQueue(OUTBOX_KEY);
+}
+
+// ─────────────────────────────────────────────────────────────
+// Threads
+// ─────────────────────────────────────────────────────────────
+
+export async function getOrCreateThread(participantUids, subject, myUid, myName) {
+  // Normalise participants — always include the sender.
+  const participants = Array.from(new Set([...participantUids, myUid])).sort();
+
+  // Look for an existing thread with exactly these participants.
+  const existing = await getDocs(
+    query(THREADS_COLLECTION, where('participants', '==', participants))
+  );
+
+  if (!existing.empty) {
+    return existing.docs[0].id;
+  }
+
+  // Create a new thread.
+  const threadRef = doc(THREADS_COLLECTION);
+  await setDoc(threadRef, {
+    participants,
+    subject: subject || '(no subject)',
+    lastMessagePreview: '',
+    lastMessageAt: serverTimestamp(),
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+  return threadRef.id;
+}
+
+export function subscribeToMyThreads(myUid, onChange) {
+  const q = query(
+    THREADS_COLLECTION,
+    where('participants', 'array-contains', myUid),
+    orderBy('lastMessageAt', 'desc')
+  );
+  return onSnapshot(q, (snapshot) => {
+    const threads = snapshot.docs.map((d) => ({
+      id: d.id,
+      ...d.data(),
+    }));
+    onChange(threads);
+  });
+}
+
+export async function updateThreadLastMessage(threadId, preview, at) {
+  await updateDoc(doc(THREADS_COLLECTION, threadId), {
+    lastMessagePreview: preview,
+    lastMessageAt: at || serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+}
+
+// ─────────────────────────────────────────────────────────────
+// Messages
+// ─────────────────────────────────────────────────────────────
+
+export function subscribeToThreadMessages(threadId, onChange) {
+  const q = query(
+    MESSAGES_COLLECTION,
+    where('threadId', '==', threadId),
+    orderBy('sentAt', 'asc')
+  );
+  return onSnapshot(q, (snapshot) => {
+    const messages = snapshot.docs.map((d) => ({
+      id: d.id,
+      ...d.data(),
+    }));
+    onChange(messages);
+  });
+}
+
+export async function markThreadAsRead(threadId, myUid) {
+  // Mark all unread messages in this thread as read by me.
+  const q = query(
+    MESSAGES_COLLECTION,
+    where('threadId', '==', threadId),
+    where('readBy', 'array-contains-not', myUid)
+  );
+  const snapshot = await getDocs(q);
+  if (snapshot.empty) return;
+
+  const batch = writeBatch(db);
+  snapshot.docs.forEach((d) => {
+    batch.update(d.ref, { readBy: [...(d.data().readBy || []), myUid] });
+  });
+  await batch.commit();
+}
+
+// ─────────────────────────────────────────────────────────────
+// Sending (online + offline queue)
+// ─────────────────────────────────────────────────────────────
+
+export async function sendMessage({
+  threadId,
+  subject,
+  body,
+  toIds,
+  fromId,
+  fromName,
+  isOffline = false,
+}) {
+  const message = {
+    threadId,
+    fromId,
+    fromName,
+    body,
+    subject: subject || '(no subject)',
+    sentAt: serverTimestamp(),
+    status: isOffline ? 'pending' : 'sending',
+    readBy: [fromId], // sender has "read" their own message
+  };
+
+  if (isOffline) {
+    // Queue for later delivery.
+    const queued = {
+      ...message,
+      sentAt: new Date().toISOString(), // ISO string for local storage
+      status: 'pending',
+      toIds,
+      createdAt: new Date().toISOString(),
+    };
+    pushToQueue(OUTBOX_KEY, queued);
+    return { ok: true, queued: true, message: queued };
+  }
+
+  try {
+    // Optimistic write to Firestore.
+    const ref = doc(MESSAGES_COLLECTION);
+    await setDoc(ref, message);
+
+    // Update the thread's last-message preview.
+    await updateThreadLastMessage(threadId, body, new Date().toISOString());
+
+    return { ok: true, messageId: ref.id };
+  } catch (error) {
+    // If Firestore write fails, fall back to the outbox.
+    const queued = {
+      ...message,
+      sentAt: new Date().toISOString(),
+      status: 'pending',
+      toIds,
+      createdAt: new Date().toISOString(),
+    };
+    pushToQueue(OUTBOX_KEY, queued);
+    return { ok: true, queued: true, message: queued, error };
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// Outbox flush — called when coming back online
+// ─────────────────────────────────────────────────────────────
+
+export async function flushOutbox() {
+  const queue = readOutbox();
+  if (!queue.length) return { synced: 0, failed: 0 };
+
+  const remaining = [];
+  let synced = 0;
+  let failed = 0;
+
+  for (const item of queue) {
+    try {
+      // Resolve or create the thread.
+      const threadId = await getOrCreateThread(
+        item.toIds || [],
+        item.subject,
+        item.fromId,
+        item.fromName
+      );
+
+      await setDoc(doc(MESSAGES_COLLECTION), {
+        threadId,
+        fromId: item.fromId,
+        fromName: item.fromName,
+        body: item.body,
+        subject: item.subject || '(no subject)',
+        sentAt: serverTimestamp(),
+        status: 'sent',
+        readBy: [item.fromId],
+      });
+
+      await updateThreadLastMessage(threadId, item.body, item.sentAt);
+      synced++;
+    } catch (error) {
+      console.error('[Message outbox flush] failed:', error);
+      failed++;
+      remaining.push(item);
+    }
+  }
+
+  writeQueue(OUTBOX_KEY, remaining);
+  return { synced, failed };
+}
+
+export const syncMessagesOfflineQueue = flushOutbox;

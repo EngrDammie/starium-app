@@ -1,0 +1,2939 @@
+html
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starium Rafa Enterprise ERP — Executive Proposal (Signal Edition)</title>
+
+  <!-- Editorial Serif, Crisp Sans & Financial Monospace Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & TOKENS (Signal Executive — Navy, Bone Paper & Gold)
+       ========================================================================== */
+    :root {
+      --navy-void: #060e18;
+      --navy-deep: #0d1b2a;
+      --navy-mid: #14263b;
+      --navy-soft: #1c334d;
+
+      --bone: #f6f4ef;
+      --bone-elevated: #ffffff;
+      --bone-tint: #ebe7dd;
+
+      --ink-dark: #0f172a;
+      --ink-body: #334155;
+      --ink-muted: #5c6b7f;
+
+      --text-on-navy: #f6f4ef;
+      --text-on-navy-muted: #9fb2c7;
+
+      --gold: #c9a227;
+      --gold-dark: #947110;
+      --gold-soft: rgba(201, 162, 39, 0.14);
+      --gold-border: rgba(201, 162, 39, 0.45);
+
+      --forest: #15803d;
+      --forest-bright: #16a34a;
+      --forest-soft: rgba(21, 128, 61, 0.1);
+      --forest-border: rgba(21, 128, 61, 0.36);
+
+      --brick: #b91c1c;
+      --brick-soft: rgba(185, 28, 28, 0.08);
+      --brick-border: rgba(185, 28, 28, 0.34);
+
+      --border-bone: rgba(15, 23, 42, 0.13);
+      --border-navy: rgba(246, 244, 239, 0.14);
+
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--navy-void);
+      color: var(--text-on-navy);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       2. FIXED 1920x1080 VIEWPORT STAGE (frontend-slides core rule)
+       ========================================================================== */
+    .deck-viewport {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 14% 14%, rgba(201, 162, 39, 0.08), transparent 45%),
+        radial-gradient(circle at 86% 86%, rgba(21, 128, 61, 0.08), transparent 45%),
+        var(--navy-void);
+    }
+
+    .deck-stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+      background-color: var(--navy-deep);
+      box-shadow: 0 32px 120px rgba(0, 0, 0, 0.78);
+      overflow: hidden;
+    }
+
+    /* Subtle architectural gold hairline framing */
+    .deck-stage::before {
+      content: '';
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(201, 162, 39, 0.16);
+      border-radius: 6px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ==========================================================================
+       3. SLIDE VISIBILITY MECHANICS (opacity/visibility — NEVER display: none)
+       ========================================================================== */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      padding: 58px 82px 66px 82px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.45s var(--ease-out-expo), visibility 0.45s;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.55s var(--ease-out-expo),
+        transform 0.55s var(--ease-out-expo);
+    }
+
+    .slide.active .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.active .delay-1 { transition-delay: 0.06s; }
+    .slide.active .delay-2 { transition-delay: 0.14s; }
+    .slide.active .delay-3 { transition-delay: 0.22s; }
+    .slide.active .delay-4 { transition-delay: 0.30s; }
+    .slide.active .delay-5 { transition-delay: 0.38s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .reveal {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       4. SHARED TYPOGRAPHY, EDITORIAL PAPER CARDS & CHROME
+       ========================================================================== */
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-navy);
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .kicker-bar {
+      width: 22px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .slide-title {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--bone);
+    }
+
+    .slide-tag {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: var(--text-on-navy-muted);
+      padding: 8px 18px;
+      border: 1px solid var(--gold-border);
+      border-radius: 6px;
+      background: rgba(20, 38, 59, 0.75);
+      white-space: nowrap;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-navy);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-on-navy-muted);
+      position: relative;
+      z-index: 2;
+    }
+
+    .slide-footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .paper-card {
+      background: var(--bone);
+      color: var(--ink-dark);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.34);
+    }
+
+    .mono { font-family: var(--font-mono); }
+    .text-gold { color: var(--gold); }
+    .text-gold-dark { color: var(--gold-dark); }
+    .text-forest { color: var(--forest); }
+    .text-brick { color: var(--brick); }
+    .text-navy { color: var(--navy-deep); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+
+    .badge-gold-on-paper {
+      background: rgba(201, 162, 39, 0.18);
+      color: var(--gold-dark);
+      border: 1px solid rgba(148, 113, 16, 0.35);
+    }
+
+    .badge-forest {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1px solid var(--forest-border);
+    }
+
+    .badge-brick {
+      background: var(--brick-soft);
+      color: var(--brick);
+      border: 1px solid var(--brick-border);
+    }
+
+    .badge-navy {
+      background: rgba(13, 27, 42, 0.09);
+      color: var(--navy-deep);
+      border: 1px solid rgba(13, 27, 42, 0.22);
+    }
+
+    /* ==========================================================================
+       5. SLIDE 1 — TITLE SLIDE (Navy Editorial Left + Bone Command Frame Right)
+       ========================================================================== */
+    .s1-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 1.16fr;
+      gap: 54px;
+      align-items: center;
+      height: 100%;
+    }
+
+    .s1-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 18px;
+      background: rgba(201, 162, 39, 0.12);
+      border: 1px solid var(--gold-border);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 26px;
+    }
+
+    .s1-title {
+      font-family: var(--font-display);
+      font-size: 80px;
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      color: var(--bone);
+      margin-bottom: 22px;
+    }
+
+    .s1-title span {
+      display: block;
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .s1-subtitle {
+      font-size: 24px;
+      line-height: 1.44;
+      color: var(--text-on-navy-muted);
+      max-width: 720px;
+      margin-bottom: 34px;
+    }
+
+    .s1-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .s1-meta-card {
+      background: var(--bone);
+      color: var(--ink-dark);
+      border-radius: 12px;
+      padding: 20px 24px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .s1-meta-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .s1-meta-value {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    /* Executive Command Center Mockup (Dark Navy Core Framed in Bone & Gold) */
+    .cc-window {
+      background: #08121e;
+      border: 2px solid var(--gold-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.55);
+    }
+
+    .cc-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 20px;
+      background: #102136;
+      border-bottom: 1px solid var(--border-navy);
+    }
+
+    .cc-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cc-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .cc-url {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--bone);
+      background: rgba(6, 14, 24, 0.72);
+      padding: 6px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border-navy);
+    }
+
+    .cc-body {
+      padding: 22px;
+    }
+
+    .cc-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .cc-brand {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--bone);
+    }
+
+    .cc-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cc-kpi {
+      background: var(--bone);
+      color: var(--ink-dark);
+      border-radius: 10px;
+      padding: 13px 15px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .cc-kpi-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .cc-kpi-val {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .cc-kpi-sub {
+      font-size: 11.5px;
+      color: var(--forest);
+      margin-top: 3px;
+      font-weight: 700;
+    }
+
+    .cc-chart-bar-wrap {
+      background: var(--navy-mid);
+      border: 1px solid var(--border-navy);
+      border-radius: 10px;
+      padding: 15px 18px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .cc-mini-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 9px;
+      height: 76px;
+      padding-top: 8px;
+    }
+
+    .cc-bar {
+      flex: 1;
+      border-radius: 4px 4px 1px 1px;
+      background: linear-gradient(180deg, var(--gold), rgba(201, 162, 39, 0.35));
+    }
+
+    .cc-bar.alt {
+      background: linear-gradient(180deg, #22c55e, rgba(34, 197, 94, 0.3));
+    }
+
+    /* ==========================================================================
+       6. SLIDE 2 — THE PROBLEM (Bone Paper Comparison Panels)
+       ========================================================================== */
+    .s2-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      height: 100%;
+    }
+
+    .comp-panel {
+      background: var(--bone);
+      color: var(--ink-dark);
+      border-radius: 16px;
+      padding: 34px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+    }
+
+    .comp-panel.red {
+      border-top: 6px solid var(--brick);
+    }
+
+    .comp-panel.green {
+      border-top: 6px solid var(--forest);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.42), 0 0 0 2px var(--gold-border);
+    }
+
+    .comp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-bone);
+    }
+
+    .comp-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    .comp-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .comp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: var(--bone-elevated);
+      border: 1px solid var(--border-bone);
+      font-size: 18.5px;
+    }
+
+    .comp-row-label {
+      color: var(--ink-body);
+      font-weight: 500;
+    }
+
+    .comp-row-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 17.5px;
+    }
+
+    .comp-total-box {
+      margin-top: 20px;
+      padding: 22px 26px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .comp-panel.red .comp-total-box {
+      background: var(--brick-soft);
+      border: 1px solid var(--brick-border);
+    }
+
+    .comp-panel.green .comp-total-box {
+      background: var(--forest-soft);
+      border: 1px solid var(--forest-border);
+    }
+
+    .comp-total-num {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       7. SLIDE 3 — 22 MODULES LIVE (Bone Paper Matrix)
+       ========================================================================== */
+    .s3-layout {
+      display: grid;
+      grid-template-columns: 1.9fr 1fr 1fr;
+      gap: 22px;
+      height: 100%;
+    }
+
+    .mod-zone {
+      background: var(--bone);
+      color: var(--ink-dark);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      border-top: 5px solid var(--gold);
+    }
+
+    .mod-zone-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-bone);
+    }
+
+    .mod-zone-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .mod-grid-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      flex: 1;
+    }
+
+    .mod-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .mod-card {
+      background: var(--bone-elevated);
+      border: 1px solid var(--border-bone);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mod-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      background: var(--navy-deep);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mod-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.2;
+    }
+
+    .mod-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .mod-exec-hero {
+      margin-top: auto;
+      background: var(--navy-deep);
+      color: var(--bone);
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    /* ==========================================================================
+       8. SLIDE 4 — 13 WORKING WEEKS (Bone Cards + Gold KPI Strip)
+       ========================================================================== */
+    .s4-phases {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 28px;
+    }
+
+    .phase-card {
+      background: var(--bone);
+      color: var(--ink-dark);
+      border-radius: 16px;
+      padding: 32px 36px;
+      border-top: 5px solid var(--navy-soft);
+    }
+
+    .phase-card.highlight {
+      border-top-color: var(--forest);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36), 0 0 0 2px var(--gold-border);
+    }
+
+    .phase-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .phase-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .phase-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-top: 16px;
+    }
+
+    .phase-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 19.5px;
+      color: var(--ink-body);
+    }
+
+    .velocity-bar-wrap {
+      margin-top: 22px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: var(--bone-tint);
+      border: 1px solid var(--border-bone);
+    }
+
+    .v-track {
+      height: 14px;
+      background: rgba(13, 27, 42, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .v-fill-actual {
+      width: 44.4%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--forest), var(--gold));
+      border-radius: 999px;
+    }
+
+    .s4-stats-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+
+    .stat-tile {
+      background: var(--navy-mid);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 24px 22px;
+    }
+
+    .stat-big {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--bone);
+    }
+
+    .stat-sub {
+      font-size: 13px;
+      color: var(--text-on-navy-muted);
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       9. SLIDE 5 — ARCHITECTURE (Bone Paper 3x2 Executive Bento)
+       ========================================================================== */
+    .s5-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 24px;
+      height: 100%;
+    }
+
+    .arch-card {
+      background: var(--bone);
+      color: var(--ink-dark);
+      border-radius: 16px;
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 4px solid var(--gold);
+    }
+
+    .arch-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: var(--navy-deep);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .arch-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 12px;
+    }
+
+    .arch-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 17px;
+      color: var(--ink-body);
+      line-height: 1.4;
+    }
+
+    .arch-bullets li::before {
+      content: '▪ ';
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    .arch-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .arch-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 5px;
+      background: var(--bone-tint);
+      border: 1px solid var(--border-bone);
+      color: var(--navy-deep);
+    }
+
+    /* ==========================================================================
+       10. SLIDE 6 — THE BUSINESS CASE (Bone Paper Financial Ledger)
+       ========================================================================== */
+    .ledger-wrap {
+      background: var(--bone);
+      color: var(--ink-dark);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .ledger-table th,
+    .ledger-table td {
+      padding: 15px 28px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-bone);
+      font-size: 18.5px;
+    }
+
+    .ledger-table th {
+      background: var(--bone-tint);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+    }
+
+    .ledger-table th.col-starium {
+      color: var(--forest);
+      background: rgba(21, 128, 61, 0.13);
+    }
+
+    .ledger-table th.col-dynamics {
+      color: var(--brick);
+      background: rgba(185, 28, 28, 0.09);
+    }
+
+    .ledger-table td.col-starium {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--navy-deep);
+      background: rgba(21, 128, 61, 0.04);
+    }
+
+    .ledger-table td.col-dynamics {
+      font-family: var(--font-mono);
+      color: var(--ink-body);
+      background: rgba(185, 28, 28, 0.02);
+    }
+
+    .ledger-table tr.total-row td {
+      border-bottom: none;
+      padding: 20px 28px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .ledger-table tr.total-row td.col-starium {
+      background: rgba(21, 128, 61, 0.15);
+      color: var(--forest);
+    }
+
+    .ledger-table tr.total-row td.col-dynamics {
+      background: rgba(185, 28, 28, 0.11);
+      color: var(--brick);
+    }
+
+    .blended-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 32px;
+      border-radius: 14px;
+      background: var(--navy-mid);
+      border: 1px solid var(--gold-border);
+    }
+
+    /* ==========================================================================
+       11. SLIDE 7 — PHASE 2 ROADMAP (25-Week Gantt + Bone Phase Cards)
+       ========================================================================== */
+    .gantt-container {
+      background: var(--navy-mid);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+    }
+
+    .gantt-bar {
+      display: grid;
+      grid-template-columns: 4fr 3fr 6fr 3fr 5fr 4fr;
+      gap: 8px;
+      height: 52px;
+      margin-top: 14px;
+    }
+
+    .gantt-seg {
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 0 10px;
+      text-align: center;
+    }
+
+    .roadmap-cards {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .rm-card {
+      background: var(--bone);
+      color: var(--ink-dark);
+      border-radius: 14px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 4px solid var(--navy-soft);
+    }
+
+    .rm-card.firs {
+      border-top: 5px solid var(--gold);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28), 0 0 0 2px var(--gold-border);
+    }
+
+    .rm-weeks {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 8px;
+    }
+
+    .rm-card.firs .rm-weeks {
+      color: var(--gold-dark);
+    }
+
+    .rm-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .rm-desc {
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--ink-body);
+    }
+
+    .commercial-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .comm-pill {
+      background: var(--navy-mid);
+      border: 1px solid var(--border-navy);
+      border-radius: 12px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ==========================================================================
+       12. SLIDE 8 — WHY HIRE ME (Bone Reason Cards + Navy/Gold Portrait Frame)
+       ========================================================================== */
+    .s8-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 32px;
+      height: 100%;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .reason-card {
+      background: var(--bone);
+      color: var(--ink-dark);
+      border-radius: 14px;
+      padding: 24px 26px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      border-left: 4px solid var(--navy-soft);
+    }
+
+    .reason-check {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--forest-soft);
+      border: 1px solid var(--forest-border);
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .reason-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+    }
+
+    .reason-text {
+      font-size: 15.5px;
+      line-height: 1.42;
+      color: var(--ink-body);
+    }
+
+    .architect-frame {
+      background: var(--navy-mid);
+      border: 2px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .architect-visual {
+      flex: 1;
+      border-radius: 12px;
+      background: rgba(6, 14, 24, 0.65);
+      border: 1px dashed var(--gold-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       13. SLIDE 9 — LIVE DEMO (Command Center + Bone Runbook)
+       ========================================================================== */
+    .s9-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 32px;
+      height: 100%;
+      align-items: stretch;
+    }
+
+    .demo-runbook {
+      background: var(--bone);
+      color: var(--ink-dark);
+      border-radius: 16px;
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 5px solid var(--gold);
+    }
+
+    .demo-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .demo-steps li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bone-elevated);
+      border: 1px solid var(--border-bone);
+      font-size: 16px;
+      color: var(--ink-body);
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--navy-deep);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       14. SLIDE 10 — THE ASK (Executive Term Sheet)
+       ========================================================================== */
+    .ask-hero-banner {
+      background: var(--bone);
+      color: var(--ink-dark);
+      border-radius: 16px;
+      border-left: 6px solid var(--gold);
+      padding: 26px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .ask-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .ask-card {
+      background: var(--bone);
+      color: var(--ink-dark);
+      border-radius: 14px;
+      padding: 26px 28px;
+      border-top: 4px solid var(--navy-soft);
+    }
+
+    .ask-card.featured {
+      border-top: 5px solid var(--forest);
+      box-shadow: 0 0 0 2px var(--gold-border);
+    }
+
+    .ask-big {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 700;
+      margin: 10px 0 8px;
+    }
+
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .term-box {
+      background: var(--navy-mid);
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .term-box h4 {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .term-box p {
+      font-size: 15.5px;
+      line-height: 1.42;
+      color: var(--text-on-navy-muted);
+    }
+
+    /* ==========================================================================
+       15. SLIDE 11 — NEXT STEPS & CONTACT
+       ========================================================================== */
+    .s11-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 38px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+
+    .contact-card {
+      background: var(--bone);
+      color: var(--ink-dark);
+      border-radius: 18px;
+      border-top: 6px solid var(--gold);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 22px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-radius: 10px;
+      background: var(--bone-elevated);
+      border: 1px solid var(--border-bone);
+      text-decoration: none;
+      color: var(--ink-dark);
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .steps-card {
+      background: var(--navy-mid);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .action-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .action-list li {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 22px;
+      border-radius: 10px;
+      background: rgba(6, 14, 24, 0.55);
+      border: 1px solid var(--border-navy);
+      font-size: 19.5px;
+      font-weight: 600;
+      color: var(--bone);
+    }
+
+    .action-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: var(--navy-deep);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .closing-quote {
+      background: var(--bone);
+      color: var(--navy-deep);
+      border-left: 6px solid var(--gold);
+      border-radius: 12px;
+      padding: 22px 32px;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       16. FLOATING PRESENTER CONTROLS, EDIT MODE & SPEAKER NOTES DRAWER
+       ========================================================================== */
+    .deck-controls {
+      position: fixed;
+      bottom: 20px;
+      right: 24px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(13, 27, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+      opacity: 0.45;
+      transition: opacity 0.25s ease;
+    }
+
+    .deck-controls:hover {
+      opacity: 1;
+    }
+
+    .ctrl-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-on-navy-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--bone);
+    }
+
+    .ctrl-btn.is-active {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
+    .ctrl-counter {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--bone);
+      padding: 0 8px;
+    }
+
+    .edit-banner {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: var(--gold);
+      color: var(--navy-deep);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 20px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    body.editing .edit-banner {
+      display: flex;
+    }
+
+    body.editing [data-editable] {
+      outline: 1px dashed rgba(201, 162, 39, 0.8);
+      outline-offset: 4px;
+      cursor: text;
+      user-select: text;
+    }
+
+    body.editing [data-editable]:focus {
+      outline: 2px solid var(--gold);
+      background: rgba(201, 162, 39, 0.14);
+      border-radius: 4px;
+    }
+
+    .notes-drawer {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      width: min(860px, 92vw);
+      max-height: 36vh;
+      overflow-y: auto;
+      z-index: 110;
+      background: rgba(13, 27, 42, 0.96);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 22px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    }
+
+    .notes-drawer.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .notes-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-navy);
+    }
+
+    .notes-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--bone);
+    }
+
+    /* ==========================================================================
+       17. PRINT / PDF EXPORT SUPPORT
+       ========================================================================== */
+    @page {
+      size: 1920px 1080px;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 1920px;
+        height: auto;
+        overflow: visible !important;
+        background: var(--navy-deep) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .deck-viewport {
+        position: static !important;
+        width: 1920px !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+
+      .deck-stage {
+        position: static !important;
+        transform: none !important;
+        width: 1920px !important;
+        height: auto !important;
+      }
+
+      .slide {
+        position: relative !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        page-break-after: always;
+        break-after: page;
+        background: var(--navy-deep) !important;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .deck-controls,
+      .notes-drawer,
+      .edit-banner {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Edit Mode Floating Banner -->
+  <div class="edit-banner" id="editBanner">
+    <span>EDIT MODE ACTIVE — Click any text to edit live (saved independently for Signal Executive)</span>
+    <button class="ctrl-btn" style="background:#0d1b2a;color:#c9a227;" onclick="resetEdits()">Reset All Edits</button>
+    <button class="ctrl-btn" style="background:#0d1b2a;color:#f6f4ef;" onclick="toggleEditMode()">Done (E)</button>
+  </div>
+
+  <!-- Fixed 1920x1080 Presentation Viewport & Stage -->
+  <div class="deck-viewport" id="deckViewport">
+    <main class="deck-stage" id="deckStage">
+
+      <!-- =====================================================================
+           SLIDE 1 — TITLE SLIDE
+           ===================================================================== -->
+      <section class="slide active" data-slide="1" data-duration="30 seconds" data-notes='[
+        "Good morning. I am Damilare Ayodele. I am your QC officer, and I have built an ERP system for this factory.",
+        "This presentation shows you what is already running, what it costs versus what you pay today, and why I am asking you to hire me to finish the job."
+      ]'>
+        <div class="slide-body">
+          <div class="s1-grid">
+            <!-- Left Editorial Pitch -->
+            <div>
+              <div class="s1-eyebrow reveal delay-1" data-editable>
+                EXECUTIVE PROPOSAL · DECEMBER 2026
+              </div>
+              <h1 class="s1-title reveal delay-2" data-editable>
+                Starium Rafa
+                <span>Enterprise ERP</span>
+              </h1>
+              <p class="s1-subtitle reveal delay-3" data-editable>
+                A Factory Operating System Built by Your QC Officer — And Ready to Scale.
+              </p>
+
+              <div class="s1-meta-grid reveal delay-4">
+                <div class="s1-meta-card">
+                  <div class="s1-meta-label">Presenter</div>
+                  <div class="s1-meta-value" data-editable>Engr. Damilare Paul Ayodele</div>
+                  <div class="mono" style="font-size:13px;color:var(--ink-muted);margin-top:4px;" data-editable>Dammie Optimus Solutions</div>
+                </div>
+                <div class="s1-meta-card" style="border-top-color:var(--forest);">
+                  <div class="s1-meta-label">Role Proposal</div>
+                  <div class="s1-meta-value text-forest" data-editable>Chief Software Architect</div>
+                  <div class="mono" style="font-size:13px;color:var(--ink-muted);margin-top:4px;" data-editable>Senior Software Engineer</div>
+                </div>
+              </div>
+
+              <div class="reveal delay-5" style="display:flex;gap:12px;flex-wrap:wrap;">
+                <span class="badge badge-gold">22 Modules Live</span>
+                <span class="badge badge-gold">307 Unit Tests Passing</span>
+                <span class="badge badge-gold">Zero Per-User Licence</span>
+              </div>
+            </div>
+
+            <!-- Right: Executive Command Center Preview -->
+            <div class="cc-window reveal delay-3">
+              <div class="cc-topbar">
+                <div class="cc-dots">
+                  <span style="background:#ef4444"></span>
+                  <span style="background:#c9a227"></span>
+                  <span style="background:#22c55e"></span>
+                </div>
+                <div class="cc-url">starium-app.dammieoptimus.workers.dev</div>
+                <span class="badge badge-gold" style="font-size:11px;padding:4px 10px;">● LIVE SYSTEM</span>
+              </div>
+              <div class="cc-body">
+                <div class="cc-header-row">
+                  <div>
+                    <div class="cc-brand">Command Center — Executive View</div>
+                    <div class="mono" style="font-size:12px;color:var(--text-on-navy-muted);">Starium Rafa Detergents Ltd · Lagos Plant</div>
+                  </div>
+                  <span class="badge badge-gold" style="font-size:11.5px;">Level 9 / BOT</span>
+                </div>
+
+                <div class="cc-kpi-grid">
+                  <div class="cc-kpi">
+                    <div class="cc-kpi-label">Powder Density</div>
+                    <div class="cc-kpi-val">0.46 <span style="font-size:12px;color:var(--ink-muted)">g/cm³</span></div>
+                    <div class="cc-kpi-sub">✓ Spec Verified</div>
+                  </div>
+                  <div class="cc-kpi">
+                    <div class="cc-kpi-label">Sachet QC Pass</div>
+                    <div class="cc-kpi-val">99.2%</div>
+                    <div class="cc-kpi-sub">✓ Active Shift</div>
+                  </div>
+                  <div class="cc-kpi">
+                    <div class="cc-kpi-label">Pallet Transfers</div>
+                    <div class="cc-kpi-val">148</div>
+                    <div class="cc-kpi-sub">Day / Night Logged</div>
+                  </div>
+                  <div class="cc-kpi">
+                    <div class="cc-kpi-label">Carton Waste</div>
+                    <div class="cc-kpi-val text-gold-dark">0.84%</div>
+                    <div class="cc-kpi-sub" style="color:var(--ink-body)">Per-Line Audit</div>
+                  </div>
+                  <div class="cc-kpi">
+                    <div class="cc-kpi-label">Laminate Waste</div>
+                    <div class="cc-kpi-val text-forest">1.12%</div>
+                    <div class="cc-kpi-sub">▼ Below Cap</div>
+                  </div>
+                  <div class="cc-kpi">
+                    <div class="cc-kpi-label">Sync Queue</div>
+                    <div class="cc-kpi-val text-forest">0</div>
+                    <div class="cc-kpi-sub">16+ Queues Ready</div>
+                  </div>
+                </div>
+
+                <div class="cc-chart-bar-wrap">
+                  <div>
+                    <div class="mono" style="font-size:11px;color:var(--text-on-navy-muted);text-transform:uppercase;">Shift Production &amp; Variance Telemetry</div>
+                    <div class="cc-mini-bars">
+                      <div class="cc-bar" style="height:68%"></div>
+                      <div class="cc-bar alt" style="height:82%"></div>
+                      <div class="cc-bar" style="height:74%"></div>
+                      <div class="cc-bar alt" style="height:91%"></div>
+                      <div class="cc-bar" style="height:85%"></div>
+                      <div class="cc-bar alt" style="height:95%"></div>
+                      <div class="cc-bar" style="height:88%"></div>
+                    </div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <div style="display:flex;justify-content:space-between;font-size:13px;">
+                      <span style="color:var(--text-on-navy-muted)">Empty Silos</span>
+                      <span class="mono text-gold">Monitored</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:13px;">
+                      <span style="color:var(--text-on-navy-muted)">Stopped Machines</span>
+                      <span class="mono" style="color:#22c55e;">Logged Live</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:13px;">
+                      <span style="color:var(--text-on-navy-muted)">Hosting Nodes</span>
+                      <span class="mono text-gold">3× Redundant</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Starium Rafa Detergents Ltd · Boardroom Memorandum</span>
+          <span>Live system: <a href="https://starium-app.dammieoptimus.workers.dev" target="_blank">starium-app.dammieoptimus.workers.dev</a></span>
+        </footer>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 2 — THE PROBLEM: WHAT YOU'RE PAYING TODAY
+           ===================================================================== -->
+      <section class="slide" data-slide="2" data-duration="1 minute" data-notes='[
+        "You are currently renting a generic system that does not know your factory.",
+        "Every user you add costs more. Every customisation breaks on upgrade.",
+        "After two years, you have nothing to show for hundreds of thousands of dollars.",
+        "My system costs less over two years, and you own it outright."
+      ]'>
+        <header class="slide-header">
+          <div>
+            <div class="kicker"><span class="kicker-bar"></span>02 · THE PROBLEM</div>
+            <h2 class="slide-title" data-editable>Microsoft Dynamics 365 — What It Costs You</h2>
+          </div>
+          <div class="slide-tag">2-Year Total Cost Comparison (₦1,650/$)</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="s2-grid">
+            <!-- Left Column: Dynamics 365 -->
+            <div class="comp-panel red reveal delay-1">
+              <div>
+                <div class="comp-head">
+                  <h3 class="comp-title text-brick" data-editable>Microsoft Dynamics 365</h3>
+                  <span class="badge badge-brick">RENT FOREVER</span>
+                </div>
+                <div class="comp-rows">
+                  <div class="comp-row">
+                    <span class="comp-row-label">Licences (15–25 users)</span>
+                    <span class="comp-row-val text-brick" data-editable>$25k–$42k / year</span>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-row-label">Implementation partner (amortised)</span>
+                    <span class="comp-row-val text-brick" data-editable>$48k–$144k</span>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-row-label">Partner support retainer</span>
+                    <span class="comp-row-val text-brick" data-editable>$48k–$120k</span>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-row-label">Custom features</span>
+                    <span class="comp-row-val text-brick" data-editable>$150–300/hr · weeks</span>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-row-label">Per-user fees</span>
+                    <span class="comp-row-val text-brick" data-editable>$70–100 / user / mo</span>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-row-label">Nigerian localisation (FIRS, VAT, WHT)</span>
+                    <span class="comp-row-val text-brick" data-editable>Often custom build</span>
+                  </div>
+                </div>
+              </div>
+              <div class="comp-total-box">
+                <div>
+                  <div class="mono text-brick" style="font-size:13px;font-weight:700;">2-YEAR TOTAL · YOU OWN NOTHING</div>
+                  <div style="font-size:15px;color:var(--ink-body);margin-top:4px;">Stop paying, lose access immediately.</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="comp-total-num text-brick" data-editable>$190k–$400k+</div>
+                  <div class="mono" style="font-size:14px;color:var(--ink-body);" data-editable>₦313M–₦660M</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Starium Rafa ERP -->
+            <div class="comp-panel green reveal delay-2">
+              <div>
+                <div class="comp-head">
+                  <h3 class="comp-title text-forest" data-editable>Starium Rafa ERP</h3>
+                  <span class="badge badge-forest">FULL OWNERSHIP</span>
+                </div>
+                <div class="comp-rows">
+                  <div class="comp-row">
+                    <span class="comp-row-label">Licences</span>
+                    <span class="comp-row-val text-forest" data-editable>$0</span>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-row-label">Implementation</span>
+                    <span class="comp-row-val text-forest" data-editable>Included</span>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-row-label">Support</span>
+                    <span class="comp-row-val text-forest" data-editable>In retainer</span>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-row-label">Custom features</span>
+                    <span class="comp-row-val text-forest" data-editable>Days, not weeks</span>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-row-label">Per-user fees</span>
+                    <span class="comp-row-val text-forest" data-editable>Zero — unlimited staff</span>
+                  </div>
+                  <div class="comp-row">
+                    <span class="comp-row-label">Nigerian localisation (FIRS, VAT, WHT)</span>
+                    <span class="comp-row-val text-forest" data-editable>Native Phase 2 build</span>
+                  </div>
+                </div>
+              </div>
+              <div class="comp-total-box">
+                <div>
+                  <div class="mono text-forest" style="font-size:13px;font-weight:700;">2-YEAR TOTAL · YOU OWN EVERYTHING</div>
+                  <div style="font-size:15px;color:var(--ink-body);margin-top:4px;">Code, data, architecture — yours forever.</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="comp-total-num text-forest" data-editable>$220,000</div>
+                  <div class="mono" style="font-size:14px;color:var(--ink-body);" data-editable>₦363M flat</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Slide 02 · Commercial Comparison</span>
+          <span>Capital Asset vs Perpetual Software Rent</span>
+        </footer>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 3 — WHAT I'VE ALREADY BUILT (22 MODULES)
+           ===================================================================== -->
+      <section class="slide" data-slide="3" data-duration="1.5 minutes" data-notes='[
+        "Every module listed here is already built, tested, and running live.",
+        "I built this solo while carrying my full QC workload on the factory floor.",
+        "307 unit tests pass. Zero data loss by design — offline-first with automatic sync.",
+        "This is not a proposal for future software. It is software you can use today."
+      ]'>
+        <header class="slide-header">
+          <div>
+            <div class="kicker"><span class="kicker-bar"></span>03 · ALREADY IN PRODUCTION</div>
+            <h2 class="slide-title" data-editable>22 Modules. Live. Tested. Zero Licence Fees.</h2>
+          </div>
+          <div class="badge badge-gold">307 Unit Tests Passing · Offline-First</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="s3-layout">
+            <!-- Zone 1: QC & Production (12 modules) -->
+            <div class="mod-zone reveal delay-1">
+              <div class="mod-zone-head">
+                <span class="mod-zone-title">QC &amp; Production</span>
+                <span class="badge badge-forest">12 LIVE</span>
+              </div>
+              <div class="mod-grid-2col">
+                <div class="mod-card"><div class="mod-num">01</div><div><div class="mod-name">Powder Density Testing</div><div class="mod-desc">Level 9 &amp; BOT verification</div></div></div>
+                <div class="mod-card"><div class="mod-num">02</div><div><div class="mod-name">QC Sachet Checks</div><div class="mod-desc">In-line production checks</div></div></div>
+                <div class="mod-card"><div class="mod-num">03</div><div><div class="mod-name">QC Sachet Report</div><div class="mod-desc">Exportable shift summaries</div></div></div>
+                <div class="mod-card"><div class="mod-num">04</div><div><div class="mod-name">Carton Waste Tracking</div><div class="mod-desc">Real-time waste capture</div></div></div>
+                <div class="mod-card"><div class="mod-num">05</div><div><div class="mod-name">Laminate Waste Tracking</div><div class="mod-desc">Reel &amp; film loss logs</div></div></div>
+                <div class="mod-card"><div class="mod-num">06</div><div><div class="mod-name">Carton Waste Report</div><div class="mod-desc">Variance &amp; A4 print views</div></div></div>
+                <div class="mod-card"><div class="mod-num">07</div><div><div class="mod-name">Laminate Waste Report</div><div class="mod-desc">Shift &amp; line analytics</div></div></div>
+                <div class="mod-card"><div class="mod-num">08</div><div><div class="mod-name">Empty Silos System</div><div class="mod-desc">Silo depletion alerts</div></div></div>
+                <div class="mod-card"><div class="mod-num">09</div><div><div class="mod-name">Stopped Machines</div><div class="mod-desc">Live stoppage status board</div></div></div>
+                <div class="mod-card"><div class="mod-num">10</div><div><div class="mod-name">Pallet Transfer</div><div class="mod-desc">Calculator &amp; shift handover</div></div></div>
+                <div class="mod-card"><div class="mod-num">11</div><div><div class="mod-name">Pallet Transfer Report</div><div class="mod-desc">Day vs night reconciliation</div></div></div>
+                <div class="mod-card"><div class="mod-num">12</div><div><div class="mod-name">Machine Downtime Log</div><div class="mod-desc">Root-cause &amp; duration log</div></div></div>
+              </div>
+            </div>
+
+            <!-- Zone 2: Warehouse & Procurement (6 modules) -->
+            <div class="mod-zone reveal delay-2">
+              <div class="mod-zone-head">
+                <span class="mod-zone-title">Warehouse &amp; Procurement</span>
+                <span class="badge badge-navy">6 LIVE</span>
+              </div>
+              <div class="mod-stack">
+                <div class="mod-card"><div class="mod-num">13</div><div><div class="mod-name">Purchase Orders</div><div class="mod-desc">Vendor PO workflow &amp; approvals</div></div></div>
+                <div class="mod-card"><div class="mod-num">14</div><div><div class="mod-name">Goods Receipt (GRN)</div><div class="mod-desc">PO matching &amp; stock intake</div></div></div>
+                <div class="mod-card"><div class="mod-num">15</div><div><div class="mod-name">Credit Notes</div><div class="mod-desc">Returns &amp; supplier adjustments</div></div></div>
+                <div class="mod-card"><div class="mod-num">16</div><div><div class="mod-name">Stock Transfers</div><div class="mod-desc">Inter-warehouse ledger moves</div></div></div>
+                <div class="mod-card"><div class="mod-num">17</div><div><div class="mod-name">Bin View</div><div class="mod-desc">Live bin-level stock visibility</div></div></div>
+                <div class="mod-card"><div class="mod-num">18</div><div><div class="mod-name">Master Data</div><div class="mod-desc">Items, Warehouses, Bins, Vendors</div></div></div>
+              </div>
+            </div>
+
+            <!-- Zone 3: HR, People & Executive (4 modules) -->
+            <div class="mod-zone reveal delay-3">
+              <div class="mod-zone-head">
+                <span class="mod-zone-title">HR &amp; Executive</span>
+                <span class="badge badge-gold-on-paper">4 LIVE</span>
+              </div>
+              <div class="mod-stack">
+                <div class="mod-card"><div class="mod-num">19</div><div><div class="mod-name">Employee Onboarding &amp; Leave</div><div class="mod-desc">Staff records &amp; leave approvals</div></div></div>
+                <div class="mod-card"><div class="mod-num">20</div><div><div class="mod-name">User Management (RBAC)</div><div class="mod-desc">3-tier runtime role permissions</div></div></div>
+                <div class="mod-card"><div class="mod-num">21</div><div><div class="mod-name">Live User Directory</div><div class="mod-desc">Real-time presence &amp; roles</div></div></div>
+
+                <div class="mod-exec-hero">
+                  <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+                    <div class="mod-num" style="background:var(--gold);color:var(--navy-deep);">22</div>
+                    <span class="badge badge-gold" style="font-size:11px;">EXECUTIVE SUITE</span>
+                  </div>
+                  <div style="font-size:19px;font-weight:700;color:var(--bone);margin-bottom:6px;">Command Center &amp; Executive Dashboards</div>
+                  <div style="font-size:13.5px;color:var(--text-on-navy-muted);line-height:1.45;">
+                    Level 9 &amp; BOT plant telemetry, variance analytics, and boardroom PDF/CSV exports updated in &lt;5 seconds.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Slide 03 · Production Inventory</span>
+          <span>Built Solo Alongside Full Factory QC Workload</span>
+        </footer>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 4 — THE PROOF: DELIVERED IN 13 WORKING WEEKS
+           ===================================================================== -->
+      <section class="slide" data-slide="4" data-duration="1 minute" data-notes='[
+        "Phase 1 was planned for 9 weeks. I delivered it in 4.",
+        "I work at more than double planned velocity, alone.",
+        "Every commit is verified in git history — 80 commit days.",
+        "The system runs on three platforms simultaneously. If one network blocks it, another still loads — no VPN needed on MTN, Airtel, Glo, or 9mobile."
+      ]'>
+        <header class="slide-header">
+          <div>
+            <div class="kicker"><span class="kicker-bar"></span>04 · EXECUTION PROOF</div>
+            <h2 class="slide-title" data-editable>13 Working Weeks. Solo. Zero Data Loss.</h2>
+          </div>
+          <div class="badge badge-gold">Verified Git History · 80 Commit Days</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="s4-phases">
+            <!-- Phase 0 -->
+            <div class="phase-card reveal delay-1">
+              <div class="phase-top">
+                <span class="badge badge-navy">PHASE 0 · MAY – NOV</span>
+                <span class="mono" style="font-size:15px;font-weight:700;color:var(--ink-muted);">9 WORKING WEEKS</span>
+              </div>
+              <h3 class="phase-title">Core Platform Foundation</h3>
+              <ul class="phase-list">
+                <li><span class="text-forest">✓</span> QC, Production, HR, Warehouse, Pallet &amp; Leave modules</li>
+                <li><span class="text-forest">✓</span> 225 automated unit tests passing</li>
+                <li><span class="text-forest">✓</span> Triple-redundant hosting pipeline established</li>
+              </ul>
+              <div class="velocity-bar-wrap">
+                <div style="display:flex;justify-content:space-between;font-size:13.5px;">
+                  <span class="mono" style="color:var(--ink-muted);font-weight:600;">CORE STABILITY &amp; OFFLINE ENGINE</span>
+                  <span class="mono text-navy" style="font-weight:700;">100% SHIPPED</span>
+                </div>
+                <div class="v-track">
+                  <div style="width:100%;height:100%;background:var(--navy-deep);border-radius:999px;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Phase 1 -->
+            <div class="phase-card highlight reveal delay-2">
+              <div class="phase-top">
+                <span class="badge badge-forest">PHASE 1 · NOV 10 – DEC 4</span>
+                <span class="mono text-forest" style="font-size:15px;font-weight:700;">4 WORKING WEEKS</span>
+              </div>
+              <h3 class="phase-title">ERP Extension Delivery</h3>
+              <ul class="phase-list">
+                <li><span class="text-forest">✓</span> Procurement, Warehouse Master, Production &amp; Financial Core base</li>
+                <li><span class="text-forest">✓</span> 307 total unit tests passing across both phases</li>
+                <li><span class="text-forest">✓</span> Delivered in 4 weeks vs 9 weeks planned</li>
+              </ul>
+              <div class="velocity-bar-wrap">
+                <div style="display:flex;justify-content:space-between;font-size:13.5px;">
+                  <span class="mono" style="color:var(--ink-muted);font-weight:600;">PLANNED: 9 WKS · ACTUAL: 4 WKS</span>
+                  <span class="mono text-forest" style="font-weight:700;">2.25× PLAN VELOCITY</span>
+                </div>
+                <div class="v-track">
+                  <div class="v-fill-actual"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Stats Row -->
+          <div class="s4-stats-row reveal delay-3">
+            <div class="stat-tile">
+              <div class="stat-big" data-editable>22</div>
+              <div class="stat-label">Modules Live</div>
+              <div class="stat-sub">Running in production</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-big" data-editable>307</div>
+              <div class="stat-label">Tests Passing</div>
+              <div class="stat-sub">Vitest + jsdom suite</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-big" data-editable>13</div>
+              <div class="stat-label">Working Weeks</div>
+              <div class="stat-sub">Total build duration</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-big" data-editable>80</div>
+              <div class="stat-label">Commit Days</div>
+              <div class="stat-sub">Across 28 calendar weeks</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-big" style="color:#4ade80;" data-editable>3×</div>
+              <div class="stat-label">Redundant Hosts</div>
+              <div class="stat-sub">Firebase · GH Pages · Cloudflare</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Slide 04 · Delivery Velocity</span>
+          <span>Zero VPN Required on MTN, Airtel, Glo &amp; 9mobile</span>
+        </footer>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 5 — ARCHITECTURE: WHY IT'S BUILT THIS WAY
+           ===================================================================== -->
+      <section class="slide" data-slide="5" data-duration="1.5 minutes" data-notes='[
+        "This is not outsourced. Not assembled from off-the-shelf parts. A single architect built this from the ground up.",
+        "You are not hiring a team. You are hiring one person who understands every layer.",
+        "If anything happens to me, the code is yours. The documentation is yours. The architecture is documented."
+      ]'>
+        <header class="slide-header">
+          <div>
+            <div class="kicker"><span class="kicker-bar"></span>05 · SYSTEMS ARCHITECTURE</div>
+            <h2 class="slide-title" data-editable>Single Architect. One Codebase. Full Ownership.</h2>
+          </div>
+          <div class="slide-tag">6 Engineering Foundations</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="s5-grid">
+            <div class="arch-card reveal delay-1">
+              <div>
+                <div class="arch-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M2 8.82a15 15 0 0 1 20 0"/></svg>
+                </div>
+                <h3 class="arch-title">Offline-First Engine</h3>
+                <ul class="arch-bullets">
+                  <li>16+ independent localStorage queues</li>
+                  <li>Auto-syncs when connection returns</li>
+                  <li>Zero data loss by design on the floor</li>
+                </ul>
+              </div>
+              <div class="arch-pill-row"><span class="arch-pill">16+ Queues</span><span class="arch-pill">Auto-Reconcile</span></div>
+            </div>
+
+            <div class="arch-card reveal delay-1">
+              <div>
+                <div class="arch-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <h3 class="arch-title">3-Tier RBAC Security</h3>
+                <ul class="arch-bullets">
+                  <li>System Role → Department → Action Roles</li>
+                  <li>Fully configurable at runtime</li>
+                  <li>Ghost Admin failover protection</li>
+                </ul>
+              </div>
+              <div class="arch-pill-row"><span class="arch-pill">Runtime Config</span><span class="arch-pill">Failover Ready</span></div>
+            </div>
+
+            <div class="arch-card reveal delay-2">
+              <div>
+                <div class="arch-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <h3 class="arch-title">Real-Time Everywhere</h3>
+                <ul class="arch-bullets">
+                  <li>All operational data uses live subscriptions</li>
+                  <li>No manual page refresh needed</li>
+                  <li>Executive dashboards update in &lt;5s</li>
+                </ul>
+              </div>
+              <div class="arch-pill-row"><span class="arch-pill">&lt;5s Latency</span><span class="arch-pill">Live Streams</span></div>
+            </div>
+
+            <div class="arch-card reveal delay-2">
+              <div>
+                <div class="arch-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                </div>
+                <h3 class="arch-title">Triple-Redundant Deploy</h3>
+                <ul class="arch-bullets">
+                  <li>Push to main → GitHub Actions builds</li>
+                  <li>Simultaneous deploy to 3 edge clouds</li>
+                  <li>Firebase + GitHub Pages + Cloudflare</li>
+                </ul>
+              </div>
+              <div class="arch-pill-row"><span class="arch-pill">CI/CD Automated</span><span class="arch-pill">3× Failover</span></div>
+            </div>
+
+            <div class="arch-card reveal delay-3">
+              <div>
+                <div class="arch-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <h3 class="arch-title">Test-Driven Rigour</h3>
+                <ul class="arch-bullets">
+                  <li>307 unit tests (Vitest + jsdom)</li>
+                  <li>Shift boundaries, math, approval engine (17)</li>
+                  <li>Stock ledger, variance, BOM &amp; queues</li>
+                </ul>
+              </div>
+              <div class="arch-pill-row"><span class="arch-pill">307 Passing</span><span class="arch-pill">Automated QA</span></div>
+            </div>
+
+            <div class="arch-card reveal delay-3">
+              <div>
+                <div class="arch-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <h3 class="arch-title">Nigeria-Network Ready</h3>
+                <ul class="arch-bullets">
+                  <li>Cloudflare Workers edge routing</li>
+                  <li>Loads cleanly on all Nigerian carriers</li>
+                  <li>Your team connects anywhere — no VPN</li>
+                </ul>
+              </div>
+              <div class="arch-pill-row"><span class="arch-pill">MTN</span><span class="arch-pill">Airtel</span><span class="arch-pill">Glo</span><span class="arch-pill">9mobile</span></div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Slide 05 · Engineering Quality</span>
+          <span>Documented Architecture · Complete Code Ownership</span>
+        </footer>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 6 — THE BUSINESS CASE: OWNERSHIP VS RENT
+           ===================================================================== -->
+      <section class="slide" data-slide="6" data-duration="1 minute" data-notes='[
+        "At $220k over two years, this is cheaper than the low end of Dynamics — and you own it.",
+        "After two years, no further payments are required unless you choose to continue the retainer.",
+        "With Dynamics, you pay forever and own nothing.",
+        "I invoice in USD at CBN I&E rate + 2% buffer. NGN equivalent accepted."
+      ]'>
+        <header class="slide-header">
+          <div>
+            <div class="kicker"><span class="kicker-bar"></span>06 · THE BUSINESS CASE</div>
+            <h2 class="slide-title" data-editable>$220,000 Over Two Years — And You Own It</h2>
+          </div>
+          <div class="badge badge-gold">Capital Asset vs Perpetual Rent</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="ledger-wrap reveal delay-1">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th style="width:34%;">Cost Component</th>
+                  <th class="col-starium" style="width:33%;">Starium Rafa ERP (2 Years)</th>
+                  <th class="col-dynamics" style="width:33%;">Dynamics 365 (2 Years)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Development (Financial Core)</td>
+                  <td class="col-starium" data-editable>$100,000</td>
+                  <td class="col-dynamics">$0 (licences only)</td>
+                </tr>
+                <tr>
+                  <td>Retainer (24 months, from Month 6)</td>
+                  <td class="col-starium" data-editable>$120,000</td>
+                  <td class="col-dynamics">$0</td>
+                </tr>
+                <tr>
+                  <td>Licences (15–25 users)</td>
+                  <td class="col-starium text-forest">$0</td>
+                  <td class="col-dynamics">$50k–$84k</td>
+                </tr>
+                <tr>
+                  <td>Implementation Partner</td>
+                  <td class="col-starium text-forest">Included</td>
+                  <td class="col-dynamics">$48k–$144k</td>
+                </tr>
+                <tr>
+                  <td>Support &amp; Maintenance</td>
+                  <td class="col-starium text-forest">Included in retainer</td>
+                  <td class="col-dynamics">$48k–$120k</td>
+                </tr>
+                <tr>
+                  <td>Custom Features</td>
+                  <td class="col-starium text-forest">Days, in retainer</td>
+                  <td class="col-dynamics">$150–300/hr, weeks</td>
+                </tr>
+                <tr>
+                  <td>Per-User Fees &amp; Ownership</td>
+                  <td class="col-starium text-forest">Zero fees · <strong>You own it</strong></td>
+                  <td class="col-dynamics">$70–100/mo/user · <strong>Rent forever</strong></td>
+                </tr>
+                <tr class="total-row">
+                  <td>2-Year Total Investment</td>
+                  <td class="col-starium" data-editable>$220,000 (₦363M)</td>
+                  <td class="col-dynamics" data-editable>$190k–$400k+ (₦313M–₦660M)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="blended-banner reveal delay-2">
+            <div>
+              <div class="mono text-gold" style="font-size:13px;font-weight:700;letter-spacing:0.08em;">EFFECTIVE BLENDED RATE</div>
+              <div style="font-size:23px;font-weight:700;margin-top:4px;color:var(--bone);" data-editable>
+                $9,167/month <span class="mono text-gold" style="font-size:19px;">(₦15.1M/month)</span>
+                <span style="font-weight:400;color:var(--text-on-navy-muted);"> — complete ERP + dedicated architect + infrastructure + full IP ownership.</span>
+              </div>
+            </div>
+            <div class="mono" style="font-size:13px;text-align:right;color:var(--text-on-navy-muted);" data-editable>
+              Invoiced in USD at CBN I&amp;E + 2% buffer<br />NGN equivalent accepted
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Slide 06 · Financial Comparison (₦1,650/$)</span>
+          <span>No Further Payments Required After Year 2 Unless Retaining Support</span>
+        </footer>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 7 — PHASE 2 ROADMAP: FINANCIAL CORE (FIRS ALIGNED WKS 22-24)
+           ===================================================================== -->
+      <section class="slide" data-slide="7" data-duration="1 minute" data-notes='[
+        "This is not a generic accounting package. It is built for your chart of accounts, your processes, your Nigerian reality.",
+        "FIRS e-invoicing is scheduled for weeks 22–24 — a commitment, not a promise.",
+        "Milestone payments tied to demo-able deliverables. You pay for value, not time.",
+        "If you cancel mid-Phase 2, you keep everything built (prorated)."
+      ]'>
+        <header class="slide-header">
+          <div>
+            <div class="kicker"><span class="kicker-bar"></span>07 · PHASE 2 ROADMAP</div>
+            <h2 class="slide-title" data-editable>The Next 25 Weeks — Financial Core Built for Your Factory</h2>
+          </div>
+          <div class="badge badge-gold">6-Phase Delivery · Milestone-Gated</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="gantt-container reveal delay-1">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="mono" style="font-size:13px;font-weight:700;color:var(--text-on-navy-muted);">25-WEEK PROPORTIONAL DELIVERY TIMELINE</span>
+              <span class="badge badge-gold" style="font-size:12px;">FIRS E-Invoicing Committed: Weeks 22–24</span>
+            </div>
+            <div class="gantt-bar">
+              <div class="gantt-seg" style="background:#dbeafe;color:#0d1b2a;">WKS 1–4 · GL</div>
+              <div class="gantt-seg" style="background:#bbf7d0;color:#0d1b2a;">WKS 5–7 · AP/AR</div>
+              <div class="gantt-seg" style="background:#22c55e;color:#060e18;">WKS 8–13 · COST ACCOUNTING</div>
+              <div class="gantt-seg" style="background:#86efac;color:#0d1b2a;">WKS 14–16 · REPORTS</div>
+              <div class="gantt-seg" style="background:#f6f4ef;color:#0d1b2a;">WKS 17–21 · WHT, AUDIT &amp; UAT</div>
+              <div class="gantt-seg" style="background:#c9a227;color:#060e18;">WKS 22–25 · FIRS &amp; GO-LIVE</div>
+            </div>
+          </div>
+
+          <div class="roadmap-cards reveal delay-2">
+            <div class="rm-card">
+              <div>
+                <div class="rm-weeks">WEEKS 1–4</div>
+                <div class="rm-title">General Ledger</div>
+                <p class="rm-desc">GL, Chart of Accounts, Dimensions &amp; Journal Engine.</p>
+              </div>
+              <span class="mono" style="font-size:12px;color:var(--ink-muted);margin-top:14px;">Milestone 1</span>
+            </div>
+
+            <div class="rm-card">
+              <div>
+                <div class="rm-weeks">WEEKS 5–7</div>
+                <div class="rm-title">AP &amp; AR Ledgers</div>
+                <p class="rm-desc">Vendor &amp; customer ledgers, payments, invoicing &amp; VAT.</p>
+              </div>
+              <span class="mono" style="font-size:12px;color:var(--ink-muted);margin-top:14px;">Milestone 2</span>
+            </div>
+
+            <div class="rm-card">
+              <div>
+                <div class="rm-weeks">WEEKS 8–13</div>
+                <div class="rm-title">Cost Accounting</div>
+                <p class="rm-desc">Standard/actual cost, material, labour &amp; overhead variance, WIP, period close.</p>
+              </div>
+              <span class="mono" style="font-size:12px;color:var(--ink-muted);margin-top:14px;">Milestone 3</span>
+            </div>
+
+            <div class="rm-card">
+              <div>
+                <div class="rm-weeks">WEEKS 14–16</div>
+                <div class="rm-title">Financial Reporting</div>
+                <p class="rm-desc">P&amp;L, Balance Sheet, Cash Flow, Budget vs Actual &amp; drill-down.</p>
+              </div>
+              <span class="mono" style="font-size:12px;color:var(--ink-muted);margin-top:14px;">Milestone 4</span>
+            </div>
+
+            <div class="rm-card">
+              <div>
+                <div class="rm-weeks">WEEKS 17–21</div>
+                <div class="rm-title">Compliance, Migration &amp; UAT</div>
+                <p class="rm-desc">WHT, audit trail, role segregation, data migration &amp; user acceptance testing.</p>
+              </div>
+              <span class="mono" style="font-size:12px;color:var(--ink-muted);margin-top:14px;">Milestone 5</span>
+            </div>
+
+            <div class="rm-card firs">
+              <div>
+                <div class="rm-weeks">WEEKS 22–25</div>
+                <div class="rm-title">FIRS E-Invoicing &amp; Go-Live</div>
+                <p class="rm-desc">FIRS e-invoicing integration (<strong>Weeks 22–24</strong>), staff training &amp; production polish (Wk 25).</p>
+              </div>
+              <span class="mono text-gold-dark" style="font-size:12px;font-weight:700;margin-top:14px;">Go-Live Release</span>
+            </div>
+          </div>
+
+          <div class="commercial-strip reveal delay-3">
+            <div class="comm-pill">
+              <span style="font-size:17px;color:var(--text-on-navy-muted);">Phase 2 Rate</span>
+              <span class="mono text-gold" style="font-size:20px;font-weight:700;" data-editable>$4,000/wk × 25 = $100,000</span>
+            </div>
+            <div class="comm-pill">
+              <span style="font-size:17px;color:var(--text-on-navy-muted);">Ongoing Retainer</span>
+              <span class="mono" style="font-size:20px;font-weight:700;color:#4ade80;" data-editable>$5,000/mo from Month 6</span>
+            </div>
+            <div class="comm-pill">
+              <span style="font-size:17px;color:var(--text-on-navy-muted);">Risk Protection</span>
+              <span class="mono text-gold" style="font-size:18px;font-weight:700;">Demo-Gated · Prorated IP</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Slide 07 · Phase 2 Execution Plan</span>
+          <span>Pay for Demo-Able Deliverables — Never Empty Time</span>
+        </footer>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 8 — WHY HIRE ME: SINGLE POINT OF ACCOUNTABILITY
+           ===================================================================== -->
+      <section class="slide" data-slide="8" data-duration="1.5 minutes" data-notes='[
+        "I am your QC officer. I know your machines, your shifts, your people, your waste problems.",
+        "I built this system while doing my full QC job. That is capacity and ownership mindset.",
+        "One person. One codebase. No finger-pointing between vendors.",
+        "Anything else you need — payroll, sales, finance, maintenance forecasting — I will build it.",
+        "I am not selling you software. I am selling you a dedicated architect who owns your factory operating system."
+      ]'>
+        <header class="slide-header">
+          <div>
+            <div class="kicker"><span class="kicker-bar"></span>08 · ACCOUNTABILITY</div>
+            <h2 class="slide-title" data-editable>One Architect. One Codebase. Your Factory.</h2>
+          </div>
+          <div class="slide-tag">Zero Vendor Finger-Pointing</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="s8-layout">
+            <div class="reasons-grid reveal delay-1">
+              <div class="reason-card">
+                <div class="reason-check">✓</div>
+                <div>
+                  <div class="reason-title">Zero Data Loss, Even Offline</div>
+                  <div class="reason-text">Factory internet goes down. Shift work never stops.</div>
+                </div>
+              </div>
+              <div class="reason-card">
+                <div class="reason-check">✓</div>
+                <div>
+                  <div class="reason-title">Boardroom-Ready Reports</div>
+                  <div class="reason-text">PDF and CSV exports for every meeting. Print-ready A4.</div>
+                </div>
+              </div>
+              <div class="reason-card">
+                <div class="reason-check">✓</div>
+                <div>
+                  <div class="reason-title">Complete Ownership — Zero Licences</div>
+                  <div class="reason-text">No per-user fees. No vendor lock-in. No surprise price hikes.</div>
+                </div>
+              </div>
+              <div class="reason-card">
+                <div class="reason-check">✓</div>
+                <div>
+                  <div class="reason-title">Built for Scale</div>
+                  <div class="reason-text">Add machines, lines, users, warehouses, and SKUs instantly.</div>
+                </div>
+              </div>
+              <div class="reason-card">
+                <div class="reason-check">✓</div>
+                <div>
+                  <div class="reason-title">Nigeria-Network Ready</div>
+                  <div class="reason-text">Cloudflare Workers loads on all Nigerian carriers — no VPN needed.</div>
+                </div>
+              </div>
+              <div class="reason-card" style="border-left-color:var(--gold);background:#ffffff;">
+                <div class="reason-check" style="background:var(--gold-soft);border-color:var(--gold-border);color:var(--gold-dark);">★</div>
+                <div>
+                  <div class="reason-title text-forest">Your QC Officer Built This</div>
+                  <div class="reason-text">I know your machines, shifts, people, and waste issues — built while carrying my full QC job.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TIP: To insert a real photo of yourself at the plant, replace the SVG inside .architect-visual with:
+                 <img src="assets/your-factory-photo.jpg" alt="Engr. Damilare on the factory floor" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" /> -->
+            <div class="architect-frame reveal delay-2">
+              <div class="architect-visual">
+                <svg width="176" height="176" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:18px;">
+                  <circle cx="90" cy="90" r="82" stroke="#c9a227" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 6"/>
+                  <circle cx="90" cy="90" r="64" fill="#0d1b2a" stroke="#c9a227" stroke-width="2"/>
+                  <circle cx="90" cy="68" r="22" stroke="#f6f4ef" stroke-width="2.5"/>
+                  <path d="M52 132c4-20 18-30 38-30s34 10 38 30" stroke="#c9a227" stroke-width="2.5" stroke-linecap="round"/>
+                  <rect x="116" y="106" width="44" height="32" rx="6" fill="#060e18" stroke="#c9a227" stroke-width="2"/>
+                  <path d="M126 122l7 7 15-13" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="mono text-gold" style="font-size:12.5px;font-weight:700;letter-spacing:0.12em;">FACTORY FLOOR → SOFTWARE CORE</div>
+                <div style="font-family:var(--font-display);font-size:28px;font-weight:600;margin-top:8px;color:var(--bone);" data-editable>Engr. Damilare Paul Ayodele</div>
+                <div style="font-size:15.5px;color:var(--text-on-navy-muted);margin-top:6px;">QC Officer &amp; Systems Architect · Starium Rafa Plant</div>
+              </div>
+
+              <div style="padding:18px 20px;border-radius:10px;background:var(--bone);color:var(--ink-dark);">
+                <div class="mono text-gold-dark" style="font-size:12px;font-weight:700;margin-bottom:5px;">FUTURE EXPANSION READY</div>
+                <div style="font-size:15.5px;color:var(--ink-body);line-height:1.45;">
+                  Payroll, sales, finance, or maintenance forecasting — one dedicated architect who owns your operating system.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Slide 08 · Domain Expertise Advantage</span>
+          <span>Domain Knowledge + Engineering Execution</span>
+        </footer>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 9 — LIVE DEMO: SEE IT RUNNING
+           ===================================================================== -->
+      <section class="slide" data-slide="9" data-duration="2 minutes" data-notes='[
+        "Do not take my word for it. Look at it.",
+        "Every number on this screen is live from our factory.",
+        "You can have this running in your plant within days of signing.",
+        "Walkthrough order: Open Command Center (9 cards) → Production Variance (CSV/PDF) → Pallet Transfer (Day vs Night) → QC Density (machine grid + approval) → Phone responsiveness."
+      ]'>
+        <header class="slide-header">
+          <div>
+            <div class="kicker"><span class="kicker-bar"></span>09 · LIVE SYSTEM WALKTHROUGH</div>
+            <h2 class="slide-title" data-editable>Your Factory, On Your Screen, Right Now</h2>
+          </div>
+          <a href="https://starium-app.dammieoptimus.workers.dev" target="_blank" class="badge badge-gold" style="text-decoration:none;font-size:13.5px;">
+            ↗ Open Live: starium-app.dammieoptimus.workers.dev
+          </a>
+        </header>
+
+        <div class="slide-body">
+          <div class="s9-layout">
+            <div class="cc-window reveal delay-1" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="cc-topbar">
+                  <div class="cc-dots">
+                    <span style="background:#ef4444"></span>
+                    <span style="background:#c9a227"></span>
+                    <span style="background:#22c55e"></span>
+                  </div>
+                  <div class="cc-url">https://starium-app.dammieoptimus.workers.dev</div>
+                  <span class="badge badge-gold" style="font-size:11px;padding:4px 10px;">ONLINE</span>
+                </div>
+                <div class="cc-body">
+                  <div class="cc-header-row">
+                    <div>
+                      <div class="cc-brand">Command Center — 9 Live Metric Cards</div>
+                      <div class="mono" style="font-size:12px;color:var(--text-on-navy-muted);">Real-Time Subscriptions · &lt;5s Refresh</div>
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                      <span class="badge badge-gold" style="font-size:11px;">Export PDF</span>
+                      <span class="badge badge-gold" style="font-size:11px;">Export CSV</span>
+                    </div>
+                  </div>
+
+                  <div class="cc-kpi-grid" style="gap:14px;margin-bottom:0;">
+                    <div class="cc-kpi"><div class="cc-kpi-label">1. Powder Density</div><div class="cc-kpi-val">0.46 g/cm³</div><div class="cc-kpi-sub">L9 &amp; BOT Approved</div></div>
+                    <div class="cc-kpi"><div class="cc-kpi-label">2. Sachet Output</div><div class="cc-kpi-val">99.2%</div><div class="cc-kpi-sub">QC Checks Passed</div></div>
+                    <div class="cc-kpi"><div class="cc-kpi-label">3. Prod. Variance</div><div class="cc-kpi-val text-forest">-0.4%</div><div class="cc-kpi-sub">Target Met</div></div>
+                    <div class="cc-kpi"><div class="cc-kpi-label">4. Carton Waste</div><div class="cc-kpi-val text-gold-dark">0.84%</div><div class="cc-kpi-sub" style="color:var(--ink-body)">Shift Logged</div></div>
+                    <div class="cc-kpi"><div class="cc-kpi-label">5. Laminate Waste</div><div class="cc-kpi-val text-forest">1.12%</div><div class="cc-kpi-sub">Within Cap</div></div>
+                    <div class="cc-kpi"><div class="cc-kpi-label">6. Pallet Transfer</div><div class="cc-kpi-val">148 Units</div><div class="cc-kpi-sub">Day / Night Chart</div></div>
+                    <div class="cc-kpi"><div class="cc-kpi-label">7. Empty Silos</div><div class="cc-kpi-val text-navy">2 / 8</div><div class="cc-kpi-sub" style="color:var(--ink-body)">Alert Monitored</div></div>
+                    <div class="cc-kpi"><div class="cc-kpi-label">8. Stopped Machines</div><div class="cc-kpi-val text-brick">1 Line</div><div class="cc-kpi-sub" style="color:var(--ink-body)">Downtime Tracked</div></div>
+                    <div class="cc-kpi"><div class="cc-kpi-label">9. Stock &amp; GRN</div><div class="cc-kpi-val text-forest">Synced</div><div class="cc-kpi-sub">Bin Ledger Active</div></div>
+                  </div>
+                </div>
+              </div>
+              <div style="padding:14px 22px;background:#102136;border-top:1px solid var(--border-navy);display:flex;justify-content:space-between;align-items:center;">
+                <span class="mono" style="font-size:12px;color:var(--text-on-navy-muted);">MOBILE RESPONSIVE · WORKS ON ANY SMARTPHONE WITHOUT VPN</span>
+                <span class="mono text-gold" style="font-size:12px;font-weight:700;">307 / 307 TESTS GREEN</span>
+              </div>
+            </div>
+
+            <div class="demo-runbook reveal delay-2">
+              <div>
+                <div class="mono text-gold-dark" style="font-size:13px;font-weight:700;letter-spacing:0.1em;margin-bottom:14px;">2-MINUTE LIVE DEMO RUNBOOK</div>
+                <ol class="demo-steps">
+                  <li><span class="step-badge">1</span><span>Open <strong>starium-app.dammieoptimus.workers.dev</strong></span></li>
+                  <li><span class="step-badge">2</span><span>Show Command Center — <strong>9 live metric cards</strong></span></li>
+                  <li><span class="step-badge">3</span><span>Click <strong>Production Variance</strong> — charts &amp; CSV/PDF</span></li>
+                  <li><span class="step-badge">4</span><span>Show <strong>Pallet Transfer</strong> — calculator &amp; Day vs Night</span></li>
+                  <li><span class="step-badge">5</span><span>Show <strong>QC Density</strong> — machine grid &amp; shift approvals</span></li>
+                  <li><span class="step-badge">6</span><span>Open on a <strong>phone</strong> — live mobile responsiveness</span></li>
+                  <li><span class="step-badge">7</span><span>Close: <em>“Only question is formalising partnership.”</em></span></li>
+                </ol>
+              </div>
+              <div style="margin-top:16px;padding:16px 18px;border-radius:10px;background:var(--forest-soft);border:1px solid var(--forest-border);font-size:15.5px;color:var(--ink-dark);font-weight:600;">
+                “This is already yours. The only question is whether we formalise the partnership.”
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Slide 09 · Live Demonstration</span>
+          <span>Live Deployment on Cloudflare Workers Edge</span>
+        </footer>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 10 — THE ASK: HIRE ME
+           ===================================================================== -->
+      <section class="slide" data-slide="10" data-duration="1.5 minutes" data-notes='[
+        "I am asking you to employ me as your Chief Software Architect.",
+        "I have already built half your ERP. I will build the other half — the Financial Core — over the next 25 weeks.",
+        "After that, I remain your dedicated architect on a retainer you can cancel with 30 days notice.",
+        "You own the code. You own the data. You make the decisions. Let us start Monday."
+      ]'>
+        <header class="slide-header">
+          <div>
+            <div class="kicker"><span class="kicker-bar"></span>10 · THE PROPOSAL</div>
+            <h2 class="slide-title" data-editable>I Want to Be Your Chief Software Architect</h2>
+          </div>
+          <div class="badge badge-gold">Executive Engagement Summary</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="ask-hero-banner reveal delay-1">
+            <div>
+              <div class="mono text-gold-dark" style="font-size:13px;font-weight:700;">PROPOSED APPOINTMENT</div>
+              <div style="font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--navy-deep);margin-top:4px;" data-editable>
+                Chief Software Architect / Senior Software Engineer
+              </div>
+              <div style="font-size:18px;color:var(--ink-body);margin-top:4px;" data-editable>
+                Starium Rafa Detergents Ltd · Lagos, Nigeria (On-site + Remote Flexibility)
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div class="mono" style="font-size:13px;color:var(--ink-muted);">TOTAL 2-YEAR INVESTMENT</div>
+              <div style="font-family:var(--font-display);font-size:44px;font-weight:700;color:var(--forest);" data-editable>$220,000</div>
+              <div class="mono" style="font-size:15px;color:var(--ink-body);" data-editable>₦363M at ₦1,650/$</div>
+            </div>
+          </div>
+
+          <div class="ask-3col reveal delay-2">
+            <div class="ask-card">
+              <span class="badge badge-navy">PHASE 1 · COMPLETE</span>
+              <div class="ask-big text-navy" data-editable>Delivered</div>
+              <p style="font-size:16.5px;color:var(--ink-body);line-height:1.45;">
+                ERP Extension shipped in <strong>4 weeks</strong> — 22 modules live, 307 automated tests passing.
+              </p>
+            </div>
+            <div class="ask-card featured">
+              <span class="badge badge-forest">PHASE 2 · PROPOSED</span>
+              <div class="ask-big text-forest" data-editable>$100,000</div>
+              <p style="font-size:16.5px;color:var(--ink-body);line-height:1.45;">
+                <strong>25 weeks</strong> to deliver full Financial Core, Cost Accounting &amp; FIRS e-invoicing.
+              </p>
+            </div>
+            <div class="ask-card">
+              <span class="badge badge-gold-on-paper">ONGOING RETAINER</span>
+              <div class="ask-big text-gold-dark" data-editable>$5,000/mo</div>
+              <p style="font-size:16.5px;color:var(--ink-body);line-height:1.45;">
+                Begins <strong>Month 6</strong> — continuous enhancements &amp; support. Cancellable with 30 days’ notice.
+              </p>
+            </div>
+          </div>
+
+          <div class="terms-grid reveal delay-3">
+            <div class="term-box">
+              <h4>1. IP Ownership</h4>
+              <p>Starium Rafa owns all source code, schemas, infrastructure configs, and documentation outright.</p>
+            </div>
+            <div class="term-box">
+              <h4>2. Clean Exit Clause</h4>
+              <p>Retainer termination with 30 days’ written notice by either party — zero lock-in penalties.</p>
+            </div>
+            <div class="term-box">
+              <h4>3. Key Person Clause</h4>
+              <p>I am the named architect; approved substitute or fee proration if unavailable &gt;10 business days.</p>
+            </div>
+            <div class="term-box">
+              <h4>4. Confidentiality</h4>
+              <p>Mutual NDA included. Factory operational &amp; financial data never leaves your infrastructure.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Slide 10 · Formal Engagement Terms</span>
+          <span>Full Governance · Zero Lock-In · Prorated Protection</span>
+        </footer>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 11 — NEXT STEPS & CONTACT
+           ===================================================================== -->
+      <section class="slide" data-slide="11" data-duration="30 seconds" data-notes='[
+        "Review this proposal with the Plant Manager and Finance Director.",
+        "Schedule a live demo walkthrough on the factory floor or boardroom.",
+        "Agree on the Phase 2 start date and sign the engagement letter.",
+        "Closing line: Your factory deserves its own operating system. I built it. Let me run it for you."
+      ]'>
+        <header class="slide-header">
+          <div>
+            <div class="kicker"><span class="kicker-bar"></span>11 · NEXT STEPS</div>
+            <h2 class="slide-title" data-editable>Let’s Start Monday</h2>
+          </div>
+          <div class="badge badge-gold">Ready for Immediate Kick-Off</div>
+        </header>
+
+        <div class="slide-body">
+          <div class="s11-grid">
+            <div class="contact-card reveal delay-1">
+              <div>
+                <div class="mono text-gold-dark" style="font-size:13px;font-weight:700;letter-spacing:0.1em;">DIRECT ARCHITECT CONTACT</div>
+                <h3 style="font-family:var(--font-display);font-size:38px;font-weight:700;color:var(--navy-deep);margin-top:10px;" data-editable>
+                  Engr. Damilare Paul Ayodele
+                </h3>
+                <div style="font-size:20px;color:var(--ink-body);margin-top:6px;" data-editable>
+                  Dammie Optimus Solutions · Lagos, Nigeria
+                </div>
+              </div>
+
+              <div class="contact-links">
+                <a class="contact-item" href="tel:+2347053331253">
+                  <span>📞 Direct Phone</span>
+                  <span class="mono text-forest" data-editable>+234 705 333 1253</span>
+                </a>
+                <a class="contact-item" href="https://wa.me/2347053331253" target="_blank">
+                  <span>💬 WhatsApp</span>
+                  <span class="mono text-navy">wa.me/2347053331253</span>
+                </a>
+                <a class="contact-item" href="https://starium-app.dammieoptimus.workers.dev" target="_blank">
+                  <span>🌐 Live System</span>
+                  <span class="mono text-forest">starium-app.dammieoptimus.workers.dev</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="steps-card reveal delay-2">
+              <div>
+                <div class="mono text-gold" style="font-size:13px;font-weight:700;letter-spacing:0.1em;margin-bottom:20px;">IMMEDIATE NEXT STEPS</div>
+                <ol class="action-list">
+                  <li><span class="action-num">1</span><span>Review this proposal with the Plant Manager &amp; Finance Director</span></li>
+                  <li><span class="action-num">2</span><span>Schedule a live system demo walkthrough</span></li>
+                  <li><span class="action-num">3</span><span>Agree on the Phase 2 start date</span></li>
+                  <li><span class="action-num">4</span><span>Sign engagement letter &amp; begin Week 1</span></li>
+                </ol>
+              </div>
+              <div style="margin-top:20px;font-family:var(--font-mono);font-size:13px;color:var(--text-on-navy-muted);">
+                Supporting docs in repo: <span style="color:var(--bone);">formal-proposal.html · pricing-proposal-client.html · management-presentation.html</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="closing-quote reveal delay-3" data-editable>
+            “Your factory deserves its own operating system. I built it. Let me run it for you.”
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Slide 11 · Starium Rafa Enterprise ERP</span>
+          <span>Thank You — Questions &amp; Live Demo</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Speaker Notes Drawer (Toggle with N) -->
+  <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+    <div class="notes-head">
+      <div>
+        <span class="mono text-gold" style="font-size:12px;font-weight:700;">SPEAKER NOTES</span>
+        <span class="mono" id="notesMeta" style="font-size:12px;margin-left:10px;color:var(--text-on-navy-muted);"></span>
+      </div>
+      <button class="ctrl-btn" onclick="toggleNotes()">Close (N)</button>
+    </div>
+    <ul class="notes-list" id="notesList"></ul>
+  </aside>
+
+  <!-- Floating Presenter Dock -->
+  <nav class="deck-controls" aria-label="Presentation Controls">
+    <button class="ctrl-btn" onclick="prevSlide()" title="Previous Slide (←)">← Prev</button>
+    <span class="ctrl-counter" id="slideCounter">01 / 11</span>
+    <button class="ctrl-btn" onclick="nextSlide()" title="Next Slide (→)">Next →</button>
+    <span style="width:1px;height:18px;background:var(--border-navy);margin:0 4px;"></span>
+    <button class="ctrl-btn" id="notesBtn" onclick="toggleNotes()" title="Toggle Speaker Notes (N)">Notes (N)</button>
+    <button class="ctrl-btn" id="editBtn" onclick="toggleEditMode()" title="Inline Text Editor (E)">Edit (E)</button>
+    <button class="ctrl-btn" onclick="window.print()" title="Export / Print PDF">PDF</button>
+    <button class="ctrl-btn" onclick="toggleFullscreen()" title="Fullscreen (F)">⛶</button>
+  </nav>
+
+  <script>
+    (function () {
+      const STAGE_W = 1920;
+      const STAGE_H = 1080;
+      const STORAGE_KEY = 'starium_erp_deck_executive_v1';
+
+      const stage = document.getElementById('deckStage');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      const counterEl = document.getElementById('slideCounter');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesList = document.getElementById('notesList');
+      const notesMeta = document.getElementById('notesMeta');
+      const notesBtn = document.getElementById('notesBtn');
+      const editBtn = document.getElementById('editBtn');
+
+      let currentIndex = 0;
+      let isEditing = false;
+      let wheelLock = false;
+
+      /* 1. Uniform 1920x1080 Stage Scaler */
+      function scaleStage() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const factor = Math.min(vw / STAGE_W, vh / STAGE_H);
+        const offsetX = (vw - STAGE_W * factor) / 2;
+        const offsetY = (vh - STAGE_H * factor) / 2;
+        stage.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${factor})`;
+      }
+
+      /* 2. Slide Navigation & Speaker Notes Hydration */
+      function updateSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= totalSlides) index = totalSlides - 1;
+        currentIndex = index;
+
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === currentIndex);
+        });
+
+        const num = String(currentIndex + 1).padStart(2, '0');
+        const tot = String(totalSlides).padStart(2, '0');
+        counterEl.textContent = `${num} / ${tot}`;
+
+        const activeSlide = slides[currentIndex];
+        const duration = activeSlide.dataset.duration || '';
+        notesMeta.textContent = `Slide ${num} · Target: ${duration}`;
+        notesList.innerHTML = '';
+
+        try {
+          const notes = JSON.parse(activeSlide.dataset.notes || '[]');
+          notes.forEach((line) => {
+            const li = document.createElement('li');
+            li.textContent = line;
+            notesList.appendChild(li);
+          });
+        } catch (e) {
+          notesList.innerHTML = '<li>No notes for this slide.</li>';
+        }
+
+        history.replaceState(null, '', `#slide-${currentIndex + 1}`);
+      }
+
+      window.nextSlide = function () {
+        if (currentIndex < totalSlides - 1) updateSlide(currentIndex + 1);
+      };
+
+      window.prevSlide = function () {
+        if (currentIndex > 0) updateSlide(currentIndex - 1);
+      };
+
+      window.toggleNotes = function () {
+        notesDrawer.classList.toggle('open');
+        notesBtn.classList.toggle('is-active', notesDrawer.classList.contains('open'));
+      };
+
+      window.toggleFullscreen = function () {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      };
+
+      /* 3. Inline Live Text Editor (E key) */
+      const editables = Array.from(document.querySelectorAll('[data-editable]'));
+      editables.forEach((el, idx) => {
+        el.dataset.editId = `ed_${idx}`;
+      });
+
+      function loadSavedEdits() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          editables.forEach((el) => {
+            if (saved[el.dataset.editId] !== undefined) {
+              el.innerHTML = saved[el.dataset.editId];
+            }
+          });
+        } catch (_) {}
+      }
+
+      function saveEdit(el) {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          saved[el.dataset.editId] = el.innerHTML;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+        } catch (_) {}
+      }
+
+      editables.forEach((el) => {
+        el.addEventListener('input', () => saveEdit(el));
+      });
+
+      window.toggleEditMode = function () {
+        isEditing = !isEditing;
+        document.body.classList.toggle('editing', isEditing);
+        editBtn.classList.toggle('is-active', isEditing);
+        editables.forEach((el) => {
+          el.contentEditable = isEditing ? 'true' : 'false';
+        });
+      };
+
+      window.resetEdits = function () {
+        localStorage.removeItem(STORAGE_KEY);
+        window.location.reload();
+      };
+
+      /* 4. Keyboard, Mouse Wheel & Touch Swipe Navigation */
+      document.addEventListener('keydown', (e) => {
+        if (isEditing && document.activeElement && document.activeElement.hasAttribute('data-editable')) {
+          if (e.key === 'Escape') {
+            document.activeElement.blur();
+            toggleEditMode();
+          }
+          return;
+        }
+
+        switch (e.key) {
+          case 'ArrowRight':
+          case ' ':
+          case 'PageDown':
+            e.preventDefault();
+            nextSlide();
+            break;
+          case 'ArrowLeft':
+          case 'PageUp':
+            e.preventDefault();
+            prevSlide();
+            break;
+          case 'Home':
+            e.preventDefault();
+            updateSlide(0);
+            break;
+          case 'End':
+            e.preventDefault();
+            updateSlide(totalSlides - 1);
+            break;
+          case 'n':
+          case 'N':
+            e.preventDefault();
+            toggleNotes();
+            break;
+          case 'e':
+          case 'E':
+            e.preventDefault();
+            toggleEditMode();
+            break;
+          case 'f':
+          case 'F':
+            e.preventDefault();
+            toggleFullscreen();
+            break;
+        }
+      });
+
+      window.addEventListener('wheel', (e) => {
+        if (notesDrawer.contains(e.target) || wheelLock) return;
+        if (Math.abs(e.deltaY) < 28) return;
+        wheelLock = true;
+        if (e.deltaY > 0) nextSlide();
+        else prevSlide();
+        setTimeout(() => { wheelLock = false; }, 450);
+      }, { passive: true });
+
+      let touchStartX = 0;
+      document.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 55) {
+          if (diff > 0) nextSlide();
+          else prevSlide();
+        }
+      }, { passive: true });
+
+      /* 5. Initialise */
+      window.addEventListener('resize', scaleStage);
+      loadSavedEdits();
+      scaleStage();
+
+      const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+      const startIdx = hashMatch ? Math.max(0, Math.min(totalSlides - 1, parseInt(hashMatch[1], 10) - 1)) : 0;
+      updateSlide(startIdx);
+    })();
+  </script>
+</body>
+</html>

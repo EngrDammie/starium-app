@@ -6,6 +6,7 @@ import Footer from './Footer';
 import AlertBanner from './AlertBanner';
 import Sidebar from './Sidebar'; 
 import BroadcastModal from './BroadcastModal';
+import InboxButton from './InboxButton';
 import rafaLogo from '../assets/rafa-logo.svg';
 
 export default function Layout({ children, title, subtitle, maxWidth = "max-w-4xl" }) {
@@ -20,6 +21,7 @@ export default function Layout({ children, title, subtitle, maxWidth = "max-w-4x
 
       <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} onOpenBroadcast={() => setIsBroadcastOpen(true)} />
       <BroadcastModal isOpen={isBroadcastOpen} onClose={() => setIsBroadcastOpen(false)} />
+      <InboxButton />
 
       <AuthBar />
       <SyncBadge />

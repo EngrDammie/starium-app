@@ -25,6 +25,7 @@ import { syncPalletTransferOfflineQueue } from '../services/palletTransferOperat
 import { syncEmptySiloQueue } from '../services/emptySiloOperations';
 import { syncStoppedMachineQueue } from '../services/stoppedMachineOperations';
 import { syncLeaveRequestQueue, LEAVE_QUEUE_KEY } from '../services/leaveOperations';
+import { syncMessagesOfflineQueue } from '../services/messageService';
 
 // Descriptor shape:
 // {
@@ -143,6 +144,16 @@ export const OFFLINE_MODULES = [
     setCountProp: 'setLeaveRequestQueueCount',
     syncingProp: 'isLeaveRequestSyncing',
     setSyncingProp: 'setIsLeaveRequestSyncing',
+  },
+  {
+    id: 'messages',
+    label: 'Messages',
+    queueKey: 'starium_messages_outbox',
+    syncFn: syncMessagesOfflineQueue,
+    countProp: 'messageQueueCount',
+    setCountProp: 'setMessageQueueCount',
+    syncingProp: 'isMessageSyncing',
+    setSyncingProp: 'setIsMessageSyncing',
   },
 ];
 
