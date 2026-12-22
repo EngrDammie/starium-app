@@ -355,9 +355,9 @@ export default function ComposeMessage() {
         <button
           type="submit"
           disabled={!canSend}
-          className={`w-full py-4 rounded-xl text-lg font-bold uppercase tracking-wider transition-all shadow-lg ${
+          className={`w-full py-4 rounded-xl text-lg font-black uppercase tracking-wider transition-all shadow-lg ${
             canSend
-              ? 'bg-gold text-black hover:bg-yellow-300 shadow-[0_0_20px_rgba(217,164,65,0.5)]'
+              ? 'bg-forest text-white shadow-[0_0_20px_rgba(11,61,38,0.6)] hover:bg-green hover:shadow-[0_0_25px_rgba(11,61,38,0.8)]'
               : 'bg-[#333] text-gray-500 border border-[#444] cursor-not-allowed'
           }`}
         >

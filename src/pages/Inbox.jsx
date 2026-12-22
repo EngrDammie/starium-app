@@ -149,9 +149,9 @@ export default function Inbox() {
 
         <button
           onClick={openCompose}
-          className="flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-gold text-black font-bold uppercase tracking-wider text-sm hover:bg-yellow-300 shadow-[0_0_15px_rgba(217,164,65,0.4)] transition-all"
+          className="flex items-center gap-2.5 px-6 py-3 rounded-xl bg-forest text-white font-black uppercase tracking-wider text-sm shadow-[0_0_20px_rgba(11,61,38,0.6)] hover:bg-green hover:shadow-[0_0_25px_rgba(11,61,38,0.8)] transition-all"
         >
-          <span>✉️</span>
+          <span className="text-lg">✉️</span>
           New Message
         </button>
       </div>
