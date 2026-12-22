@@ -10,7 +10,7 @@
 // offline the user can still read their existing messages and compose new ones
 // that wait in the outbox.
 
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useEffect, useMemo, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useNetwork } from '../context/NetworkContext';
@@ -68,8 +68,6 @@ export default function Inbox() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [composeOpen, setComposeOpen] = useState(false);
-
   const myUid = currentUser?.uid || null;
 
   // ── Sort threads: unread first, then by last message time ────
@@ -87,8 +85,8 @@ export default function Inbox() {
 
   // ── Open compose ─────────────────────────────────────────────
   const openCompose = useCallback(() => {
-    setComposeOpen(true);
-  }, []);
+    navigate('/compose-message');
+  }, [navigate]);
 
   // ── Go to thread ─────────────────────────────────────────────
   const goToThread = useCallback(
