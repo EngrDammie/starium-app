@@ -18,23 +18,28 @@ import { useMessages } from '../context/MessageContext';
 import Layout from '../components/Layout';
 
 const STAFF_LIST = [
-  { id: 'u_001', name: 'Damilare Ayodele', role: 'Plant Manager', department: 'Administration' },
-  { id: 'u_002', name: 'Funmi Okafor', role: 'QC Supervisor', department: 'Quality Control' },
-  { id: 'u_003', name: 'Ibrahim Bello', role: 'QC Staff', department: 'Quality Control' },
-  { id: 'u_004', name: 'Chidi Nwachukwu', role: 'QC Manager', department: 'Quality Control' },
-  { id: 'u_005', name: 'Adebayo Samuel', role: 'Production Supervisor', department: 'Production' },
-  { id: 'u_006', name: 'Grace Emmanuel', role: 'Warehouse Clerk', department: 'Warehouse' },
-  { id: 'u_007', name: 'Kemi Adeyemi', role: 'Warehouse Manager', department: 'Warehouse' },
-  { id: 'u_008', name: 'Tunde Olajuwon', role: 'Procurement Head', department: 'Procurement' },
-  { id: 'u_009', name: 'Blessing Peter', role: 'Finance Manager', department: 'Finance' },
-  { id: 'u_010', name: 'Segun Adebayo', role: 'Maintenance Lead', department: 'Maintenance' },
-  { id: 'u_011', name: 'Zainab Abdullahi', role: 'HR Manager', department: 'Human Resources' },
-  { id: 'u_012', name: 'Musa Garba', role: 'Packaging Operator', department: 'Production' },
+  { id: 'u_001', name: 'Damilare Ayodele', email: 'damilare.ayodele@stariumrafa.com', role: 'Plant Manager', department: 'Administration' },
+  { id: 'u_002', name: 'Funmi Okafor', email: 'funmi.okafor@stariumrafa.com', role: 'QC Supervisor', department: 'Quality Control' },
+  { id: 'u_003', name: 'Ibrahim Bello', email: 'ibrahim.bello@stariumrafa.com', role: 'QC Staff', department: 'Quality Control' },
+  { id: 'u_004', name: 'Chidi Nwachukwu', email: 'chidi.nwachukwu@stariumrafa.com', role: 'QC Manager', department: 'Quality Control' },
+  { id: 'u_005', name: 'Adebayo Samuel', email: 'adebayo.samuel@stariumrafa.com', role: 'Production Supervisor', department: 'Production' },
+  { id: 'u_006', name: 'Grace Emmanuel', email: 'grace.emmanuel@stariumrafa.com', role: 'Warehouse Clerk', department: 'Warehouse' },
+  { id: 'u_007', name: 'Kemi Adeyemi', email: 'kemi.adeyemi@stariumrafa.com', role: 'Warehouse Manager', department: 'Warehouse' },
+  { id: 'u_008', name: 'Tunde Olajuwon', email: 'tunde.olajuwon@stariumrafa.com', role: 'Procurement Head', department: 'Procurement' },
+  { id: 'u_009', name: 'Blessing Peter', email: 'blessing.peter@stariumrafa.com', role: 'Finance Manager', department: 'Finance' },
+  { id: 'u_010', name: 'Segun Adebayo', email: 'segun.adebayo@stariumrafa.com', role: 'Maintenance Lead', department: 'Maintenance' },
+  { id: 'u_011', name: 'Zainab Abdullahi', email: 'zainab.abdullahi@stariumrafa.com', role: 'HR Manager', department: 'Human Resources' },
+  { id: 'u_012', name: 'Musa Garba', email: 'musa.garba@stariumrafa.com', role: 'Packaging Operator', department: 'Production' },
 ];
 
 function staffName(uid) {
   const p = STAFF_LIST.find((s) => s.id === uid);
   return p ? p.name : uid;
+}
+
+function staffEmail(uid) {
+  const p = STAFF_LIST.find((s) => s.id === uid);
+  return p ? p.email : '';
 }
 
 function formatTime(timestamp) {
@@ -164,9 +169,25 @@ export default function MessageThread() {
           <div className="flex-1">
             <h2 className="text-2xl font-bold text-white mb-1">{thread ? thread.subject : '(no subject)'}</h2>
             <p className="text-sm text-gray-400 mb-3">
-              {thread?.participants?.length > 0
-                ? `With ${thread.participants.map((id) => staffName(id)).join(', ')}`
-                : 'No participants'}
+              {thread?.participants?.length > 0 ? (
+                <div className="flex flex-col gap-1">
+                  {thread.participants.map((id) => (
+                    <span
+                      key={id}
+                      className="flex flex-col items-start gap-0.5"
+                    >
+                      <span className="text-sm text-gray-300 font-medium">
+                        {staffName(id)}
+                      </span>
+                      <span className="text-[11px] text-gray-500 uppercase tracking-wider">
+                        {staffEmail(id)}
+                      </span>
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                'No participants'
+              )}
             </p>
             <div className="flex items-center gap-2 text-xs text-gray-500">
               <span className="flex items-center gap-1">
@@ -197,7 +218,8 @@ export default function MessageThread() {
             )}
             {messages.map((msg) => {
               const isMine = msg.fromId === myUid;
-              const sender = isMine ? 'You' : staffName(msg.fromId);
+              const senderName = isMine ? 'You' : staffName(msg.fromId);
+              const senderEmail = isMine ? currentUser?.email || '' : staffEmail(msg.fromId);
               const sentAt = msg.sentAt;
               const timeStr = sentAt
                 ? new Date(sentAt.toDate ? sentAt.toDate() : sentAt).toLocaleTimeString('en-GB', {
@@ -218,10 +240,15 @@ export default function MessageThread() {
                         : 'bg-[#1a1a1a] text-gray-200 border border-[#333] rounded-tl-none rounded-tr-none'
                     }`}
                   >
-                    <div className="flex items-start gap-2 mb-1">
+                    <div className="flex flex-col items-start gap-0.5 mb-1">
                       <span className={`text-xs font-bold uppercase tracking-wider ${isMine ? 'text-forest' : 'text-gray-500'}`}>
-                        {sender}
+                        {senderName}
                       </span>
+                      {senderEmail && (
+                        <span className="text-[10px] text-gray-500 uppercase tracking-wider">
+                          {senderEmail}
+                        </span>
+                      )}
                       {timeStr && (
                         <span className="text-[10px] text-gray-500 mt-0.5">{timeStr}</span>
                       )}
