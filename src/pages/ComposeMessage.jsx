@@ -2,7 +2,8 @@
 //
 // Phase 1 — Compose a new message.
 //
-// Manual recipient selection: pick individuals, roles, or everyone.
+// Manual recipient selection: pick real users from the database (user_roles),
+// roles/departments, or everyone at the factory.
 // No event-triggered sending (that is Phase 2).
 // Offline-first: if the internet is down, the message waits in the outbox
 // and sends automatically when reconnected.
@@ -12,34 +13,10 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useNetwork } from '../context/NetworkContext';
 import { useMessages } from '../context/MessageContext';
+import { getUserInfo } from '../services/messageService';
+import { doc, getDoc, collection, getDocs } from 'firebase/firestore';
+import { db } from '../config/firebase';
 import Layout from '../components/Layout';
-
-const STAFF_LIST = [
-  { id: 'u_001', name: 'Damilare Ayodele', role: 'Plant Manager', department: 'Administration' },
-  { id: 'u_002', name: 'Funmi Okafor', role: 'QC Supervisor', department: 'Quality Control' },
-  { id: 'u_003', name: 'Ibrahim Bello', role: 'QC Staff', department: 'Quality Control' },
-  { id: 'u_004', name: 'Chidi Nwachukwu', role: 'QC Manager', department: 'Quality Control' },
-  { id: 'u_005', name: 'Adebayo Samuel', role: 'Production Supervisor', department: 'Production' },
-  { id: 'u_006', name: 'Grace Emmanuel', role: 'Warehouse Clerk', department: 'Warehouse' },
-  { id: 'u_007', name: 'Kemi Adeyemi', role: 'Warehouse Manager', department: 'Warehouse' },
-  { id: 'u_008', name: 'Tunde Olajuwon', role: 'Procurement Head', department: 'Procurement' },
-  { id: 'u_009', name: 'Blessing Peter', role: 'Finance Manager', department: 'Finance' },
-  { id: 'u_010', name: 'Segun Adebayo', role: 'Maintenance Lead', department: 'Maintenance' },
-  { id: 'u_011', name: 'Zainab Abdullahi', role: 'HR Manager', department: 'Human Resources' },
-  { id: 'u_012', name: 'Musa Garba', role: 'Packaging Operator', department: 'Production' },
-];
-
-const ROLE_SHORTCUTS = [
-  { label: 'Everyone at the Factory', toIds: STAFF_LIST.map((s) => s.id), icon: '🏭' },
-  { label: 'All QC Staff', toIds: STAFF_LIST.filter((s) => s.department === 'Quality Control').map((s) => s.id), icon: '🔬' },
-  { label: 'All Production', toIds: STAFF_LIST.filter((s) => s.department === 'Production').map((s) => s.id), icon: '⚙️' },
-  { label: 'All Warehouse', toIds: STAFF_LIST.filter((s) => s.department === 'Warehouse').map((s) => s.id), icon: '📦' },
-  { label: 'All Maintenance', toIds: STAFF_LIST.filter((s) => s.department === 'Maintenance').map((s) => s.id), icon: '🔧' },
-  { label: 'All Procurement', toIds: STAFF_LIST.filter((s) => s.department === 'Procurement').map((s) => s.id), icon: '📋' },
-  { label: 'All Finance', toIds: STAFF_LIST.filter((s) => s.department === 'Finance').map((s) => s.id), icon: '💰' },
-  { label: 'All HR', toIds: STAFF_LIST.filter((s) => s.department === 'Human Resources').map((s) => s.id), icon: '👥' },
-  { label: 'Night Shift Team', toIds: ['u_003', 'u_006', 'u_012'], icon: '🌙' },
-];
 
 export default function ComposeMessage() {
   const { currentUser, userFullName } = useAuth();
@@ -47,30 +24,145 @@ export default function ComposeMessage() {
   const { sendMessage, outboxCount } = useMessages();
   const navigate = useNavigate();
 
+  const myUid = currentUser?.uid || '';
+  const myEmail = currentUser?.email || '';
+
+  // ── Fetch all real users from user_roles ──
+  const [users, setUsers] = useState([]);
+  const [loadingUsers, setLoadingUsers] = useState(true);
+
+  useEffect(() => {
+    const loadUsers = async () => {
+      try {
+        const snapshot = await getDocs(collection(db, 'user_roles'));
+        const list = [];
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          const uid = docSnap.id;
+          // Skip the current user — you don't message yourself
+          if (uid === myUid) return;
+          const fName = data.firstName || '';
+          const lName = data.lastName || '';
+          const name = fName && lName
+            ? `${fName.charAt(0).toUpperCase() + fName.slice(1)} ${lName.charAt(0).toUpperCase() + lName.slice(1)}`
+            : (data.email?.split('@')[0] || uid);
+          const email = data.email || '';
+          const deptRoles = data.departmentRoles || [];
+          const actionRoles = data.actionRoles || data.approvalRoles || [];
+          const systemRole = data.systemRole || '';
+          list.push({
+            id: uid,
+            name,
+            email,
+            departmentRoles: deptRoles,
+            actionRoles,
+            systemRole,
+            // Primary department for grouping shortcuts
+            primaryDept: deptRoles[0] || '',
+          });
+        });
+        setUsers(list);
+      } catch (err) {
+        console.error('Failed to load users:', err);
+        setUsers([]);
+      } finally {
+        setLoadingUsers(false);
+      }
+    };
+    loadUsers();
+  }, [myUid]);
+
+  // ── Build role shortcuts from real department data ──
+  const deptGroups = useMemo(() => {
+    const groups = {};
+    users.forEach((u) => {
+      const dept = u.primaryDept || 'other';
+      if (!groups[dept]) groups[dept] = [];
+      groups[dept].push(u.id);
+    });
+    return groups;
+  }, [users]);
+
+  const deptLabels = {
+    qc_staff: 'All QC Staff',
+    qc_manager: 'All QC Managers',
+    prod_staff: 'All Production Staff',
+    prod_manager: 'All Production Managers',
+    warehouse_clerk: 'All Warehouse Clerks',
+    warehouse_manager: 'All Warehouse Managers',
+    procurement_staff: 'All Procurement Staff',
+    procurement_manager: 'All Procurement Managers',
+    finance_manager: 'All Finance',
+    hr_staff: 'All HR Staff',
+    hr_manager: 'All HR Managers',
+    packaging_staff: 'All Packaging Staff',
+    packaging_manager: 'All Packaging Managers',
+    super_admin: 'All Admins',
+    other: 'Everyone Else',
+  };
+
+  const deptIcons = {
+    qc_staff: '🔬',
+    qc_manager: '🔬',
+    prod_staff: '⚙️',
+    prod_manager: '⚙️',
+    warehouse_clerk: '📦',
+    warehouse_manager: '📦',
+    procurement_staff: '📋',
+    procurement_manager: '📋',
+    finance_manager: '💰',
+    hr_staff: '👥',
+    hr_manager: '👥',
+    packaging_staff: '📦',
+    packaging_manager: '📦',
+    super_admin: '🛡️',
+    other: '👤',
+  };
+
+  const roleShortcuts = useMemo(() => {
+    const shortcuts = [];
+    // Everyone first
+    shortcuts.push({
+      label: 'Everyone at the Factory',
+      toIds: users.map((u) => u.id),
+      icon: '🏭',
+    });
+    // Then each department that has members
+    Object.entries(deptGroups).forEach(([dept, ids]) => {
+      if (ids.length === 0) return;
+      shortcuts.push({
+        label: deptLabels[dept] || dept,
+        toIds: ids,
+        icon: deptIcons[dept] || '👤',
+      });
+    });
+    return shortcuts;
+  }, [users, deptGroups]);
+
+  // ── State ──
   const [toIds, setToIds] = useState([]);
   const [selectedShortcut, setSelectedShortcut] = useState(null);
   const [subject, setSubject] = useState('');
   const [body, setBody] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
-  [userFullName];
+  const [customAddTerm, setCustomAddTerm] = useState('');
 
   const [sending, setSending] = useState(false);
   const [sendStatus, setSendStatus] = useState(null); // 'sent' | 'queued' | 'error'
-  const [customAddEmails, setCustomAddEmails] = useState('');
 
-  // ── Filtered staff list for individual picker ──────────────
-  const filteredStaff = useMemo(() => {
+  // ── Filtered user list for individual picker ──
+  const filteredUsers = useMemo(() => {
     const term = searchTerm.toLowerCase().trim();
-    if (!term) return STAFF_LIST;
-    return STAFF_LIST.filter(
-      (s) =>
-        s.name.toLowerCase().includes(term) ||
-        s.role.toLowerCase().includes(term) ||
-        s.department.toLowerCase().includes(term)
+    if (!term) return users;
+    return users.filter(
+      (u) =>
+        u.name.toLowerCase().includes(term) ||
+        u.email.toLowerCase().includes(term)
     );
-  }, [searchTerm]);
+  }, [users, searchTerm]);
 
-  const isEveryoneSelected = toIds.length === STAFF_LIST.length && STAFF_LIST.length > 0;
+  const isEveryoneSelected =
+    toIds.length === users.length && users.length > 0;
 
   // ── Apply a role shortcut ──────────────────────────────────
   const applyShortcut = (shortcut) => {
@@ -79,7 +171,9 @@ export default function ComposeMessage() {
   };
 
   const toggleIndividual = (uid) => {
-    setToIds((prev) => (prev.includes(uid) ? prev.filter((id) => id !== uid) : [...prev, uid]));
+    setToIds((prev) =>
+      prev.includes(uid) ? prev.filter((id) => id !== uid) : [...prev, uid]
+    );
     setSelectedShortcut(null);
   };
 
@@ -88,7 +182,7 @@ export default function ComposeMessage() {
       setToIds([]);
       setSelectedShortcut(null);
     } else {
-      setToIds([...STAFF_LIST.map((s) => s.id)]);
+      setToIds([...users.map((u) => u.id)]);
       setSelectedShortcut(null);
     }
   };
@@ -112,9 +206,9 @@ export default function ComposeMessage() {
         toIds: [...toIds],
         subject: subject.trim(),
         body: body.trim(),
-        fromId: currentUser?.uid || '',
+        fromId: myUid,
         fromName: userFullName || '',
-        fromEmail: currentUser?.email || '',
+        fromEmail: myEmail,
       });
 
       if (result.queued) {
@@ -123,7 +217,6 @@ export default function ComposeMessage() {
         setSendStatus('sent');
       }
 
-      // Reset form after a short delay so the user sees confirmation.
       setTimeout(() => {
         setToIds([]);
         setSelectedShortcut(null);
@@ -141,14 +234,32 @@ export default function ComposeMessage() {
 
   // ── Status label ───────────────────────────────────────────
   const statusLabel = useMemo(() => {
-    if (!isOnline) return 'You are offline — this message will wait and send when you reconnect.';
-    if (sendStatus === 'queued') return 'Message queued — it will send as soon as you are back online.';
+    if (!isOnline)
+      return 'You are offline — this message will wait and send when you reconnect.';
+    if (sendStatus === 'queued')
+      return 'Message queued — it will send as soon as you are back online.';
     if (sendStatus === 'sent') return 'Message sent — delivered to their trays.';
-    if (sendStatus === 'error') return 'Could not send right now — it has been saved and will retry.';
+    if (sendStatus === 'error')
+      return 'Could not send right now — it has been saved and will retry.';
     return '';
   }, [isOnline, sendStatus]);
 
-  const isStatusPositive = sendStatus === 'sent' || sendStatus === 'queued';
+  const isStatusPositive =
+    sendStatus === 'sent' || sendStatus === 'queued';
+
+  // ── Loading state ──
+  if (loadingUsers) {
+    return (
+      <Layout title="New Message" subtitle="Loading contacts…" maxWidth="max-w-3xl">
+        <div className="flex flex-col items-center justify-center h-[50vh] text-center">
+          <div className="w-12 h-12 rounded-full bg-[#1a1a1a] border border-[#333] flex items-center justify-center text-2xl mb-4 animate-pulse">
+            👥
+          </div>
+          <p className="text-lg text-gray-400 font-medium">Loading contacts…</p>
+        </div>
+      </Layout>
+    );
+  }
 
   return (
     <Layout title="New Message" subtitle="Write a letter to your colleagues" maxWidth="max-w-3xl">
@@ -160,7 +271,9 @@ export default function ComposeMessage() {
           <span className="text-xl">📴</span>
           <div>
             <p className="font-bold">You are offline.</p>
-            <p className="text-xs opacity-90">Your message will wait here and send automatically when the internet returns. Nothing is lost.</p>
+            <p className="text-xs opacity-90">
+              Your message will wait here and send automatically when the internet returns. Nothing is lost.
+            </p>
           </div>
         </div>
       )}
@@ -174,7 +287,7 @@ export default function ComposeMessage() {
 
           {/* Role shortcuts */}
           <div className="flex flex-wrap gap-2 mb-3">
-            {ROLE_SHORTCUTS.map((shortcut) => {
+            {roleShortcuts.map((shortcut) => {
               const active = selectedShortcut === shortcut;
               return (
                 <button
@@ -202,7 +315,9 @@ export default function ComposeMessage() {
                 : 'bg-[#1a1a1a] text-gray-300 border-[#333] hover:bg-[#222] hover:text-white'
             }`}
           >
-            {isEveryoneSelected ? '✕ Everyone deselected' : '🏭 Everyone at the Factory'}
+            {isEveryoneSelected
+              ? '✕ Everyone deselected'
+              : `🏭 Everyone at the Factory (${users.length})`}
           </button>
 
           {/* Individual picker */}
@@ -212,24 +327,25 @@ export default function ComposeMessage() {
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search people by name, role, or department…"
+                placeholder="Search people by name or email…"
                 className="flex-1 px-3 py-2 rounded-lg bg-[#1a1a1a] border border-[#333] text-white text-sm outline-none focus:border-forest placeholder-gray-500"
               />
               <button
                 type="button"
                 onClick={() => {
-                  const email = customAddEmails.trim();
-                  if (!email) return;
-                  // Allow adding by email placeholder — matches a staff member by name for demo
-                  const match = STAFF_LIST.find(
-                    (s) => s.name.toLowerCase().includes(email.toLowerCase()) || s.role.toLowerCase().includes(email.toLowerCase())
+                  const term = customAddTerm.trim();
+                  if (!term) return;
+                  const match = users.find(
+                    (u) =>
+                      u.name.toLowerCase().includes(term.toLowerCase()) ||
+                      u.email.toLowerCase().includes(term.toLowerCase())
                   );
                   if (match && !toIds.includes(match.id)) {
                     setToIds((prev) => [...prev, match.id]);
                   }
-                  setCustomAddEmails('');
+                  setCustomAddTerm('');
                 }}
-                disabled={!customAddEmails.trim()}
+                disabled={!customAddTerm.trim()}
                 className="px-3 py-2 rounded-lg bg-forest text-white text-sm font-bold hover:bg-green disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 Add
@@ -237,17 +353,17 @@ export default function ComposeMessage() {
             </div>
             <input
               type="text"
-              value={customAddEmails}
-              onChange={(e) => setCustomAddEmails(e.target.value)}
-              placeholder="Type a name to add someone individually…"
+              value={customAddTerm}
+              onChange={(e) => setCustomAddTerm(e.target.value)}
+              placeholder="Type a name or email to add someone…"
               className="w-full px-3 py-2 rounded-lg bg-[#1a1a1a] border border-[#333] text-white text-sm outline-none focus:border-forest placeholder-gray-500"
             />
 
             <div className="mt-2 max-h-40 overflow-y-auto custom-scrollbar border border-[#333] rounded-lg bg-[#121212]">
-              {filteredStaff.length === 0 && (
+              {filteredUsers.length === 0 && (
                 <div className="p-3 text-center text-xs text-gray-500">No one matches.</div>
               )}
-              {filteredStaff.map((person) => (
+              {filteredUsers.map((person) => (
                 <button
                   key={person.id}
                   onClick={() => toggleIndividual(person.id)}
@@ -259,7 +375,11 @@ export default function ComposeMessage() {
                 >
                   <div className="flex items-center gap-3">
                     <span className="text-sm">{person.name}</span>
-                    <span className="text-xs text-gray-500">{person.role}</span>
+                    {person.email && (
+                      <span className="text-[11px] text-gray-500 uppercase tracking-wider">
+                        {person.email}
+                      </span>
+                    )}
                   </div>
                   <span
                     className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold border ${
@@ -276,7 +396,7 @@ export default function ComposeMessage() {
 
             <div className="mt-2 flex flex-wrap gap-1.5">
               {toIds.map((uid) => {
-                const person = STAFF_LIST.find((s) => s.id === uid);
+                const person = users.find((u) => u.id === uid);
                 if (!person) return null;
                 return (
                   <span

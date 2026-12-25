@@ -134,7 +134,12 @@ export default function MessageThread() {
   // ── Recipient chips for header ─────────────────────────────
   const otherParticipants = participants.filter((id) => id !== myUid);
   const recipientLabels = otherParticipants
-    .map((id) => participantInfo[id]?.name || id)
+    .map((id) => {
+      const info = participantInfo[id];
+      // Never show a raw UID as a name — use a proper fallback
+      if (!info || info.name === id) return 'Unknown participant';
+      return info.name;
+    })
     .join(', ') || 'You';
 
   return (
@@ -167,7 +172,8 @@ export default function MessageThread() {
             <div className="flex flex-col gap-1">
               {participants.map((id) => {
                 const info = participantInfo[id];
-                const name = info?.name || id;
+                // Never show a raw UID — use a proper fallback
+                const name = info && info.name !== id ? info.name : 'Unknown participant';
                 const email = info?.email || '';
                 const isMe = id === myUid;
                 return (
@@ -203,7 +209,8 @@ export default function MessageThread() {
             {messages.map((msg) => {
               const isMine = msg.fromId === myUid;
               const info = participantInfo[msg.fromId];
-              const senderName = isMine ? 'You' : (info?.name || msg.fromName || msg.fromId);
+              // Never show a raw UID — use a proper fallback
+              const senderName = isMine ? 'You' : (info && info.name !== msg.fromId ? info.name : 'Unknown participant');
               const senderEmail = isMine ? myEmail : (info?.email || msg.fromEmail || '');
               const sentAt = msg.sentAt;
               const timeStr = sentAt
