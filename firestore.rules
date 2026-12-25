@@ -618,6 +618,33 @@ service cloud.firestore {
       allow delete: if !isAuthEnabled() || isAdmin();
     }
 
+    // ─── Inbox Messaging — Phase 1 ───────────────────────────
+    // message_threads: one document per conversation, participants is a
+    // list of Firebase UIDs. Only participants may read or write a thread.
+    match /message_threads/{threadId} {
+      allow read: if !isAuthEnabled()
+        || (isAuthenticated() && request.auth.uid in resource.data.participants);
+      allow create: if !isAuthEnabled()
+        || (isAuthenticated() && request.auth.uid in request.resource.data.participants);
+      allow update: if !isAuthEnabled()
+        || (isAuthenticated() && request.auth.uid in resource.data.participants);
+      allow delete: if !isAuthEnabled() || isAdmin();
+    }
+
+    // messages: one document per message, fromId is the sender's UID,
+    // threadId links back to message_threads.
+    match /messages/{messageId} {
+      allow read: if !isAuthEnabled()
+        || (isAuthenticated()
+            && request.auth.uid in get(/databases/$(database)/documents/message_threads/$(resource.data.threadId)).data.participants);
+      allow create: if !isAuthEnabled()
+        || (isAuthenticated() && request.auth.uid == request.resource.data.fromId);
+      allow update: if !isAuthEnabled()
+        || (isAuthenticated()
+            && request.auth.uid in get(/databases/$(database)/documents/message_threads/$(resource.data.threadId)).data.participants);
+      allow delete: if !isAuthEnabled() || isAdmin();
+    }
+
     // ─── Default catch-all ─────────────────────────────────
     // When auth is DISABLED → full access
     // When auth is ENABLED  → read: authenticated, write: admin only

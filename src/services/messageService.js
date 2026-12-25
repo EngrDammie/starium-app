@@ -124,16 +124,14 @@ export async function markThreadAsRead(threadId, myUid) {
 // ─────────────────────────────────────────────────────────────
 
 export async function sendMessage({
-  threadId,
+  toIds,
   subject,
   body,
-  toIds,
   fromId,
   fromName,
   isOffline = false,
 }) {
   const message = {
-    threadId,
     fromId,
     fromName,
     body,
@@ -157,16 +155,19 @@ export async function sendMessage({
   }
 
   try {
-    // Optimistic write to Firestore.
+    // Resolve or create the thread, then write the message.
+    const threadId = await getOrCreateThread(toIds, subject, fromId, fromName);
+
     const ref = doc(MESSAGES_COLLECTION);
-    await setDoc(ref, message);
+    await setDoc(ref, { ...message, threadId });
 
     // Update the thread's last-message preview.
     await updateThreadLastMessage(threadId, body, new Date().toISOString());
 
     return { ok: true, messageId: ref.id };
   } catch (error) {
-    // If Firestore write fails, fall back to the outbox.
+    // If anything fails (thread creation or message write), fall back to
+    // the outbox so the message is never lost.
     const queued = {
       ...message,
       sentAt: new Date().toISOString(),
