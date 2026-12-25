@@ -13,6 +13,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useNetwork } from '../context/NetworkContext';
+import { subscribeToThreadMessages } from '../services/messageService';
 import { useMessages } from '../context/MessageContext';
 import Layout from '../components/Layout';
 
@@ -66,6 +67,7 @@ export default function MessageThread() {
   const [replyBody, setReplyBody] = useState('');
   const [sending, setSending] = useState(false);
   const [sendStatus, setSendStatus] = useState(null); // 'sent' | 'queued' | 'error'
+  const [messages, setMessages] = useState([]);
 
   const myUid = currentUser?.uid || null;
   const myName = userFullName || 'You';
@@ -80,6 +82,15 @@ export default function MessageThread() {
       markThreadRead(threadId);
     }
   }, [threadId, myUid, markThreadRead]);
+
+  // ── Subscribe to messages in this thread ───────────────────
+  useEffect(() => {
+    if (!threadId) return;
+    const unsubscribe = subscribeToThreadMessages(threadId, (fetched) => {
+      setMessages(fetched);
+    });
+    return () => unsubscribe();
+  }, [threadId]);
 
   // ── Handle reply send ──────────────────────────────────────
   const handleSend = async (e) => {
@@ -173,19 +184,53 @@ export default function MessageThread() {
         </div>
       </section>
 
-      {/* Messages area — placeholder since Firestore subscription is in MessageContext */}
+      {/* Messages area — real conversation */}
       <section className="mb-8 min-h-[400px]">
         <div className="flex flex-col h-full">
           <div className="flex-1 overflow-y-auto custom-scrollbar pr-2 space-y-6 pb-8">
-            {/* This will be populated by a real message list once Firestore
-                subscription is wired per-thread. For Phase 1 the thread
-                structure exists; individual message docs flow through the
-                same message_service. The UI shell below shows the pattern. */}
-            <div className="text-center py-20 text-gray-500">
-              <span className="text-4xl mb-3 block">💬</span>
-              <p className="text-lg font-medium">No messages yet in this thread.</p>
-              <p className="text-sm text-gray-400 mt-2">Send a reply to start the conversation.</p>
-            </div>
+            {messages.length === 0 && (
+              <div className="text-center py-20 text-gray-500">
+                <span className="text-4xl mb-3 block">💬</span>
+                <p className="text-lg font-medium">No messages yet in this thread.</p>
+                <p className="text-sm text-gray-400 mt-2">Send a reply to start the conversation.</p>
+              </div>
+            )}
+            {messages.map((msg) => {
+              const isMine = msg.fromId === myUid;
+              const sender = isMine ? 'You' : staffName(msg.fromId);
+              const sentAt = msg.sentAt;
+              const timeStr = sentAt
+                ? new Date(sentAt.toDate ? sentAt.toDate() : sentAt).toLocaleTimeString('en-GB', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false,
+                  })
+                : '';
+              return (
+                <div
+                  key={msg.id}
+                  className={`flex ${isMine ? 'justify-end' : 'justify-start'} animate-[fadeIn_0.3s_ease-out]`}
+                >
+                  <div
+                    className={`max-w-[80%] px-4 py-3 rounded-2xl text-sm font-medium leading-relaxed shadow-lg ${
+                      isMine
+                        ? 'bg-forest text-white rounded-tr-none rounded-tl-none shadow-[0_0_15px_rgba(11,61,38,0.4)]'
+                        : 'bg-[#1a1a1a] text-gray-200 border border-[#333] rounded-tl-none rounded-tr-none'
+                    }`}
+                  >
+                    <div className="flex items-start gap-2 mb-1">
+                      <span className={`text-xs font-bold uppercase tracking-wider ${isMine ? 'text-forest' : 'text-gray-500'}`}>
+                        {sender}
+                      </span>
+                      {timeStr && (
+                        <span className="text-[10px] text-gray-500 mt-0.5">{timeStr}</span>
+                      )}
+                    </div>
+                    <p className="whitespace-pre-wrap">{msg.body}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

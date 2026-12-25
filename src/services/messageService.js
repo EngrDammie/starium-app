@@ -104,16 +104,21 @@ export function subscribeToThreadMessages(threadId, onChange) {
 
 export async function markThreadAsRead(threadId, myUid) {
   // Mark all unread messages in this thread as read by me.
+  // NOTE: Firestore has no "array-contains-not" operator, so we fetch all
+  // messages for the thread and filter client-side for ones that don't yet
+  // include myUid in their readBy array.
   const q = query(
     MESSAGES_COLLECTION,
-    where('threadId', '==', threadId),
-    where('readBy', 'array-contains-not', myUid)
+    where('threadId', '==', threadId)
   );
   const snapshot = await getDocs(q);
-  if (snapshot.empty) return;
+  const unreadDocs = snapshot.docs.filter(
+    (d) => !(d.data().readBy || []).includes(myUid)
+  );
+  if (unreadDocs.length === 0) return;
 
   const batch = writeBatch(db);
-  snapshot.docs.forEach((d) => {
+  unreadDocs.forEach((d) => {
     batch.update(d.ref, { readBy: [...(d.data().readBy || []), myUid] });
   });
   await batch.commit();
