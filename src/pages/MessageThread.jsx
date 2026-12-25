@@ -3,9 +3,8 @@
 // Phase 1 — Open a conversation thread.
 //
 // Shows the full message at the top, then all replies underneath in order,
-// like a text conversation on a phone. Each message is large, readable, and
-// clearly shows who wrote it and when. Unread messages are marked as read when
-// the user opens the thread.
+// like a text conversation on a phone. Each message shows the sender's name
+// and email (looked up from the database — nothing assumed or hardcoded).
 // Offline-first: if the internet is down, replies wait in the outbox and send
 // when reconnected. The offline state is obvious and readable.
 
@@ -13,34 +12,12 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useNetwork } from '../context/NetworkContext';
-import { subscribeToThreadMessages } from '../services/messageService';
+import {
+  subscribeToThreadMessages,
+  getUserInfo,
+} from '../services/messageService';
 import { useMessages } from '../context/MessageContext';
 import Layout from '../components/Layout';
-
-const STAFF_LIST = [
-  { id: 'u_001', name: 'Damilare Ayodele', email: 'damilare.ayodele@stariumrafa.com', role: 'Plant Manager', department: 'Administration' },
-  { id: 'u_002', name: 'Funmi Okafor', email: 'funmi.okafor@stariumrafa.com', role: 'QC Supervisor', department: 'Quality Control' },
-  { id: 'u_003', name: 'Ibrahim Bello', email: 'ibrahim.bello@stariumrafa.com', role: 'QC Staff', department: 'Quality Control' },
-  { id: 'u_004', name: 'Chidi Nwachukwu', email: 'chidi.nwachukwu@stariumrafa.com', role: 'QC Manager', department: 'Quality Control' },
-  { id: 'u_005', name: 'Adebayo Samuel', email: 'adebayo.samuel@stariumrafa.com', role: 'Production Supervisor', department: 'Production' },
-  { id: 'u_006', name: 'Grace Emmanuel', email: 'grace.emmanuel@stariumrafa.com', role: 'Warehouse Clerk', department: 'Warehouse' },
-  { id: 'u_007', name: 'Kemi Adeyemi', email: 'kemi.adeyemi@stariumrafa.com', role: 'Warehouse Manager', department: 'Warehouse' },
-  { id: 'u_008', name: 'Tunde Olajuwon', email: 'tunde.olajuwon@stariumrafa.com', role: 'Procurement Head', department: 'Procurement' },
-  { id: 'u_009', name: 'Blessing Peter', email: 'blessing.peter@stariumrafa.com', role: 'Finance Manager', department: 'Finance' },
-  { id: 'u_010', name: 'Segun Adebayo', email: 'segun.adebayo@stariumrafa.com', role: 'Maintenance Lead', department: 'Maintenance' },
-  { id: 'u_011', name: 'Zainab Abdullahi', email: 'zainab.abdullahi@stariumrafa.com', role: 'HR Manager', department: 'Human Resources' },
-  { id: 'u_012', name: 'Musa Garba', email: 'musa.garba@stariumrafa.com', role: 'Packaging Operator', department: 'Production' },
-];
-
-function staffName(uid) {
-  const p = STAFF_LIST.find((s) => s.id === uid);
-  return p ? p.name : uid;
-}
-
-function staffEmail(uid) {
-  const p = STAFF_LIST.find((s) => s.id === uid);
-  return p ? p.email : '';
-}
 
 function formatTime(timestamp) {
   if (!timestamp) return '';
@@ -49,16 +26,6 @@ function formatTime(timestamp) {
     hour: '2-digit',
     minute: '2-digit',
     hour12: false,
-  });
-}
-
-function formatDate(timestamp) {
-  if (!timestamp) return '';
-  const d = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
-  return d.toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
   });
 }
 
@@ -73,13 +40,34 @@ export default function MessageThread() {
   const [sending, setSending] = useState(false);
   const [sendStatus, setSendStatus] = useState(null); // 'sent' | 'queued' | 'error'
   const [messages, setMessages] = useState([]);
+  const [participantInfo, setParticipantInfo] = useState({}); // uid => { name, email }
 
   const myUid = currentUser?.uid || null;
+  const myEmail = currentUser?.email || '';
   const myName = userFullName || 'You';
 
   const thread = useMemo(() => threads.find((t) => t.id === threadId), [threads, threadId]);
   const participants = thread?.participants || [];
-  const otherParticipants = participants.filter((id) => id !== myUid);
+
+  // ── Load participant info from the database (no hardcoded assumptions) ──
+  useEffect(() => {
+    const loadInfos = async () => {
+      const infos = {};
+      await Promise.all(
+        participants.map(async (uid) => {
+          if (uid === myUid) {
+            infos[uid] = { name: myName, email: myEmail };
+          } else {
+            infos[uid] = await getUserInfo(uid);
+          }
+        }),
+      );
+      setParticipantInfo(infos);
+    };
+    if (participants.length > 0) {
+      loadInfos();
+    }
+  }, [participants, myUid, myName, myEmail]);
 
   // ── Mark thread as read when opened ────────────────────────
   useEffect(() => {
@@ -102,6 +90,8 @@ export default function MessageThread() {
     e.preventDefault();
     if (!replyBody.trim() || !threadId || sending) return;
 
+    const otherParticipants = participants.filter((id) => id !== myUid);
+
     setSending(true);
     setSendStatus(null);
 
@@ -110,6 +100,9 @@ export default function MessageThread() {
         toIds: otherParticipants,
         subject: thread?.subject || '(no subject)',
         body: replyBody.trim(),
+        fromId: myUid,
+        fromName: myName,
+        fromEmail: myEmail,
       });
 
       if (result.queued) {
@@ -138,8 +131,11 @@ export default function MessageThread() {
     return '';
   }, [isOnline, sendStatus]);
 
-  // ── Recipient chips ────────────────────────────────────────
-  const recipientLabels = otherParticipants.map((id) => staffName(id)).join(', ') || 'You';
+  // ── Recipient chips for header ─────────────────────────────
+  const otherParticipants = participants.filter((id) => id !== myUid);
+  const recipientLabels = otherParticipants
+    .map((id) => participantInfo[id]?.name || id)
+    .join(', ') || 'You';
 
   return (
     <Layout
@@ -168,38 +164,26 @@ export default function MessageThread() {
           </div>
           <div className="flex-1">
             <h2 className="text-2xl font-bold text-white mb-1">{thread ? thread.subject : '(no subject)'}</h2>
-            <p className="text-sm text-gray-400 mb-3">
-              {thread?.participants?.length > 0 ? (
-                <div className="flex flex-col gap-1">
-                  {thread.participants.map((id) => (
-                    <span
-                      key={id}
-                      className="flex flex-col items-start gap-0.5"
-                    >
-                      <span className="text-sm text-gray-300 font-medium">
-                        {staffName(id)}
-                      </span>
-                      <span className="text-[11px] text-gray-500 uppercase tracking-wider">
-                        {staffEmail(id)}
-                      </span>
+            <div className="flex flex-col gap-1">
+              {participants.map((id) => {
+                const info = participantInfo[id];
+                const name = info?.name || id;
+                const email = info?.email || '';
+                const isMe = id === myUid;
+                return (
+                  <span key={id} className="flex flex-col items-start gap-0.5">
+                    <span className={`text-sm font-medium ${isMe ? 'text-white' : 'text-gray-300'}`}>
+                      {name}{isMe ? ' (you)' : ''}
                     </span>
-                  ))}
-                </div>
-              ) : (
-                'No participants'
-              )}
-            </p>
-            <div className="flex items-center gap-2 text-xs text-gray-500">
-              <span className="flex items-center gap-1">
-                <span className={`w-2 h-2 rounded-full ${isOnline ? 'bg-status-success' : 'bg-status-danger'} animate-pulse`}></span>
-                {isOnline ? 'Online' : 'Offline'}
-              </span>
-              {outboxCount > 0 && (
-                <span className="flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
-                  {outboxCount} waiting
-                </span>
-              )}
+                    {email && (
+                      <span className="text-[11px] text-gray-500 uppercase tracking-wider">
+                        {email}
+                      </span>
+                    )}
+                  </span>
+                );
+              })}
+              {participants.length === 0 && <span>No participants</span>}
             </div>
           </div>
         </div>
@@ -218,8 +202,9 @@ export default function MessageThread() {
             )}
             {messages.map((msg) => {
               const isMine = msg.fromId === myUid;
-              const senderName = isMine ? 'You' : staffName(msg.fromId);
-              const senderEmail = isMine ? currentUser?.email || '' : staffEmail(msg.fromId);
+              const info = participantInfo[msg.fromId];
+              const senderName = isMine ? 'You' : (info?.name || msg.fromName || msg.fromId);
+              const senderEmail = isMine ? myEmail : (info?.email || msg.fromEmail || '');
               const sentAt = msg.sentAt;
               const timeStr = sentAt
                 ? new Date(sentAt.toDate ? sentAt.toDate() : sentAt).toLocaleTimeString('en-GB', {

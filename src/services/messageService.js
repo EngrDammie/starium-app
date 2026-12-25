@@ -16,7 +16,26 @@ import { pushToQueue, readQueue, writeQueue, removeFromQueue, getQueueLength } f
 
 const THREADS_COLLECTION = collection(db, 'message_threads');
 const MESSAGES_COLLECTION = collection(db, 'messages');
+const USER_ROLES_COLLECTION = collection(db, 'user_roles');
 const OUTBOX_KEY = 'starium_messages_outbox';
+
+// Look up a user's display name and email from their user_roles record.
+// Falls back to the uid and an empty email if no record exists.
+export async function getUserInfo(uid) {
+  try {
+    const snap = await getDoc(doc(USER_ROLES_COLLECTION, uid));
+    if (!snap.exists()) return { name: uid, email: '' };
+    const data = snap.data();
+    const fName = data.firstName || '';
+    const lName = data.lastName || '';
+    const name = fName && lName
+      ? `${fName.charAt(0).toUpperCase() + fName.slice(1)} ${lName.charAt(0).toUpperCase() + lName.slice(1)}`
+      : (data.email?.split('@')[0] || uid);
+    return { name, email: data.email || '' };
+  } catch {
+    return { name: uid, email: '' };
+  }
+}
 
 // ─────────────────────────────────────────────────────────────
 // Offline outbox helpers
@@ -134,11 +153,13 @@ export async function sendMessage({
   body,
   fromId,
   fromName,
+  fromEmail,
   isOffline = false,
 }) {
   const message = {
     fromId,
     fromName,
+    fromEmail,
     body,
     subject: subject || '(no subject)',
     sentAt: serverTimestamp(),

@@ -112,6 +112,9 @@ export default function ComposeMessage() {
         toIds: [...toIds],
         subject: subject.trim(),
         body: body.trim(),
+        fromId: currentUser?.uid || '',
+        fromName: userFullName || '',
+        fromEmail: currentUser?.email || '',
       });
 
       if (result.queued) {
