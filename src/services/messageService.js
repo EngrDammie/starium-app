@@ -217,6 +217,7 @@ export async function flushOutbox() {
   const remaining = [];
   let synced = 0;
   let failed = 0;
+  const dedupeWindowMs = 10 * 60 * 1000; // 10 minutes
 
   for (const item of queue) {
     try {
@@ -228,10 +229,36 @@ export async function flushOutbox() {
         item.fromName
       );
 
+      // ── Deduplication: skip if this exact message already exists ──
+      const now = Date.now();
+      const windowStart = new Date(now - dedupeWindowMs).toISOString();
+      const existing = await getDocs(
+        query(
+          MESSAGES_COLLECTION,
+          where('threadId', '==', threadId),
+          where('fromId', '==', item.fromId),
+          where('body', '==', item.body)
+        )
+      );
+      const alreadyExists = existing.docs.some((d) => {
+        const sentAt = d.data().sentAt;
+        const sentTime = sentAt
+          ? sentAt.toDate
+            ? sentAt.toDate().toISOString()
+            : new Date(sentAt).toISOString()
+          : '';
+        return sentTime >= windowStart;
+      });
+      if (alreadyExists) {
+        synced++; // Already delivered — count as synced, don't re-queue
+        continue;
+      }
+
       await setDoc(doc(MESSAGES_COLLECTION), {
         threadId,
         fromId: item.fromId,
         fromName: item.fromName,
+        fromEmail: item.fromEmail || '',
         body: item.body,
         subject: item.subject || '(no subject)',
         sentAt: serverTimestamp(),
